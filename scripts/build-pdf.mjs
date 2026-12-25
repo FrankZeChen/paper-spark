@@ -6,7 +6,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const KITS_DIR = path.join(ROOT, "kits");
-const DOCS_DOWNLOADS_DIR = path.join(ROOT, "docs", "downloads");
+const DOCS_DIR = path.join(ROOT, "docs");
+const DOCS_DOWNLOADS_DIR = path.join(DOCS_DIR, "downloads");
+const DOCS_KITS_DIR = path.join(DOCS_DIR, "kits");
+const DOCS_SHARED_DIR = path.join(DOCS_DIR, "shared");
 
 const KIT_LABELS = {
   "01-rescue-bridge": "PaperSpark-Kit01-小小救援队",
@@ -58,6 +61,13 @@ function buildKit(browser, kitName) {
 
   const distDir = path.join(kitDir, "dist");
   fs.mkdirSync(distDir, { recursive: true });
+
+  // Sync live vector HTML preview into docs/kits/<kit>/index.html
+  const webKitPreviewDir = path.join(DOCS_KITS_DIR, kitName);
+  fs.mkdirSync(webKitPreviewDir, { recursive: true });
+  const webKitPreviewPath = path.join(webKitPreviewDir, "index.html");
+  fs.copyFileSync(srcHtmlPath, webKitPreviewPath);
+  console.log(`  ↳ 已同步预览：${path.relative(ROOT, webKitPreviewPath)}`);
 
   const rawHtml = fs.readFileSync(srcHtmlPath, "utf8");
   const baseLabel = KIT_LABELS[kitName] || `PaperSpark-${kitName}`;
@@ -167,6 +177,15 @@ function main() {
 
   if (kitNames.length === 0) {
     throw new Error("未在 kits/ 目录下找到任何活动包。");
+  }
+
+  // Sync shared/print-base.css into docs/shared/print-base.css so relative paths work offline & on GitHub Pages
+  const sharedSrc = path.join(ROOT, "shared", "print-base.css");
+  if (fs.existsSync(sharedSrc)) {
+    fs.mkdirSync(DOCS_SHARED_DIR, { recursive: true });
+    const sharedDst = path.join(DOCS_SHARED_DIR, "print-base.css");
+    fs.copyFileSync(sharedSrc, sharedDst);
+    console.log(`已同步公共样式：${path.relative(ROOT, sharedDst)}`);
   }
 
   for (const kit of kitNames) {

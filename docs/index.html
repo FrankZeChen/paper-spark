@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperSpark 纸间火花 — 3–6 岁开源无屏幕 A4 启蒙站</title>
-  <meta name="description" content="AI 在幕后备课，孩子在台前动手。面向 3–6 岁儿童的开源无屏幕 A4 可打印启蒙活动包，支持按孩子兴趣智能推荐。" />
+  <title>PaperSpark 纸间火花 — 3–6 岁开源无屏幕 A4 启蒙工坊</title>
+  <meta name="description" content="AI 在幕后备课，孩子在台前动手。面向 3–6 岁儿童的开源无屏幕 A4 可打印启蒙活动包、互动原理实验与兴趣推荐工坊。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Sticky Topbar -->
+  <!-- Sticky Navbar -->
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 100 100">
+          <svg width="24" height="24" viewBox="0 0 100 100">
             <path stroke="#1e293b" stroke-width="5" fill="#f4b860" d="M22 40 L16 14 Q28 14 38 28 Z" />
             <path stroke="#1e293b" stroke-width="5" fill="#f4b860" d="M78 40 L84 14 Q72 14 62 28 Z" />
             <ellipse stroke="#1e293b" stroke-width="5" fill="#f4b860" cx="50" cy="54" rx="34" ry="28" />
@@ -25,20 +25,26 @@
         </span>
         <span>
           PaperSpark 纸间火花
-          <small>3–6 岁无屏幕 A4 启蒙站</small>
+          <small>3–6 岁无屏幕 A4 启蒙工坊</small>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
-        <a href="#recommender">兴趣推荐</a>
-        <a href="#kits">活动包下载</a>
-        <a href="#pedagogy">教育理念</a>
+        <a href="#recommender">今晚处方</a>
+        <a href="#playground">互动实验室</a>
+        <a href="#kits">全部活动包</a>
+        <a href="#pedagogy">经典书单</a>
+        <a href="#journal">游玩手账</a>
         <a href="#roadmap">路线图</a>
       </nav>
 
-      <div class="played-counter" title="仅保存在你的浏览器本地，不收集任何个人数据">
-        <span>本地打卡</span>
-        <span id="played-count">0 / 3</span>
+      <div class="top-actions">
+        <a href="#journal" class="played-counter" title="仅保存在浏览器本地，不收集任何个人数据">
+          打卡 <span id="played-count">0/3</span>
+        </a>
+        <a class="gh-pill" href="https://github.com/FrankZeChen/paper-spark" target="_blank" rel="noopener">
+          GitHub
+        </a>
       </div>
     </div>
   </header>
@@ -51,19 +57,23 @@
           <span class="hero-eyebrow">开源 · 免费 · 零屏幕 · 100% 原创无版权纠纷</span>
           <h1>AI 在幕后备课，<br />孩子在台前动手。</h1>
           <p class="lead">
-            专为 <strong>3–6 岁</strong> 开蒙儿童设计的极简 A4 可打印启蒙包。白天在办公室顺手打印 1–2 页黑白线稿，
-            下班带回家陪孩子关灯探险、剪剪贴贴、开个小店——不用背知识点，照着玩就能启蒙艺术与科技。
+            面向 <strong>3–6 岁</strong> 开蒙儿童的极简 A4 可打印启蒙工坊。白天办公室打印 1–2 页黑白线稿，
+            下班带回家关灯探险、剪剪贴贴、开个小店——先在网页里试玩互动原理，再一键打印陪娃开玩！
           </p>
+          <div class="hero-cta-row">
+            <a href="#recommender" class="btn btn-ink">定制今晚游戏处方</a>
+            <a href="#playground" class="btn btn-sky">先玩 2 个互动小实验</a>
+          </div>
           <div class="hero-stats">
-            <span class="stat-pill">3 套可立即打印</span>
+            <span class="stat-pill">3 套可打印活动包</span>
             <span class="stat-pill">主打 1–2 页极简款</span>
-            <span class="stat-pill">黑白打印即可涂色</span>
+            <span class="stat-pill">支持在线 A4 预览</span>
             <span class="stat-pill">CC BY-SA 4.0 开源</span>
           </div>
         </div>
         <div class="hero-art">
           <div class="mascot-bubble" aria-hidden="true">
-            <svg width="132" height="132" viewBox="0 0 100 100">
+            <svg width="136" height="136" viewBox="0 0 100 100">
               <path stroke="#1e293b" stroke-width="3.6" stroke-linejoin="round" fill="#f4b860" d="M22 40 L16 14 Q28 14 38 28 Z" />
               <path stroke="#1e293b" stroke-width="3.6" stroke-linejoin="round" fill="#f4b860" d="M78 40 L84 14 Q72 14 62 28 Z" />
               <path stroke="#1e293b" stroke-width="2.2" fill="#fda4af" d="M23 34 L20 20 Q28 21 33 29 Z" />
@@ -90,13 +100,13 @@
       </div>
     </section>
 
-    <!-- Interest Recommender -->
+    <!-- 1. Smart Recommender + Tonight's Prescription -->
     <section class="recommender" id="recommender">
       <div class="rec-box">
         <div class="rec-head">
-          <h2>今天孩子对什么感兴趣？输入关键词立刻推荐</h2>
+          <h2>今天孩子对什么感兴趣？生成「今晚游戏处方」</h2>
           <div class="rec-actions">
-            <button type="button" class="btn btn-sun" id="btn-random">摇一个今晚游戏</button>
+            <button type="button" class="btn btn-sun" id="btn-random">摇一个今晚灵感</button>
             <button type="button" class="btn" id="btn-reset">重置筛选</button>
           </div>
         </div>
@@ -106,7 +116,7 @@
             type="text"
             id="search-input"
             class="search-input"
-            placeholder="试试输入：恐龙、手电筒、冰淇淋、过家家、佩奇、汪汪队、冰雪、萌可…"
+            placeholder="输入孩子最近迷上的词：恐龙、手电筒、冰淇淋、佩奇、汪汪队、冰雪、萌可…"
             autocomplete="off"
           />
           <button type="button" id="search-clear" class="search-clear" aria-label="清空搜索">×</button>
@@ -133,13 +143,13 @@
             <span>家长准备精力 / 手工难度</span>
             <select id="filter-effort">
               <option value="all">全部难度</option>
-              <option value="zero-cut">🟢 零剪刀（打出来直接玩）</option>
-              <option value="straight-cut">🟡 只剪大块直线</option>
+              <option value="zero-cut">🟢 零剪刀（1 分钟直接玩）</option>
+              <option value="straight-cut">🟡 只剪直线（5 分钟内）</option>
               <option value="fold-craft">🟠 简单折剪 + 小实验</option>
             </select>
           </label>
           <label class="mini-filter">
-            <span>想侧重的启蒙方向</span>
+            <span>启蒙方向</span>
             <select id="filter-domain">
               <option value="all">全部方向</option>
               <option value="science">科学探索</option>
@@ -149,53 +159,180 @@
             </select>
           </label>
         </div>
+
+        <!-- Live Top Match Prescription Card -->
+        <div id="prescription-slot"></div>
       </div>
     </section>
 
-    <!-- Recommended Kits -->
+    <!-- 2. Interactive Micro-Labs -->
+    <section class="playground" id="playground">
+      <div class="section-head">
+        <h2>纸间互动实验室（先在网页体验原理，再打印带回家）</h2>
+        <p>两个零依赖网页小实验，帮家长 10 秒看懂每个活动包为什么能让孩子惊呼</p>
+      </div>
+      <div class="lab-grid">
+        <!-- Lab A: Flashlight Cave Simulator -->
+        <article class="lab-card">
+          <div class="lab-head night">
+            <h3>实验 A：手电筒魔法洞穴 · 在线试照</h3>
+            <span>对应 Kit #02</span>
+          </div>
+          <div class="lab-body">
+            <p class="lab-desc">在黑暗洞穴里移动鼠标或手指——把 Kit #02 两张 A4 纸叠在一起，关灯用手机手电筒从背面照，就是这个魔法效果！</p>
+            <div class="flashlight-stage" id="flashlight-stage" aria-label="手电筒魔法洞穴交互画布">
+              <svg class="flashlight-bg-stars" viewBox="0 0 480 228" preserveAspectRatio="xMidYMid slice">
+                <circle cx="52" cy="40" r="2" fill="#f8fafc" opacity="0.6" />
+                <circle cx="148" cy="28" r="1.6" fill="#f8fafc" opacity="0.5" />
+                <circle cx="290" cy="34" r="2.2" fill="#fde047" opacity="0.7" />
+                <circle cx="412" cy="48" r="2" fill="#f8fafc" opacity="0.6" />
+                <circle cx="96" cy="184" r="1.6" fill="#f8fafc" opacity="0.45" />
+                <circle cx="378" cy="176" r="1.8" fill="#f8fafc" opacity="0.5" />
+                <text x="240" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="rgba(248,250,252,0.22)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">山洞里藏着 3 个小伙伴…</text>
+              </svg>
+              <!-- Revealed bright layer clipped by circle -->
+              <div class="flashlight-reveal" id="flashlight-reveal">
+                <svg width="100%" height="100%" viewBox="0 0 480 228" preserveAspectRatio="xMidYMid slice">
+                  <rect width="480" height="228" fill="#fffbeb" />
+                  <!-- Long-neck dino -->
+                  <g transform="translate(26,64) scale(0.76)">
+                    <path stroke="#1e293b" stroke-width="4.2" stroke-linejoin="round" fill="#4ade80" d="M18 96 Q38 92 52 72 Q70 50 100 58 Q112 62 118 72 L120 30 Q120 14 136 14 Q156 14 156 30 Q156 42 142 42 Q137 42 135 45 L134 94 Q134 102 124 102 H112 V88 Q96 92 78 88 V102 H62 V88 Q42 98 20 100 Z" />
+                    <ellipse stroke="#1e293b" stroke-width="2.4" fill="#bbf7d0" cx="90" cy="70" rx="18" ry="11" />
+                    <circle fill="#1e293b" cx="141" cy="24" r="3.8" />
+                    <path stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none" d="M138 33 Q146 37 151 32" />
+                  </g>
+                  <!-- Star sprite -->
+                  <g transform="translate(182,42) scale(0.72)">
+                    <polygon stroke="#1e293b" stroke-width="4.2" stroke-linejoin="round" fill="#fde047" points="90,12 106,44 140,48 114,72 122,106 90,88 58,106 66,72 40,48 74,44" />
+                    <circle fill="#1e293b" cx="80" cy="60" r="3.8" />
+                    <circle fill="#1e293b" cx="100" cy="60" r="3.8" />
+                    <path stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none" d="M82 70 Q90 78 98 70" />
+                  </g>
+                  <!-- Stegosaurus -->
+                  <g transform="translate(318,74) scale(0.76)">
+                    <polygon stroke="#1e293b" stroke-width="3.4" stroke-linejoin="round" fill="#fbbf24" points="50,58 58,34 69,52" />
+                    <polygon stroke="#1e293b" stroke-width="3.4" stroke-linejoin="round" fill="#fbbf24" points="68,48 80,22 92,45" />
+                    <polygon stroke="#1e293b" stroke-width="3.4" stroke-linejoin="round" fill="#fbbf24" points="92,46 106,24 116,49" />
+                    <polygon stroke="#1e293b" stroke-width="3.4" stroke-linejoin="round" fill="#fbbf24" points="116,52 130,36 135,58" />
+                    <path stroke="#1e293b" stroke-width="4.2" stroke-linejoin="round" fill="#2dd4bf" d="M18 90 Q34 86 44 66 Q62 42 100 44 Q130 46 142 66 Q158 60 166 72 Q168 88 148 90 H136 V104 H118 V92 H80 V104 H62 V92 Q42 96 18 94 Z" />
+                    <circle fill="#1e293b" cx="152" cy="70" r="3.6" />
+                    <path stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" fill="none" d="M148 80 Q156 85 162 79" />
+                  </g>
+                  <text x="90" y="182" text-anchor="middle" font-size="13" font-weight="900" fill="#1e293b" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">长颈龙</text>
+                  <text x="246" y="148" text-anchor="middle" font-size="13" font-weight="900" fill="#1e293b" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">星星精灵</text>
+                  <text x="394" y="186" text-anchor="middle" font-size="13" font-weight="900" fill="#1e293b" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小剑龙</text>
+                </svg>
+              </div>
+              <div class="flashlight-ring" id="flashlight-ring"></div>
+              <span class="flashlight-hint">移动鼠标 / 手指拖动光斑</span>
+            </div>
+            <div class="lab-foot-note">
+              <button type="button" class="btn btn-sm btn-sun" id="btn-auto-torch">自动巡游演示</button>
+              <a class="btn btn-sm btn-sky" href="./downloads/02-flashlight-cave/PaperSpark-Kit02-手电筒魔法洞穴-黑白涂色版-A4.pdf" target="_blank" rel="noopener">下载 2 页打印版</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lab B: Bridge Load Simulator -->
+        <article class="lab-card">
+          <div class="lab-head bridge">
+            <h3>实验 B：纸桥承重模拟（平纸 vs 波浪）</h3>
+            <span>对应 Kit #01</span>
+          </div>
+          <div class="lab-body">
+            <p class="lab-desc">同一张 A4 纸，平着放一压就弯，横向折成波浪褶皱就能撑住好多积木！点击“放积木”试试看：</p>
+            <div class="bridge-stage">
+              <span class="bridge-status-pill" id="bridge-status">当前：1 号平纸桥 · 已放 0 块积木</span>
+              <svg id="bridge-svg" width="100%" height="170" viewBox="0 0 460 170" aria-label="纸桥承重模拟图">
+                <!-- Left & right book piers -->
+                <rect x="24" y="96" width="66" height="58" rx="4" fill="#fef3c7" stroke="#1e293b" stroke-width="2.6" />
+                <line x1="36" y1="96" x2="36" y2="154" stroke="#1e293b" stroke-width="2" />
+                <text x="57" y="129" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">左书</text>
+
+                <rect x="370" y="96" width="66" height="58" rx="4" fill="#fef3c7" stroke="#1e293b" stroke-width="2.6" />
+                <line x1="424" y1="96" x2="424" y2="154" stroke="#1e293b" stroke-width="2" />
+                <text x="403" y="129" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">右书</text>
+
+                <!-- Bridge Deck Group (updated dynamically by JS) -->
+                <g id="bridge-deck"></g>
+                <!-- Blocks Group (updated dynamically by JS) -->
+                <g id="bridge-blocks"></g>
+              </svg>
+            </div>
+            <div class="bridge-controls">
+              <div class="mode-toggle">
+                <button type="button" id="btn-bridge-flat" class="active">平纸桥</button>
+                <button type="button" id="btn-bridge-wave">波浪桥</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-sun" id="btn-add-block">放积木 (+1)</button>
+              <button type="button" class="btn btn-sm" id="btn-reset-bridge">清空</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. All Printable Kits Shelf -->
     <section id="kits">
       <div class="section-head">
-        <h2>为你推荐的活动包</h2>
+        <h2>全部可打印活动包书架</h2>
         <p id="results-summary"></p>
       </div>
       <div class="kits-grid" id="kits-grid"></div>
     </section>
 
-    <!-- Classic Pedagogy -->
+    <!-- 4. Classic Pedagogy Books Shelf -->
     <section id="pedagogy">
       <div class="section-head">
-        <h2>我们的设计来自这些 3–6 岁教育经典</h2>
-        <p>把专家的经典理念，变成家长下班后 2 分钟就能开玩的小游戏</p>
+        <h2>3–6 岁经典早教书单与家庭避坑指南</h2>
+        <p>点击任意一本书，查看核心启发与对应的可打印活动包</p>
       </div>
-      <div class="pedagogy-grid">
-        <div class="ped-card">
-          <span class="ped-book">蒙台梭利《童年的秘密》</span>
-          <h3>孤立难度 · 错误控制</h3>
-          <p>每个活动只聚焦 1 个小目标，不让剪纸、识字、逻辑混在一起压垮孩子；让孩子自己一眼看出对错。</p>
+      <div class="books-grid" id="books-grid"></div>
+    </section>
+
+    <!-- 5. Family Play Journal (localStorage) -->
+    <section id="journal">
+      <div class="section-head">
+        <h2>家庭亲子游玩手账（仅存浏览器本地）</h2>
+        <p>记下孩子的真实反应与金句，还可以一键复制 Markdown 去 GitHub Issues 分享！</p>
+      </div>
+      <div class="journal-wrap">
+        <div class="journal-panel">
+          <h3>记一笔今天的试玩反馈</h3>
+          <form class="journal-form" id="journal-form">
+            <div class="journal-row-2">
+              <label class="field-label">
+                活动包
+                <select id="j-kit"></select>
+              </label>
+              <label class="field-label">
+                孩子年龄
+                <input type="text" id="j-age" placeholder="例：4岁2个月" />
+              </label>
+            </div>
+            <label class="field-label">
+              孩子的反应 / 趣事 / 觉得太难或太简单的地方
+              <textarea id="j-note" placeholder="例：关灯照出长颈龙时尖叫了一声！自己拿着手电筒反复玩了 15 分钟…"></textarea>
+            </label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="submit" class="btn btn-mint">保存到本地手账</button>
+              <button type="button" class="btn btn-sky" id="btn-export-journal">复制反馈去 GitHub</button>
+            </div>
+          </form>
         </div>
-        <div class="ped-card">
-          <span class="ped-book">瑞吉欧《儿童的一百种语言》</span>
-          <h3>光影 · 自然 · 多感官</h3>
-          <p>启蒙不必总坐在桌前！手电筒、窗户阳光、树叶花瓣，都能变成孩子惊呼连连的科学艺术课。</p>
-        </div>
-        <div class="ped-card">
-          <span class="ped-book">维果茨基 · 假装游戏</span>
-          <h3>过家家是最好的课堂</h3>
-          <p>在“开冰淇淋店 / 动物救援队”的角色扮演里，孩子自然而然学会点数、分类、表达与合作。</p>
-        </div>
-        <div class="ped-card">
-          <span class="ped-book">皮亚杰 &amp; 福禄贝尔</span>
-          <h3>从双手摸得到的世界出发</h3>
-          <p>3–6 岁靠具象操作认识规律。把平纸折成波浪、用圆和三角拼城堡，手在动，大脑也在长大。</p>
+
+        <div class="journal-panel">
+          <h3>我们的游玩时间线</h3>
+          <div class="journal-list" id="journal-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- Upcoming Roadmap -->
+    <!-- 6. Upcoming Roadmap -->
     <section id="roadmap">
       <div class="section-head">
         <h2>即将上线的极简迷你包（路线图）</h2>
-        <p>欢迎到 GitHub Issues 留下试玩反馈或许愿新主题</p>
+        <p>点击“去 GitHub 许愿”，直接告诉我们最想先做哪一个</p>
       </div>
       <div class="roadmap-grid" id="roadmap-grid"></div>
     </section>
@@ -209,14 +346,34 @@
     </div>
   </div>
 
+  <!-- Live A4 Vector Preview Modal -->
+  <div class="modal-backdrop" id="preview-backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-wide">
+      <button type="button" class="modal-close" id="preview-close" aria-label="关闭预览">×</button>
+      <div class="preview-frame-bar">
+        <strong id="preview-title" style="font-size:16px;">在线 A4 原图预览</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="preview-open-tab" class="btn btn-sm btn-sky" href="#" target="_blank" rel="noopener">新窗口打开</a>
+          <a id="preview-dl-bw" class="btn btn-sm btn-ink" href="#" target="_blank" rel="noopener">黑白 PDF</a>
+          <a id="preview-dl-color" class="btn btn-sm btn-sun" href="#" target="_blank" rel="noopener">彩色 PDF</a>
+        </div>
+      </div>
+      <iframe id="preview-iframe" class="preview-iframe" title="A4 活动包在线预览"></iframe>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status"></div>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong>PaperSpark 纸间火花</strong> · 面向 3–6 岁儿童的开源无屏幕 A4 启蒙项目
+        <strong>PaperSpark 纸间火花</strong> · 面向 3–6 岁儿童的开源无屏幕 A4 启蒙工坊
       </div>
       <div>
-        代码协议：MIT · 图纸与内容协议：CC BY-SA 4.0 · 100% 原创无第三方商业 IP
+        <a href="https://github.com/FrankZeChen/paper-spark" target="_blank" rel="noopener" style="font-weight:800;text-decoration:underline;">GitHub 仓库</a>
+        &nbsp;·&nbsp; 代码 MIT · 图纸 CC BY-SA 4.0 · 100% 原创无第三方商业 IP
       </div>
     </div>
   </footer>
