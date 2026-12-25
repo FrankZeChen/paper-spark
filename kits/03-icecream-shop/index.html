@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #03 — 魔法冰淇淋小店</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <style>
+    /* ============================================================
+       Kit #03: Magic Ice Cream Shop — 2-Page Pretend Play & Counting
+       Vygotsky pretend play + 1-5 counting + easy straight-line cuts
+       ============================================================ */
+
+    :root {
+      --scoop-straw: #fda4af;
+      --scoop-mint: #a7f3d0;
+      --scoop-mango: #fde68a;
+      --scoop-blue: #bfdbfe;
+      --scoop-vanilla: #fffbeb;
+      --scoop-choco: #d6b49c;
+      --cone-fill: #f6c98e;
+      --cup-fill: #fecdd3;
+      --awning-a: #fb7185;
+      --awning-b: #ffffff;
+    }
+
+    body.mode-bw {
+      --scoop-straw: #ffffff;
+      --scoop-mint: #ffffff;
+      --scoop-mango: #ffffff;
+      --scoop-blue: #ffffff;
+      --scoop-vanilla: #ffffff;
+      --scoop-choco: #ffffff;
+      --cone-fill: #ffffff;
+      --cup-fill: #ffffff;
+      --awning-a: #f1f5f9;
+      --awning-b: #ffffff;
+    }
+
+    .shop-header {
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--fill-coral);
+      padding: 2.4mm 4mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+
+    body.mode-bw .shop-header {
+      background: #ffffff;
+    }
+
+    .shop-header h1 {
+      margin: 0;
+      font-size: 18pt;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .shop-header p {
+      margin: 0.8mm 0 0;
+      font-size: 8.5pt;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9mm 3mm;
+      background: var(--fill-sun);
+      font-size: 8.3pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    body.mode-bw .effort-pill {
+      background: #ffffff;
+    }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+
+    body.mode-bw .effort-dot {
+      background: #111827;
+    }
+
+    .guide-strip {
+      border: 1.6px dashed var(--border);
+      border-radius: 2.8mm;
+      background: var(--fill-sky);
+      padding: 1.8mm 3.4mm;
+      margin-bottom: 3.5mm;
+      font-size: 8.3pt;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    body.mode-bw .guide-strip {
+      background: #ffffff;
+    }
+
+    .guide-strip strong {
+      color: var(--ink);
+    }
+
+    /* Counter Stage */
+    .counter-box {
+      border: 2.2px solid var(--border);
+      border-radius: 4mm;
+      overflow: hidden;
+      margin-bottom: 3.8mm;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      height: 120mm;
+    }
+
+    .awning-bar {
+      height: 14mm;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      border-bottom: 2px solid var(--border);
+      position: relative;
+    }
+
+    .awning-bar span {
+      border-right: 1px solid var(--border);
+      background: var(--awning-a);
+    }
+
+    .awning-bar span:nth-child(even) {
+      background: var(--awning-b);
+    }
+
+    .awning-bar span:last-child {
+      border-right: none;
+    }
+
+    .shop-sign {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.7mm 5mm;
+      font-size: 11pt;
+      font-weight: 900;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .counter-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: end;
+      justify-items: center;
+      padding: 4mm 4mm 3mm;
+      background: var(--fill-sun);
+      position: relative;
+    }
+
+    body.mode-bw .counter-stage {
+      background: #ffffff;
+    }
+
+    .cone-station {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .stack-hint {
+      position: absolute;
+      top: 10mm;
+      width: 34mm;
+      height: 44mm;
+      border: 1.8px dashed var(--border-light);
+      border-radius: 17mm;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 3mm;
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .station-label {
+      margin-top: 1.5mm;
+      font-size: 8.4pt;
+      font-weight: 800;
+      background: #ffffff;
+      border: 1.4px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3mm 2.8mm;
+    }
+
+    .counter-table {
+      height: 5.5mm;
+      border-top: 2px solid var(--border);
+      background: var(--fill-orange);
+    }
+
+    body.mode-bw .counter-table {
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffffff,
+        #ffffff 4px,
+        #e2e8f0 4px,
+        #e2e8f0 5.5px
+      );
+    }
+
+    /* Order Cards Grid (3x2) */
+    .orders-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2mm;
+      font-size: 9.2pt;
+      font-weight: 800;
+    }
+
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.8mm;
+    }
+
+    .order-card {
+      height: 41mm;
+      border: 2px dashed var(--cut-color);
+      border-radius: 2.5mm;
+      padding: 2mm 2.4mm;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .order-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border-light);
+      padding-bottom: 1mm;
+      font-size: 8.8pt;
+      font-weight: 800;
+    }
+
+    .order-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5mm;
+    }
+
+    .order-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8mm;
+      font-size: 8pt;
+      font-weight: 800;
+    }
+
+    .order-plus {
+      font-size: 13pt;
+      font-weight: 900;
+      color: var(--ink-soft);
+    }
+
+    .order-foot {
+      text-align: center;
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: var(--ink-soft);
+      border-top: 1px dotted var(--border-light);
+      padding-top: 1mm;
+    }
+
+    /* Page 2 header styles */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 2mm;
+      margin-bottom: 2mm;
+    }
+
+    .page-header .ph-left {
+      display: flex;
+      align-items: center;
+      gap: 2.8mm;
+    }
+
+    .page-header .ph-num {
+      width: 8.5mm;
+      height: 8.5mm;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--fill-sun);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13pt;
+      flex-shrink: 0;
+    }
+
+    body.mode-bw .page-header .ph-num {
+      background: #ffffff;
+    }
+
+    .page-header h2 {
+      margin: 0;
+      font-size: 15pt;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .page-header .ph-sub {
+      margin: 0.6mm 0 0;
+      font-size: 8.4pt;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 1.4mm;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.4mm;
+      background: var(--fill-coral);
+      border: 1.6px solid var(--border);
+      border-radius: 999px;
+      padding: 0.8mm 3mm;
+      font-size: 8.6pt;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    body.mode-bw .section-pill {
+      background: #ffffff;
+    }
+
+    /* Page 2: Chunky Straight-Cut Pieces */
+    .p2-sec-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--fill-sun);
+      border: 1.6px solid var(--border);
+      border-radius: 2mm;
+      padding: 1.2mm 3mm;
+      margin: 2.5mm 0 1.8mm;
+      font-size: 9pt;
+      font-weight: 800;
+    }
+
+    body.mode-bw .p2-sec-bar {
+      background: #f8fafc;
+    }
+
+    .scoops-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 38mm);
+      border: 1.8px dashed var(--cut-color);
+    }
+
+    .cut-tile {
+      border: 1.6px dashed var(--cut-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1mm;
+      background: #ffffff;
+      padding: 1.5mm;
+    }
+
+    .tile-name {
+      font-size: 8pt;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .toppings-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 29mm);
+      border: 1.8px dashed var(--cut-color);
+    }
+
+    .coins-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: 34mm;
+      border: 1.8px dashed var(--cut-color);
+    }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #03 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (2页)</button>
+  </div>
+
+  <!-- Original Storybook SVG Symbols (Explicit stroke/fill attributes for PDF <use> compatibility) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ico-scissors" viewBox="0 0 64 48">
+        <circle stroke="var(--ink)" stroke-width="3.2" fill="none" cx="14" cy="14" r="8" />
+        <circle stroke="var(--ink)" stroke-width="3.2" fill="none" cx="14" cy="34" r="8" />
+        <line stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round" x1="21" y1="18" x2="58" y2="38" />
+        <line stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round" x1="21" y1="30" x2="58" y2="10" />
+        <circle fill="var(--ink)" cx="35" cy="24" r="2.6" />
+      </symbol>
+
+      <!-- Waffle Cone -->
+      <symbol id="art-cone" viewBox="0 0 100 100">
+        <polygon stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--cone-fill)" points="16,14 84,14 50,94" />
+        <path stroke="var(--ink)" stroke-width="2" fill="none" d="M26 36 L68 14 M36 58 L78 28 M45 78 L66 56 M74 36 L32 14 M64 58 L22 28 M55 78 L34 56" />
+        <rect stroke="var(--ink)" stroke-width="3.2" fill="var(--cone-fill)" x="12" y="10" width="76" height="10" rx="5" />
+      </symbol>
+
+      <!-- Dessert Cup -->
+      <symbol id="art-cup" viewBox="0 0 100 90">
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--cup-fill)" d="M12 22 H88 L76 74 Q50 82 24 74 Z" />
+        <rect stroke="var(--ink)" stroke-width="3.2" fill="var(--paper)" x="8" y="16" width="84" height="10" rx="5" />
+        <path stroke="var(--ink)" stroke-width="2.2" fill="none" d="M30 28 L35 72 M50 28 V76 M70 28 L65 72" />
+        <circle stroke="var(--ink)" stroke-width="2.4" fill="var(--fill-sun)" cx="50" cy="50" r="11" />
+        <path stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none" d="M45 50 Q50 56 55 50" />
+        <circle fill="var(--ink)" cx="46" cy="46" r="1.8" />
+        <circle fill="var(--ink)" cx="54" cy="46" r="1.8" />
+      </symbol>
+
+      <!-- Ice Cream Scoops (distinct patterns so even B&W shows flavors clearly!) -->
+      <symbol id="scoop-straw" viewBox="0 0 100 84">
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--scoop-straw)" d="M12 58 Q10 14 50 12 Q90 14 88 58 Q88 68 78 68 Q70 76 60 68 Q50 76 40 68 Q30 76 22 68 Q12 68 12 58 Z" />
+        <circle stroke="var(--ink)" stroke-width="1.8" fill="none" cx="32" cy="36" r="3.5" />
+        <circle stroke="var(--ink)" stroke-width="1.8" fill="none" cx="56" cy="28" r="3.5" />
+        <circle stroke="var(--ink)" stroke-width="1.8" fill="none" cx="70" cy="46" r="3.5" />
+        <circle stroke="var(--ink)" stroke-width="1.8" fill="none" cx="44" cy="52" r="3.5" />
+        <circle stroke="var(--ink)" stroke-width="1.8" fill="none" cx="24" cy="52" r="2.6" />
+      </symbol>
+
+      <symbol id="scoop-mint" viewBox="0 0 100 84">
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--scoop-mint)" d="M12 58 Q10 14 50 12 Q90 14 88 58 Q88 68 78 68 Q70 76 60 68 Q50 76 40 68 Q30 76 22 68 Q12 68 12 58 Z" />
+        <path stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none" d="M22 36 Q50 22 78 36 M18 50 Q50 38 82 50" />
+      </symbol>
+
+      <symbol id="scoop-mango" viewBox="0 0 100 84">
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--scoop-mango)" d="M12 58 Q10 14 50 12 Q90 14 88 58 Q88 68 78 68 Q70 76 60 68 Q50 76 40 68 Q30 76 22 68 Q12 68 12 58 Z" />
+        <path stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none" d="M28 40 Q40 24 52 40 T76 40 M24 56 Q36 44 48 56 T72 56" />
+      </symbol>
+
+      <symbol id="scoop-vanilla" viewBox="0 0 100 84">
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--scoop-vanilla)" d="M12 58 Q10 14 50 12 Q90 14 88 58 Q88 68 78 68 Q70 76 60 68 Q50 76 40 68 Q30 76 22 68 Q12 68 12 58 Z" />
+        <path stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none" d="M36 28 Q50 18 64 30 Q72 42 52 48 Q38 52 38 42 Q40 34 50 36" />
+      </symbol>
+
+      <symbol id="scoop-blue" viewBox="0 0 100 84">
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--scoop-blue)" d="M12 58 Q10 14 50 12 Q90 14 88 58 Q88 68 78 68 Q70 76 60 68 Q50 76 40 68 Q30 76 22 68 Q12 68 12 58 Z" />
+        <polygon stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" fill="none" points="34,26 36,31 41,32 37,35 38,40 34,37 30,40 31,35 27,32 32,31" />
+        <polygon stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" fill="none" points="64,34 66,39 71,40 67,43 68,48 64,45 60,48 61,43 57,40 62,39" />
+      </symbol>
+
+      <symbol id="scoop-choco" viewBox="0 0 100 84">
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--scoop-choco)" d="M12 58 Q10 14 50 12 Q90 14 88 58 Q88 68 78 68 Q70 76 60 68 Q50 76 40 68 Q30 76 22 68 Q12 68 12 58 Z" />
+        <rect stroke="var(--ink)" stroke-width="1.8" fill="var(--ink)" x="28" y="30" width="8" height="4" rx="2" transform="rotate(-25 32 32)" />
+        <rect stroke="var(--ink)" stroke-width="1.8" fill="var(--ink)" x="56" y="24" width="8" height="4" rx="2" transform="rotate(20 60 26)" />
+        <rect stroke="var(--ink)" stroke-width="1.8" fill="var(--ink)" x="64" y="46" width="8" height="4" rx="2" transform="rotate(-18 68 48)" />
+        <rect stroke="var(--ink)" stroke-width="1.8" fill="var(--ink)" x="38" y="48" width="8" height="4" rx="2" transform="rotate(30 42 50)" />
+      </symbol>
+
+      <!-- Mini generic scoop icon for order cards -->
+      <symbol id="mini-scoop" viewBox="0 0 40 36">
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" fill="var(--scoop-straw)" d="M5 24 Q5 5 20 5 Q35 5 35 24 Q35 30 28 30 Q20 34 12 30 Q5 30 5 24 Z" />
+      </symbol>
+
+      <!-- Toppings -->
+      <symbol id="top-cherry" viewBox="0 0 64 64">
+        <path stroke="var(--ink)" stroke-width="3" stroke-linecap="round" fill="none" d="M32 32 Q34 16 48 12" />
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" fill="var(--svg-leaf)" d="M40 16 Q52 10 56 20 Q46 24 40 16 Z" />
+        <circle stroke="var(--ink)" stroke-width="3.4" fill="var(--svg-truck-red)" cx="30" cy="40" r="15" />
+        <path stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none" d="M22 35 Q24 30 29 30" />
+      </symbol>
+
+      <symbol id="top-star" viewBox="0 0 64 64">
+        <polygon stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" fill="var(--svg-badge-star)" points="32,6 40,22 58,24 44,36 48,54 32,45 16,54 20,36 6,24 24,22" />
+      </symbol>
+
+      <symbol id="top-heart" viewBox="0 0 64 64">
+        <path stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" fill="var(--svg-truck-red)" d="M32 54 C12 40 8 26 16 17 C24 9 32 18 32 22 C32 18 40 9 48 17 C56 26 52 40 32 54 Z" />
+      </symbol>
+
+      <symbol id="top-pocky" viewBox="0 0 64 64">
+        <rect stroke="var(--ink)" stroke-width="3.2" fill="var(--cone-fill)" x="25" y="6" width="14" height="52" rx="7" transform="rotate(24 32 32)" />
+        <line stroke="var(--ink)" stroke-width="2.2" x1="20" y1="22" x2="36" y2="28" />
+        <line stroke="var(--ink)" stroke-width="2.2" x1="16" y1="36" x2="32" y2="42" />
+        <line stroke="var(--ink)" stroke-width="2.2" x1="26" y1="14" x2="41" y2="20" />
+      </symbol>
+
+      <!-- Star Coin -->
+      <symbol id="art-coin" viewBox="0 0 80 80">
+        <circle stroke="var(--ink)" stroke-width="3.8" fill="var(--svg-badge-star)" cx="40" cy="40" r="33" />
+        <circle stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" fill="var(--paper)" cx="40" cy="40" r="25" />
+        <g transform="translate(40,34) scale(0.82) translate(-40,-35)">
+          <polygon stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="round" fill="var(--svg-badge-star)" points="40,17 44.5,27 55,28.5 47,36 49,46.5 40,41 31,46.5 33,36 25,28.5 35.5,27" />
+        </g>
+        <text x="40" y="57" text-anchor="middle" font-size="11" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">1币</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="pages">
+    <!-- ============================================================
+         PAGE 1 — 冰淇淋小店操作台 & 6 张图形化点单卡
+         ============================================================ -->
+    <section class="sheet" id="page-1">
+      <div class="shop-header">
+        <div>
+          <h1>魔法冰淇淋小店</h1>
+          <p>你当顾客点单，孩子当老板配料收星币！在过家家里自然学会 1–5 点数与颜色分类。</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>直线剪纸 · 3–6岁</span>
+      </div>
+
+      <div class="guide-strip">
+        <strong>家长 30 秒指南（维果茨基假装游戏）：</strong>
+        先陪孩子给第 2 页涂色、沿<strong>大直线虚线</strong>剪开；每次抽 1 张下方点单卡，问一句：
+        “老板你好，我要 <strong>2 个冰淇淋球</strong>，请再加 <strong>1 颗小樱桃</strong>！”做好后用第 2 页的<strong>星星币</strong>结账吧。
+      </div>
+
+      <!-- Counter Stage -->
+      <div class="counter-box">
+        <div class="awning-bar">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <div class="shop-sign">欢迎光临 · 小小魔法冰屋</div>
+        </div>
+        <div class="counter-stage">
+          <!-- Station 1: Cone A -->
+          <div class="cone-station">
+            <div class="stack-hint">往上叠冰淇淋球</div>
+            <svg width="118" height="118" viewBox="0 0 100 100"><use href="#art-cone" /></svg>
+            <span class="station-label">1 号甜筒</span>
+          </div>
+          <!-- Station 2: Cup -->
+          <div class="cone-station">
+            <div class="stack-hint">装进甜甜杯</div>
+            <svg width="122" height="110" viewBox="0 0 100 90"><use href="#art-cup" /></svg>
+            <span class="station-label">魔法点心杯</span>
+          </div>
+          <!-- Station 3: Cone B -->
+          <div class="cone-station">
+            <div class="stack-hint">往上叠冰淇淋球</div>
+            <svg width="118" height="118" viewBox="0 0 100 100"><use href="#art-cone" /></svg>
+            <span class="station-label">2 号甜筒</span>
+          </div>
+        </div>
+        <div class="counter-table"></div>
+      </div>
+
+      <!-- 6 Visual Order Cards -->
+      <div class="orders-head">
+        <span>图形化点单卡（不识字也能看懂！）</span>
+        <span style="font-size:8pt;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:1.5mm;">
+          <svg width="15" height="11" viewBox="0 0 64 48"><use href="#ico-scissors" /></svg>
+          沿虚线剪开，每次抽 1 张
+        </span>
+      </div>
+
+      <div class="orders-grid">
+        <!-- Order 1 -->
+        <div class="order-card">
+          <div class="order-top"><span>点单 1：入门甜筒</span><span>1 星币</span></div>
+          <div class="order-body">
+            <div class="order-item">
+              <svg width="32" height="29" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+              <span>1 个球</span>
+            </div>
+            <span class="order-plus">+</span>
+            <div class="order-item">
+              <svg width="30" height="30" viewBox="0 0 64 64"><use href="#top-cherry" /></svg>
+              <span>1 颗樱桃</span>
+            </div>
+          </div>
+          <div class="order-foot">帮客人放好后，收 1 枚星币！</div>
+        </div>
+
+        <!-- Order 2 -->
+        <div class="order-card">
+          <div class="order-top"><span>点单 2：双球星空</span><span>2 星币</span></div>
+          <div class="order-body">
+            <div class="order-item">
+              <div style="display:flex;gap:1mm;">
+                <svg width="26" height="24" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+                <svg width="26" height="24" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+              </div>
+              <span>2 个球</span>
+            </div>
+            <span class="order-plus">+</span>
+            <div class="order-item">
+              <svg width="30" height="30" viewBox="0 0 64 64"><use href="#top-star" /></svg>
+              <span>1 颗星星</span>
+            </div>
+          </div>
+          <div class="order-foot">试试选 2 种不同的花纹味道</div>
+        </div>
+
+        <!-- Order 3 -->
+        <div class="order-card">
+          <div class="order-top"><span>点单 3：三层叠叠乐</span><span>3 星币</span></div>
+          <div class="order-body">
+            <div class="order-item">
+              <div style="display:flex;gap:0.6mm;">
+                <svg width="22" height="20" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+                <svg width="22" height="20" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+                <svg width="22" height="20" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+              </div>
+              <span>3 个球</span>
+            </div>
+            <span class="order-plus">+</span>
+            <div class="order-item">
+              <svg width="28" height="28" viewBox="0 0 64 64"><use href="#top-pocky" /></svg>
+              <span>1 根饼干</span>
+            </div>
+          </div>
+          <div class="order-foot">数一数：一、二、三，稳稳叠高！</div>
+        </div>
+
+        <!-- Order 4 -->
+        <div class="order-card">
+          <div class="order-top"><span>点单 4：爱心小杯</span><span>2 星币</span></div>
+          <div class="order-body">
+            <div class="order-item">
+              <div style="display:flex;gap:1mm;">
+                <svg width="26" height="24" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+                <svg width="26" height="24" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+              </div>
+              <span>2 个球</span>
+            </div>
+            <span class="order-plus">+</span>
+            <div class="order-item">
+              <div style="display:flex;gap:0.8mm;">
+                <svg width="24" height="24" viewBox="0 0 64 64"><use href="#top-heart" /></svg>
+                <svg width="24" height="24" viewBox="0 0 64 64"><use href="#top-heart" /></svg>
+              </div>
+              <span>2 颗爱心</span>
+            </div>
+          </div>
+          <div class="order-foot">用中间的「魔法点心杯」装哦</div>
+        </div>
+
+        <!-- Order 5 -->
+        <div class="order-card">
+          <div class="order-top"><span>点单 5：超级豪华款</span><span>5 星币</span></div>
+          <div class="order-body">
+            <div class="order-item">
+              <div style="display:flex;gap:0.5mm;">
+                <svg width="20" height="18" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+                <svg width="20" height="18" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+                <svg width="20" height="18" viewBox="0 0 40 36"><use href="#mini-scoop" /></svg>
+              </div>
+              <span>3 个球</span>
+            </div>
+            <span class="order-plus">+</span>
+            <div class="order-item">
+              <div style="display:flex;gap:0.4mm;">
+                <svg width="20" height="20" viewBox="0 0 64 64"><use href="#top-cherry" /></svg>
+                <svg width="20" height="20" viewBox="0 0 64 64"><use href="#top-star" /></svg>
+                <svg width="20" height="20" viewBox="0 0 64 64"><use href="#top-star" /></svg>
+              </div>
+              <span>1樱桃+2星</span>
+            </div>
+          </div>
+          <div class="order-foot">大挑战！收满全部 5 枚星币！</div>
+        </div>
+
+        <!-- Order 6 -->
+        <div class="order-card">
+          <div class="order-top"><span>点单 6：老板神秘款</span><span>你来定价</span></div>
+          <div class="order-body">
+            <div style="border:1.8px dashed var(--border-light);border-radius:2mm;padding:2.5mm 6mm;font-size:8.6pt;font-weight:700;color:var(--muted);text-align:center;">
+              今天老板想做什么？<br />自己挑喜欢的叠上去！
+            </div>
+          </div>
+          <div class="order-foot">做完记得问客人：“好吃吗？”</div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #03 魔法冰淇淋小店</span>
+        <span>小店柜台 &amp; 点单卡 · 第 1 / 2 页 · 维果茨基假装游戏</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — 超大直线剪纸：12 球 + 8 配料 + 5 星币
+         ============================================================ -->
+    <section class="sheet" id="page-2">
+      <div class="page-header" style="margin-bottom:2mm;">
+        <div class="ph-left">
+          <div class="ph-num">2</div>
+          <div>
+            <h2>涂色并沿大直线剪开！</h2>
+            <p class="ph-sub">
+              <svg width="15" height="11" viewBox="0 0 64 48"><use href="#ico-scissors" /></svg>
+              全部是大块直方格，不用抠圆弧，3–4 岁小手也能轻松剪下来反复玩！
+            </p>
+          </div>
+        </div>
+        <span class="section-pill">先涂色 · 再直线剪</span>
+      </div>
+
+      <!-- 12 Ice Cream Scoops -->
+      <div class="p2-sec-bar">
+        <span>① 冰淇淋球（12 个 · 6 种花纹口味）</span>
+        <span style="font-size:7.8pt;color:var(--muted);font-weight:600;">先涂上草莓粉、薄荷绿、芒果黄、蓝莓蓝…</span>
+      </div>
+      <div class="scoops-grid">
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-straw" /></svg><span class="tile-name">草莓波点</span></div>
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-straw" /></svg><span class="tile-name">草莓波点</span></div>
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-mint" /></svg><span class="tile-name">薄荷条纹</span></div>
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-mint" /></svg><span class="tile-name">薄荷条纹</span></div>
+
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-mango" /></svg><span class="tile-name">芒果波浪</span></div>
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-mango" /></svg><span class="tile-name">芒果波浪</span></div>
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-blue" /></svg><span class="tile-name">星空蓝莓</span></div>
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-blue" /></svg><span class="tile-name">星空蓝莓</span></div>
+
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-vanilla" /></svg><span class="tile-name">旋涡香草</span></div>
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-vanilla" /></svg><span class="tile-name">旋涡香草</span></div>
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-choco" /></svg><span class="tile-name">碎碎巧克</span></div>
+        <div class="cut-tile"><svg width="102" height="86" viewBox="0 0 100 84"><use href="#scoop-choco" /></svg><span class="tile-name">碎碎巧克</span></div>
+      </div>
+
+      <!-- 8 Toppings -->
+      <div class="p2-sec-bar">
+        <span>② 魔法配料片（8 个）</span>
+        <span style="font-size:7.8pt;color:var(--muted);font-weight:600;">剪下来点缀在最顶上！</span>
+      </div>
+      <div class="toppings-grid">
+        <div class="cut-tile"><svg width="68" height="68" viewBox="0 0 64 64"><use href="#top-cherry" /></svg><span class="tile-name">小樱桃</span></div>
+        <div class="cut-tile"><svg width="68" height="68" viewBox="0 0 64 64"><use href="#top-cherry" /></svg><span class="tile-name">小樱桃</span></div>
+        <div class="cut-tile"><svg width="68" height="68" viewBox="0 0 64 64"><use href="#top-star" /></svg><span class="tile-name">小星星</span></div>
+        <div class="cut-tile"><svg width="68" height="68" viewBox="0 0 64 64"><use href="#top-star" /></svg><span class="tile-name">小星星</span></div>
+
+        <div class="cut-tile"><svg width="68" height="68" viewBox="0 0 64 64"><use href="#top-heart" /></svg><span class="tile-name">小爱心</span></div>
+        <div class="cut-tile"><svg width="68" height="68" viewBox="0 0 64 64"><use href="#top-heart" /></svg><span class="tile-name">小爱心</span></div>
+        <div class="cut-tile"><svg width="68" height="68" viewBox="0 0 64 64"><use href="#top-pocky" /></svg><span class="tile-name">饼干棒</span></div>
+        <div class="cut-tile"><svg width="68" height="68" viewBox="0 0 64 64"><use href="#top-pocky" /></svg><span class="tile-name">饼干棒</span></div>
+      </div>
+
+      <!-- 5 Star Coins -->
+      <div class="p2-sec-bar">
+        <span>③ 魔法星星币（5 枚）</span>
+        <span style="font-size:7.8pt;color:var(--muted);font-weight:600;">结账时一颗一颗数：1、2、3、4、5！</span>
+      </div>
+      <div class="coins-grid">
+        <div class="cut-tile"><svg width="82" height="82" viewBox="0 0 80 80"><use href="#art-coin" /></svg></div>
+        <div class="cut-tile"><svg width="82" height="82" viewBox="0 0 80 80"><use href="#art-coin" /></svg></div>
+        <div class="cut-tile"><svg width="82" height="82" viewBox="0 0 80 80"><use href="#art-coin" /></svg></div>
+        <div class="cut-tile"><svg width="82" height="82" viewBox="0 0 80 80"><use href="#art-coin" /></svg></div>
+        <div class="cut-tile"><svg width="82" height="82" viewBox="0 0 80 80"><use href="#art-coin" /></svg></div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #03 魔法冰淇淋小店</span>
+        <span>冰淇淋球 / 配料 / 星币 · 第 2 / 2 页 · 玩完放小信封下次继续开店</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function setMode(mode) {
+      document.body.classList.remove("mode-bw", "mode-color");
+      document.body.classList.add(mode === "color" ? "mode-color" : "mode-bw");
+      document.getElementById("btn-bw").classList.toggle("active", mode === "bw");
+      document.getElementById("btn-color").classList.toggle("active", mode === "color");
+    }
+  </script>
+</body>
+</html>

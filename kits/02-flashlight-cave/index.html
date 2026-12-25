@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #02 — 手电筒魔法洞穴</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <style>
+    /* ============================================================
+       Kit #02: Flashlight Magic Cave — EXACT 2-PAGE ALIGNED STACK
+       Both Page 1 & Page 2 share identical header (29mm) + grid
+       (186mm wide, 2x3 cells of 90.5mm x 62mm, gap 5mm) so placing
+       Page 1 directly over Page 2 aligns every hidden creature dead-center!
+       ============================================================ */
+
+    .align-mark {
+      position: absolute;
+      top: 4.5mm;
+      width: 5.5mm;
+      height: 5.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+    }
+    .align-mark.left { left: 4.5mm; }
+    .align-mark.right { right: 4.5mm; }
+    .align-mark.b-left { top: auto; bottom: 4.5mm; left: 4.5mm; }
+    .align-mark.b-right { top: auto; bottom: 4.5mm; right: 4.5mm; }
+
+    /* EXACT SAME HEIGHT ON PAGE 1 AND PAGE 2 */
+    .cave-top-band {
+      height: 29mm;
+      flex-shrink: 0;
+      margin-bottom: 4mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      padding: 2.5mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      background: var(--fill-sun);
+    }
+
+    body.mode-bw .cave-top-band {
+      background: #ffffff;
+    }
+
+    .cave-top-band.guide {
+      background: var(--fill-sky);
+    }
+
+    body.mode-bw .cave-top-band.guide {
+      background: #ffffff;
+    }
+
+    .cave-title {
+      margin: 0;
+      font-size: 18pt;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .cave-sub {
+      margin: 1mm 0 0;
+      font-size: 8.8pt;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 1mm 3mm;
+      background: var(--fill-mint);
+      font-size: 8.4pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    body.mode-bw .effort-pill {
+      background: #ffffff;
+    }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #10b981;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+
+    body.mode-bw .effort-dot {
+      background: #111827;
+    }
+
+    /* Guide mini steps in Page 2 header */
+    .guide-mini-title {
+      font-size: 10.5pt;
+      font-weight: 900;
+      margin: 0 0 1mm;
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+    }
+
+    .guide-mini-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8mm 4mm;
+      font-size: 8pt;
+      line-height: 1.32;
+      color: var(--ink-soft);
+    }
+
+    .guide-mini-steps strong {
+      color: var(--ink);
+    }
+
+    /* IDENTICAL 2x3 ALIGNED GRID ON BOTH PAGES */
+    .cave-grid {
+      width: 186mm;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 90.5mm);
+      grid-template-rows: repeat(3, 62mm);
+      gap: 5mm;
+      flex-shrink: 0;
+    }
+
+    /* Page 1: Dark Mysterious Cave Cells */
+    .cave-cell {
+      position: relative;
+      border: 2.2px solid var(--border);
+      border-radius: 4mm;
+      overflow: hidden;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cave-cell.theme-forest { background: #dcfce7; }
+    .cave-cell.theme-rock { background: #f1f5f9; }
+    .cave-cell.theme-night { background: #e0f2fe; }
+
+    body.mode-bw .cave-cell,
+    body.mode-bw .cave-cell.theme-forest,
+    body.mode-bw .cave-cell.theme-rock,
+    body.mode-bw .cave-cell.theme-night {
+      background: #f8fafc;
+    }
+
+    .cave-num {
+      position: absolute;
+      top: 2.4mm;
+      left: 2.8mm;
+      width: 7mm;
+      height: 7mm;
+      border-radius: 50%;
+      background: var(--fill-sun);
+      border: 1.8px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10pt;
+      font-weight: 900;
+      z-index: 3;
+    }
+
+    body.mode-bw .cave-num {
+      background: #ffffff;
+    }
+
+    .cave-tag {
+      position: absolute;
+      top: 2.6mm;
+      right: 3mm;
+      background: var(--paper);
+      border: 1.4px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4mm 2.4mm;
+      font-size: 7.4pt;
+      font-weight: 800;
+      z-index: 3;
+    }
+
+    /* Page 2: Hidden Bold Creatures */
+    .hidden-cell {
+      position: relative;
+      border: 2px dashed var(--border-light);
+      border-radius: 4mm;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2mm;
+    }
+
+    .hidden-num {
+      position: absolute;
+      top: 2.4mm;
+      left: 2.8mm;
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .hidden-name {
+      position: absolute;
+      bottom: 1.8mm;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9.2pt;
+      font-weight: 900;
+      white-space: nowrap;
+      color: var(--ink);
+      background: #ffffff;
+      padding: 0 2mm;
+    }
+
+    /* Bottom Checklist / Wonder Box (Exact same height: 28mm) */
+    .cave-bottom-box {
+      height: 28mm;
+      margin-top: 4mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      padding: 2.2mm 3.6mm;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .cave-bottom-box.science {
+      background: var(--fill-lavender);
+    }
+
+    body.mode-bw .cave-bottom-box.science {
+      background: #ffffff;
+    }
+
+    .cb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.4pt;
+      font-weight: 900;
+      margin-bottom: 1.2mm;
+    }
+
+    .cb-head span.hint {
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8mm 3mm;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+      font-size: 8.2pt;
+      font-weight: 700;
+    }
+
+    .check-box {
+      width: 4.8mm;
+      height: 4.8mm;
+      border: 1.8px solid var(--border);
+      border-radius: 1.1mm;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .wonder-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    .wonder-text {
+      font-size: 8.3pt;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .wonder-text strong {
+      color: var(--ink);
+    }
+
+    .explorer-sign {
+      border: 1.6px dashed var(--border);
+      border-radius: 2.5mm;
+      padding: 1.8mm 3mm;
+      background: #ffffff;
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sign-blank {
+      display: inline-block;
+      width: 22mm;
+      border-bottom: 1.6px solid var(--border);
+      height: 3.6mm;
+      vertical-align: bottom;
+    }
+
+    /* Dark interior fill tuned for ambient occlusion + flashlight transmission */
+    :root {
+      --cave-dark: #1e293b;
+      --cave-dark-mid: #334155;
+      --dino-green: #4ade80;
+      --dino-green-light: #bbf7d0;
+      --stego-teal: #2dd4bf;
+      --stego-plate: #fbbf24;
+      --hog-brown: #b47b4e;
+      --hog-face: #fef3c7;
+      --sprite-yellow: #fde047;
+      --sprite-blue: #93c5fd;
+      --chest-brown: #c2783e;
+      --chest-gold: #facc15;
+      --cat-orange: #fb923c;
+      --cat-light: #ffedd5;
+    }
+
+    body.mode-bw {
+      --cave-dark: #2d3748;
+      --cave-dark-mid: #475569;
+      --dino-green: #ffffff;
+      --dino-green-light: #ffffff;
+      --stego-teal: #ffffff;
+      --stego-plate: #ffffff;
+      --hog-brown: #ffffff;
+      --hog-face: #ffffff;
+      --sprite-yellow: #ffffff;
+      --sprite-blue: #ffffff;
+      --chest-brown: #ffffff;
+      --chest-gold: #ffffff;
+      --cat-orange: #ffffff;
+      --cat-light: #ffffff;
+    }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #02 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (2页)</button>
+  </div>
+
+  <!-- Original Storybook SVG Symbols (Explicit stroke/fill attributes for PDF <use> compatibility) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Tiny alignment star -->
+      <symbol id="ico-align-star" viewBox="0 0 24 24">
+        <polygon stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" fill="none" points="12,2 15,9 22,9.8 16.6,14.5 18.2,21.5 12,17.8 5.8,21.5 7.4,14.5 2,9.8 9,9" />
+      </symbol>
+
+      <!-- Flashlight Icon -->
+      <symbol id="ico-flashlight" viewBox="0 0 80 60">
+        <!-- Light rays -->
+        <line stroke="var(--ink)" stroke-width="3" stroke-linecap="round" x1="60" y1="16" x2="74" y2="8" />
+        <line stroke="var(--ink)" stroke-width="3" stroke-linecap="round" x1="63" y1="30" x2="77" y2="30" />
+        <line stroke="var(--ink)" stroke-width="3" stroke-linecap="round" x1="60" y1="44" x2="74" y2="52" />
+        <!-- Torch body -->
+        <path stroke="var(--ink)" stroke-width="3.2" stroke-linejoin="round" fill="var(--fill-sun)" d="M8 22 H34 L46 12 H54 V48 H46 L34 38 H8 Q4 30 8 22 Z" />
+        <rect stroke="var(--ink)" stroke-width="2.4" fill="var(--paper)" x="16" y="26" width="12" height="8" rx="3" />
+        <line stroke="var(--ink)" stroke-width="2.6" x1="46" y1="12" x2="46" y2="48" />
+      </symbol>
+
+      <!-- 1. Cute Long-Neck Dino (Brachiosaurus) — extra bold 4px outline for backlight! -->
+      <symbol id="art-dino-long" viewBox="0 0 180 120">
+        <!-- Tail & Body -->
+        <path stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="var(--dino-green)" d="M18 96 Q38 92 52 72 Q70 50 100 58 Q112 62 118 72 L120 30 Q120 14 136 14 Q156 14 156 30 Q156 42 142 42 Q137 42 135 45 L134 94 Q134 102 124 102 H112 V88 Q96 92 78 88 V102 H62 V88 Q42 98 20 100 Z" />
+        <!-- Legs detail -->
+        <rect stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--dino-green)" x="62" y="80" width="16" height="22" rx="4" />
+        <rect stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--dino-green)" x="108" y="80" width="16" height="22" rx="4" />
+        <!-- Tummy & spots -->
+        <ellipse stroke="var(--ink)" stroke-width="2.4" fill="var(--dino-green-light)" cx="90" cy="70" rx="18" ry="11" />
+        <circle stroke="var(--ink)" stroke-width="2.4" fill="var(--dino-green-light)" cx="78" cy="68" r="5" />
+        <circle stroke="var(--ink)" stroke-width="2.4" fill="var(--dino-green-light)" cx="98" cy="62" r="4.5" />
+        <!-- Eye & Smile -->
+        <circle fill="var(--ink)" cx="141" cy="24" r="3.6" />
+        <circle fill="#ffffff" cx="142.2" cy="22.8" r="1.1" />
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none" d="M138 33 Q146 37 151 32" />
+        <!-- Little leaf beside mouth -->
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" fill="var(--dino-green-light)" d="M158 26 Q168 18 172 28 Q164 34 158 26 Z" />
+      </symbol>
+
+      <!-- 2. Cute Spiky-Back Dino (Stegosaurus) -->
+      <symbol id="art-dino-stego" viewBox="0 0 180 120">
+        <!-- Back plates -->
+        <polygon stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" fill="var(--stego-plate)" points="50,58 58,34 69,52" />
+        <polygon stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" fill="var(--stego-plate)" points="68,48 80,22 92,45" />
+        <polygon stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" fill="var(--stego-plate)" points="92,46 106,24 116,49" />
+        <polygon stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" fill="var(--stego-plate)" points="116,52 130,36 135,58" />
+        <!-- Tail spikes -->
+        <line stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round" x1="22" y1="84" x2="14" y2="70" />
+        <line stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round" x1="30" y1="82" x2="26" y2="66" />
+        <!-- Body -->
+        <path stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="var(--stego-teal)" d="M18 90 Q34 86 44 66 Q62 42 100 44 Q130 46 142 66 Q158 60 166 72 Q168 88 148 90 H136 V104 H118 V92 H80 V104 H62 V92 Q42 96 18 94 Z" />
+        <!-- Belly line -->
+        <path stroke="var(--ink)" stroke-width="2.4" fill="none" d="M62 82 Q98 92 134 82" />
+        <!-- Eye & happy smile -->
+        <circle fill="var(--ink)" cx="152" cy="70" r="3.6" />
+        <circle fill="#ffffff" cx="153.2" cy="68.8" r="1.1" />
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" fill="none" d="M148 80 Q156 85 162 79" />
+        <circle stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 2" fill="none" cx="143" cy="77" r="3.5" />
+      </symbol>
+
+      <!-- 3. Cozy Sleeping Hedgehog -->
+      <symbol id="art-hedgehog" viewBox="0 0 180 120">
+        <!-- Spiky shell -->
+        <path stroke="var(--ink)" stroke-width="4.2" stroke-linejoin="round" fill="var(--hog-brown)" d="M32 90 L24 72 L40 68 L36 48 L56 50 L58 30 L78 40 L90 22 L104 40 L122 30 L124 52 L144 48 L138 70 L148 90 Z" />
+        <!-- Cute rounded face -->
+        <path stroke="var(--ink)" stroke-width="3.8" stroke-linejoin="round" fill="var(--hog-face)" d="M40 88 Q42 54 90 54 Q134 54 148 76 Q156 88 140 94 H44 Q38 94 40 88 Z" />
+        <!-- Closed sleeping eyes -->
+        <path stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" fill="none" d="M104 72 Q112 78 120 72" />
+        <!-- Cute nose -->
+        <circle fill="var(--ink)" cx="148" cy="79" r="5" />
+        <!-- Tiny paws -->
+        <ellipse stroke="var(--ink)" stroke-width="3" fill="var(--hog-face)" cx="68" cy="96" rx="9" ry="6" />
+        <ellipse stroke="var(--ink)" stroke-width="3" fill="var(--hog-face)" cx="122" cy="96" rx="9" ry="6" />
+        <!-- Zzz floating -->
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M142 36 H154 L142 48 H154" />
+        <path stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M158 20 H168 L158 30 H168" />
+      </symbol>
+
+      <!-- 4. Glowing Star Sprite -->
+      <symbol id="art-star-sprite" viewBox="0 0 180 120">
+        <!-- Sparkles around -->
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none" d="M36 30 V44 M29 37 H43" />
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none" d="M146 28 V42 M139 35 H153" />
+        <circle stroke="var(--ink)" stroke-width="2.2" fill="var(--sprite-yellow)" cx="26" cy="76" r="4.5" />
+        <circle stroke="var(--ink)" stroke-width="2.2" fill="var(--sprite-yellow)" cx="156" cy="72" r="4" />
+        <!-- Wand -->
+        <line stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round" x1="120" y1="68" x2="146" y2="48" />
+        <polygon stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" fill="var(--sprite-yellow)" points="148,38 151,44 158,45 153,50 154,56 148,53 142,56 143,50 138,45 145,44" />
+        <!-- Big Star Body -->
+        <polygon stroke="var(--ink)" stroke-width="4.2" stroke-linejoin="round" fill="var(--sprite-yellow)" points="90,12 106,44 140,48 114,72 122,106 90,88 58,106 66,72 40,48 74,44" />
+        <!-- Little face inside star -->
+        <circle fill="var(--ink)" cx="80" cy="60" r="3.6" />
+        <circle fill="var(--ink)" cx="100" cy="60" r="3.6" />
+        <circle fill="#ffffff" cx="81.2" cy="58.8" r="1.1" />
+        <circle fill="#ffffff" cx="101.2" cy="58.8" r="1.1" />
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none" d="M82 70 Q90 78 98 70" />
+        <ellipse stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="2 2" fill="var(--sprite-blue)" cx="70" cy="68" rx="4.5" ry="2.8" />
+        <ellipse stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="2 2" fill="var(--sprite-blue)" cx="110" cy="68" rx="4.5" ry="2.8" />
+      </symbol>
+
+      <!-- 5. Magic Treasure Chest -->
+      <symbol id="art-treasure" viewBox="0 0 180 120">
+        <!-- Floating stars coming out -->
+        <polygon stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="round" fill="var(--chest-gold)" points="90,10 95,22 108,24 98,32 101,44 90,37 79,44 82,32 72,24 85,22" />
+        <polygon stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" fill="var(--chest-gold)" points="56,22 59,30 67,31 61,36 63,44 56,39 49,44 51,36 45,31 53,30" />
+        <polygon stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" fill="var(--chest-gold)" points="124,22 127,30 135,31 129,36 131,44 124,39 117,44 119,36 113,31 121,30" />
+        <!-- Open Lid -->
+        <path stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" fill="var(--chest-brown)" d="M36 52 Q90 36 144 52 L138 66 H42 Z" />
+        <!-- Gold Coins Pile -->
+        <ellipse stroke="var(--ink)" stroke-width="2.8" fill="var(--chest-gold)" cx="68" cy="66" rx="14" ry="8" />
+        <ellipse stroke="var(--ink)" stroke-width="2.8" fill="var(--chest-gold)" cx="94" cy="64" rx="16" ry="9" />
+        <ellipse stroke="var(--ink)" stroke-width="2.8" fill="var(--chest-gold)" cx="118" cy="66" rx="13" ry="8" />
+        <!-- Box Base -->
+        <rect stroke="var(--ink)" stroke-width="4.2" stroke-linejoin="round" fill="var(--chest-brown)" x="38" y="66" width="104" height="40" rx="4" />
+        <!-- Straps -->
+        <rect stroke="var(--ink)" stroke-width="3" fill="var(--chest-gold)" x="56" y="66" width="12" height="40" />
+        <rect stroke="var(--ink)" stroke-width="3" fill="var(--chest-gold)" x="112" y="66" width="12" height="40" />
+        <!-- Heart Lock -->
+        <rect stroke="var(--ink)" stroke-width="3.2" fill="var(--chest-gold)" x="80" y="72" width="20" height="20" rx="4" />
+        <circle fill="var(--ink)" cx="90" cy="80" r="3.2" />
+        <line stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" x1="90" y1="81" x2="90" y2="87" />
+      </symbol>
+
+      <!-- 6. Kitten Holding Daisy Flower -->
+      <symbol id="art-kitten-flower" viewBox="0 0 180 120">
+        <!-- Ears -->
+        <path stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" fill="var(--cat-orange)" d="M52 48 L44 16 L72 32 Z" />
+        <path stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" fill="var(--cat-orange)" d="M108 48 L116 16 L88 32 Z" />
+        <!-- Body -->
+        <ellipse stroke="var(--ink)" stroke-width="4" fill="var(--cat-orange)" cx="80" cy="92" rx="28" ry="18" />
+        <!-- Head -->
+        <ellipse stroke="var(--ink)" stroke-width="4.2" fill="var(--cat-orange)" cx="80" cy="54" rx="34" ry="26" />
+        <ellipse fill="var(--cat-light)" cx="80" cy="62" rx="18" ry="11" />
+        <!-- Stripes -->
+        <path stroke="var(--ink)" stroke-width="3" stroke-linecap="round" d="M74 30 V39 M80 28 V40 M86 30 V39" />
+        <!-- Eyes & mouth -->
+        <circle fill="var(--ink)" cx="67" cy="52" r="3.8" />
+        <circle fill="var(--ink)" cx="93" cy="52" r="3.8" />
+        <circle fill="#ffffff" cx="68.2" cy="50.8" r="1.2" />
+        <circle fill="#ffffff" cx="94.2" cy="50.8" r="1.2" />
+        <polygon fill="var(--ink)" points="80,60 76.5,56 83.5,56" />
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" fill="none" d="M73 64 Q76.5 68 80 63 Q83.5 68 87 64" />
+        <!-- Whiskers -->
+        <path stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" d="M36 55 L54 57 M36 63 L54 62 M124 55 L106 57 M124 63 L106 62" />
+        <!-- Big Daisy Flower held on the right -->
+        <line stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round" x1="128" y1="60" x2="112" y2="96" />
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--paper)" cx="128" cy="40" r="8" />
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--paper)" cx="141" cy="47" r="8" />
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--paper)" cx="141" cy="61" r="8" />
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--paper)" cx="128" cy="68" r="8" />
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--paper)" cx="115" cy="61" r="8" />
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--paper)" cx="115" cy="47" r="8" />
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--sprite-yellow)" cx="128" cy="54" r="9" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="pages">
+    <!-- ============================================================
+         PAGE 1 — 前页：神秘黑夜洞穴（把第 2 页对齐叠在下方）
+         ============================================================ -->
+    <section class="sheet" id="page-1">
+      <!-- Alignment Corner Stars (Identical on Page 1 & Page 2) -->
+      <span class="align-mark left"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#ico-align-star" /></svg></span>
+      <span class="align-mark right"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#ico-align-star" /></svg></span>
+      <span class="align-mark b-left"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#ico-align-star" /></svg></span>
+      <span class="align-mark b-right"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#ico-align-star" /></svg></span>
+
+      <!-- Top Header (Exact 29mm) -->
+      <div class="cave-top-band">
+        <div>
+          <h1 class="cave-title">手电筒魔法洞穴</h1>
+          <p class="cave-sub">把第 2 页对齐叠在这张<strong>正下方</strong>，关灯用手机手电筒从背面照一照，看看谁藏在里面！</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:2.5mm;">
+          <svg width="46" height="34" viewBox="0 0 80 60"><use href="#ico-flashlight" /></svg>
+          <span class="effort-pill"><span class="effort-dot"></span>零剪刀 · 3–6岁</span>
+        </div>
+      </div>
+
+      <!-- 2 x 3 Mysterious Dark Caves Grid (Exact 186mm x 196mm) -->
+      <div class="cave-grid">
+        <!-- Cave 1 -->
+        <div class="cave-cell theme-rock">
+          <span class="cave-num">1</span>
+          <span class="cave-tag">山洞</span>
+          <svg width="100%" height="100%" viewBox="0 0 340 232">
+            <!-- Rocks arch outer frame -->
+            <path stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" fill="var(--fill-stone)" d="M18 228 L34 112 Q88 34 170 30 Q252 34 306 112 L322 228 Z" />
+            <!-- Dark cave opening hides creature behind it -->
+            <path stroke="var(--ink)" stroke-width="3" fill="var(--cave-dark)" d="M58 228 Q58 66 170 62 Q282 66 282 228 Z" />
+            <!-- Subtle stars inside darkness -->
+            <circle fill="#ffffff" cx="106" cy="112" r="2.2" opacity="0.6" />
+            <circle fill="#ffffff" cx="236" cy="108" r="2.6" opacity="0.6" />
+            <circle fill="#ffffff" cx="170" cy="86" r="2" opacity="0.5" />
+            <text x="170" y="156" text-anchor="middle" font-size="18" font-weight="800" fill="#cbd5e1" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">照一照这里</text>
+          </svg>
+        </div>
+
+        <!-- Cave 2 -->
+        <div class="cave-cell theme-forest">
+          <span class="cave-num">2</span>
+          <span class="cave-tag">大树洞</span>
+          <svg width="100%" height="100%" viewBox="0 0 340 232">
+            <path stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" fill="var(--svg-leaf)" d="M22 228 Q16 110 88 64 Q124 22 170 28 Q216 22 252 64 Q324 110 318 228 Z" />
+            <ellipse stroke="var(--ink)" stroke-width="3" fill="var(--cave-dark)" cx="170" cy="134" rx="116" ry="74" />
+            <circle fill="#ffffff" cx="114" cy="104" r="2.2" opacity="0.6" />
+            <circle fill="#ffffff" cx="222" cy="102" r="2.2" opacity="0.6" />
+            <text x="170" y="142" text-anchor="middle" font-size="18" font-weight="800" fill="#cbd5e1" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">照一照这里</text>
+          </svg>
+        </div>
+
+        <!-- Cave 3 -->
+        <div class="cave-cell theme-forest">
+          <span class="cave-num">3</span>
+          <span class="cave-tag">草丛窝</span>
+          <svg width="100%" height="100%" viewBox="0 0 340 232">
+            <path stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" fill="var(--fill-mint)" d="M20 218 Q26 114 78 96 Q98 40 170 42 Q242 40 262 96 Q314 114 320 218 Z" />
+            <ellipse stroke="var(--ink)" stroke-width="3" fill="var(--cave-dark)" cx="170" cy="132" rx="118" ry="72" />
+            <circle fill="#ffffff" cx="110" cy="116" r="2" opacity="0.55" />
+            <circle fill="#ffffff" cx="232" cy="112" r="2.4" opacity="0.55" />
+            <text x="170" y="140" text-anchor="middle" font-size="18" font-weight="800" fill="#cbd5e1" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">照一照这里</text>
+          </svg>
+        </div>
+
+        <!-- Cave 4 -->
+        <div class="cave-cell theme-night">
+          <span class="cave-num">4</span>
+          <span class="cave-tag">星空窗</span>
+          <svg width="100%" height="100%" viewBox="0 0 340 232">
+            <rect stroke="var(--ink)" stroke-width="3.5" fill="var(--fill-sky)" x="26" y="26" width="288" height="184" rx="28" />
+            <rect stroke="var(--ink)" stroke-width="3" fill="var(--cave-dark)" x="48" y="48" width="244" height="142" rx="24" />
+            <circle fill="#ffffff" cx="84" cy="84" r="2.6" opacity="0.65" />
+            <circle fill="#ffffff" cx="256" cy="82" r="2.2" opacity="0.65" />
+            <circle fill="#ffffff" cx="220" cy="164" r="2.4" opacity="0.5" />
+            <text x="170" y="128" text-anchor="middle" font-size="18" font-weight="800" fill="#cbd5e1" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">照一照这里</text>
+          </svg>
+        </div>
+
+        <!-- Cave 5 -->
+        <div class="cave-cell theme-rock">
+          <span class="cave-num">5</span>
+          <span class="cave-tag">海边洞</span>
+          <svg width="100%" height="100%" viewBox="0 0 340 232">
+            <path stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" fill="var(--fill-sun)" d="M24 218 L48 54 Q170 22 292 54 L316 218 Z" />
+            <ellipse stroke="var(--ink)" stroke-width="3" fill="var(--cave-dark)" cx="170" cy="128" rx="116" ry="74" />
+            <circle fill="#ffffff" cx="106" cy="100" r="2.2" opacity="0.55" />
+            <circle fill="#ffffff" cx="236" cy="102" r="2.2" opacity="0.55" />
+            <text x="170" y="136" text-anchor="middle" font-size="18" font-weight="800" fill="#cbd5e1" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">照一照这里</text>
+          </svg>
+        </div>
+
+        <!-- Cave 6 -->
+        <div class="cave-cell theme-night">
+          <span class="cave-num">6</span>
+          <span class="cave-tag">小帐篷</span>
+          <svg width="100%" height="100%" viewBox="0 0 340 232">
+            <polygon stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" fill="var(--fill-coral)" points="170,22 318,214 22,214" />
+            <ellipse stroke="var(--ink)" stroke-width="3" fill="var(--cave-dark)" cx="170" cy="134" rx="108" ry="68" />
+            <circle fill="#ffffff" cx="122" cy="112" r="2.2" opacity="0.55" />
+            <circle fill="#ffffff" cx="218" cy="112" r="2.2" opacity="0.55" />
+            <text x="170" y="142" text-anchor="middle" font-size="18" font-weight="800" fill="#cbd5e1" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">照一照这里</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Checklist (Exact 28mm) -->
+      <div class="cave-bottom-box">
+        <div class="cb-head">
+          <span>小小探险家发现清单（每照到一个，就打一个勾！）</span>
+          <span class="hint">玩法秘诀：先猜猜再照，更好玩哦</span>
+        </div>
+        <div class="check-grid">
+          <div class="check-item"><span class="check-box"></span>1. 长脖子小恐龙</div>
+          <div class="check-item"><span class="check-box"></span>2. 背上有刺的小恐龙</div>
+          <div class="check-item"><span class="check-box"></span>3. 睡觉的小刺猬</div>
+          <div class="check-item"><span class="check-box"></span>4. 发光小星星精灵</div>
+          <div class="check-item"><span class="check-box"></span>5. 闪亮神秘小宝箱</div>
+          <div class="check-item"><span class="check-box"></span>6. 抱花的小橘猫</div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #02 手电筒魔法洞穴</span>
+        <span>前页（洞穴遮罩层）· 第 1 / 2 页 · 瑞吉欧光影启蒙</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — 后页：藏起来的魔法小伙伴（对齐叠在第 1 页下面）
+         ============================================================ -->
+    <section class="sheet" id="page-2">
+      <!-- Alignment Corner Stars (Identical on Page 1 & Page 2) -->
+      <span class="align-mark left"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#ico-align-star" /></svg></span>
+      <span class="align-mark right"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#ico-align-star" /></svg></span>
+      <span class="align-mark b-left"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#ico-align-star" /></svg></span>
+      <span class="align-mark b-right"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#ico-align-star" /></svg></span>
+
+      <!-- Top 30-Second Parent Guide (Exact 29mm matching Page 1!) -->
+      <div class="cave-top-band guide">
+        <div style="flex:1;">
+          <h2 class="guide-mini-title">
+            家长 30 秒极简指南 · 后页（藏起来的魔法小伙伴）
+          </h2>
+          <ul class="guide-mini-steps">
+            <li><strong>① 对齐叠好：</strong>把第 1 页放在本页正上方（四角小星星对齐，可用回形针夹住）。</li>
+            <li><strong>② 关灯开照：</strong>调暗房间灯，手机手电筒紧贴本页<strong>背面</strong>慢慢扫过。</li>
+            <li><strong>③ 启发提问：</strong>“你先看到了长长的脖子还是尖尖的背？猜猜是谁？”</li>
+            <li><strong>④ 二次涂色：</strong>全部找到后抽出本页，它就是一张大号涂色画纸！</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2 x 3 Aligned Bold Hidden Creatures Grid (Exact 186mm x 196mm) -->
+      <div class="cave-grid">
+        <div class="hidden-cell">
+          <span class="hidden-num">#1</span>
+          <svg width="248" height="166" viewBox="0 0 180 120"><use href="#art-dino-long" /></svg>
+          <span class="hidden-name">微笑小长颈龙</span>
+        </div>
+
+        <div class="hidden-cell">
+          <span class="hidden-num">#2</span>
+          <svg width="248" height="166" viewBox="0 0 180 120"><use href="#art-dino-stego" /></svg>
+          <span class="hidden-name">挥手小剑龙</span>
+        </div>
+
+        <div class="hidden-cell">
+          <span class="hidden-num">#3</span>
+          <svg width="248" height="166" viewBox="0 0 180 120"><use href="#art-hedgehog" /></svg>
+          <span class="hidden-name">睡觉的小刺猬</span>
+        </div>
+
+        <div class="hidden-cell">
+          <span class="hidden-num">#4</span>
+          <svg width="248" height="166" viewBox="0 0 180 120"><use href="#art-star-sprite" /></svg>
+          <span class="hidden-name">发光星星精灵</span>
+        </div>
+
+        <div class="hidden-cell">
+          <span class="hidden-num">#5</span>
+          <svg width="248" height="166" viewBox="0 0 180 120"><use href="#art-treasure" /></svg>
+          <span class="hidden-name">闪亮小宝箱</span>
+        </div>
+
+        <div class="hidden-cell">
+          <span class="hidden-num">#6</span>
+          <svg width="248" height="166" viewBox="0 0 180 120"><use href="#art-kitten-flower" /></svg>
+          <span class="hidden-name">抱花的小橘猫</span>
+        </div>
+      </div>
+
+      <!-- Bottom Science Wonder Box (Exact 28mm) -->
+      <div class="cave-bottom-box science">
+        <div class="wonder-row" style="height:100%;">
+          <div class="wonder-text">
+            <strong>小科学秘密：为什么手电筒能“变魔术”？</strong><br />
+            白纸并不是完全挡住光的铁板，它会让一部分光<strong>透过去</strong>（光的透射）；黑粗线条把光挡住了，所以在亮光的衬托下，藏着的小动物一下子就跳出来啦！
+          </div>
+          <div class="explorer-sign">
+            小探险家：<span class="sign-blank"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #02 手电筒魔法洞穴</span>
+        <span>后页（隐藏图案 + 涂色页）· 第 2 / 2 页 · CC BY-SA 4.0 开源免费</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function setMode(mode) {
+      document.body.classList.remove("mode-bw", "mode-color");
+      document.body.classList.add(mode === "color" ? "mode-color" : "mode-bw");
+      document.getElementById("btn-bw").classList.toggle("active", mode === "bw");
+      document.getElementById("btn-color").classList.toggle("active", mode === "color");
+    }
+  </script>
+</body>
+</html>

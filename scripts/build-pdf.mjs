@@ -6,9 +6,12 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const KITS_DIR = path.join(ROOT, "kits");
+const DOCS_DOWNLOADS_DIR = path.join(ROOT, "docs", "downloads");
 
 const KIT_LABELS = {
   "01-rescue-bridge": "PaperSpark-Kit01-小小救援队",
+  "02-flashlight-cave": "PaperSpark-Kit02-手电筒魔法洞穴",
+  "03-icecream-shop": "PaperSpark-Kit03-魔法冰淇淋小店",
 };
 
 function findBrowser() {
@@ -121,6 +124,13 @@ function buildKit(browser, kitName) {
         throw new Error(`生成的 PDF 异常过小 (${stat.size} bytes): ${outPath}`);
       }
       console.log(`  ✓ 完成 (${formatSizeKB(stat.size)})`);
+
+      // Sync PDF into docs/downloads/<kit>/ for GitHub Pages and offline file:// links
+      const webKitDir = path.join(DOCS_DOWNLOADS_DIR, kitName);
+      fs.mkdirSync(webKitDir, { recursive: true });
+      const webOutPath = path.join(webKitDir, path.basename(outPath));
+      fs.copyFileSync(outPath, webOutPath);
+      console.log(`  ↳ 已同步至：${path.relative(ROOT, webOutPath)}`);
     }
   } finally {
     for (const t of targets) {

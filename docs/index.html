@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark 纸间火花 — 3–6 岁开源无屏幕 A4 启蒙站</title>
+  <meta name="description" content="AI 在幕后备课，孩子在台前动手。面向 3–6 岁儿童的开源无屏幕 A4 可打印启蒙活动包，支持按孩子兴趣智能推荐。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 100 100">
+            <path stroke="#1e293b" stroke-width="5" fill="#f4b860" d="M22 40 L16 14 Q28 14 38 28 Z" />
+            <path stroke="#1e293b" stroke-width="5" fill="#f4b860" d="M78 40 L84 14 Q72 14 62 28 Z" />
+            <ellipse stroke="#1e293b" stroke-width="5" fill="#f4b860" cx="50" cy="54" rx="34" ry="28" />
+            <ellipse fill="#fff3d6" cx="50" cy="64" rx="18" ry="12" />
+            <circle fill="#1e293b" cx="37" cy="50" r="4.5" />
+            <circle fill="#1e293b" cx="63" cy="50" r="4.5" />
+            <ellipse fill="#1e293b" cx="50" cy="59" rx="4.5" ry="3" />
+          </svg>
+        </span>
+        <span>
+          PaperSpark 纸间火花
+          <small>3–6 岁无屏幕 A4 启蒙站</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#recommender">兴趣推荐</a>
+        <a href="#kits">活动包下载</a>
+        <a href="#pedagogy">教育理念</a>
+        <a href="#roadmap">路线图</a>
+      </nav>
+
+      <div class="played-counter" title="仅保存在你的浏览器本地，不收集任何个人数据">
+        <span>本地打卡</span>
+        <span id="played-count">0 / 3</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <span class="hero-eyebrow">开源 · 免费 · 零屏幕 · 100% 原创无版权纠纷</span>
+          <h1>AI 在幕后备课，<br />孩子在台前动手。</h1>
+          <p class="lead">
+            专为 <strong>3–6 岁</strong> 开蒙儿童设计的极简 A4 可打印启蒙包。白天在办公室顺手打印 1–2 页黑白线稿，
+            下班带回家陪孩子关灯探险、剪剪贴贴、开个小店——不用背知识点，照着玩就能启蒙艺术与科技。
+          </p>
+          <div class="hero-stats">
+            <span class="stat-pill">3 套可立即打印</span>
+            <span class="stat-pill">主打 1–2 页极简款</span>
+            <span class="stat-pill">黑白打印即可涂色</span>
+            <span class="stat-pill">CC BY-SA 4.0 开源</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="mascot-bubble" aria-hidden="true">
+            <svg width="132" height="132" viewBox="0 0 100 100">
+              <path stroke="#1e293b" stroke-width="3.6" stroke-linejoin="round" fill="#f4b860" d="M22 40 L16 14 Q28 14 38 28 Z" />
+              <path stroke="#1e293b" stroke-width="3.6" stroke-linejoin="round" fill="#f4b860" d="M78 40 L84 14 Q72 14 62 28 Z" />
+              <path stroke="#1e293b" stroke-width="2.2" fill="#fda4af" d="M23 34 L20 20 Q28 21 33 29 Z" />
+              <path stroke="#1e293b" stroke-width="2.2" fill="#fda4af" d="M77 34 L80 20 Q72 21 67 29 Z" />
+              <path stroke="#1e293b" stroke-width="3.4" fill="#f43f5e" d="M26 78 Q50 96 74 78 L70 68 Q50 75 30 68 Z" />
+              <polygon stroke="#1e293b" stroke-width="2" fill="#facc15" points="50,74 52.2,78.5 57.2,79.2 53.6,82.6 54.4,87.5 50,85.2 45.6,87.5 46.4,82.6 42.8,79.2 47.8,78.5" />
+              <ellipse stroke="#1e293b" stroke-width="3.6" fill="#f4b860" cx="50" cy="49" rx="34" ry="27" />
+              <path fill="#fff3d6" d="M22 54 Q26 39 40 46 Q50 40 60 46 Q74 39 78 54 Q76 72 50 74 Q24 72 22 54 Z" />
+              <ellipse stroke="#1e293b" stroke-width="2.2" fill="#fff3d6" cx="50" cy="59" rx="14" ry="10" />
+              <path stroke="#1e293b" stroke-width="2.8" fill="#38bdf8" d="M31 28 Q50 16 69 28 L66 34 Q50 28 34 34 Z" />
+              <circle stroke="#1e293b" stroke-width="2" fill="#facc15" cx="50" cy="25" r="4.5" />
+              <circle fill="#1e293b" cx="37" cy="46" r="4" />
+              <circle fill="#1e293b" cx="63" cy="46" r="4" />
+              <circle fill="#fff" cx="38.2" cy="44.8" r="1.3" />
+              <circle fill="#fff" cx="64.2" cy="44.8" r="1.3" />
+              <ellipse fill="#fda4af" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 2" cx="27" cy="56" rx="4.5" ry="2.8" />
+              <ellipse fill="#fda4af" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 2" cx="73" cy="56" rx="4.5" ry="2.8" />
+              <ellipse fill="#1e293b" cx="50" cy="55" rx="4" ry="2.8" />
+              <path stroke="#1e293b" stroke-width="2.4" fill="none" stroke-linecap="round" d="M43 61 Q47 65 50 61 Q53 65 57 61" />
+            </svg>
+          </div>
+          <span class="mascot-caption">原创队长 · 小柴犬豆豆</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interest Recommender -->
+    <section class="recommender" id="recommender">
+      <div class="rec-box">
+        <div class="rec-head">
+          <h2>今天孩子对什么感兴趣？输入关键词立刻推荐</h2>
+          <div class="rec-actions">
+            <button type="button" class="btn btn-sun" id="btn-random">摇一个今晚游戏</button>
+            <button type="button" class="btn" id="btn-reset">重置筛选</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="试试输入：恐龙、手电筒、冰淇淋、过家家、佩奇、汪汪队、冰雪、萌可…"
+            autocomplete="off"
+          />
+          <button type="button" id="search-clear" class="search-clear" aria-label="清空搜索">×</button>
+        </div>
+
+        <div id="ip-notice" class="ip-notice" role="status"></div>
+
+        <div class="filter-group">
+          <span class="filter-label">兴趣标签</span>
+          <div id="interest-chips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+
+        <div class="filter-row-inline">
+          <label class="mini-filter">
+            <span>孩子年龄</span>
+            <select id="filter-age">
+              <option value="all">全部年龄 (3–6 岁)</option>
+              <option value="3-4">3–4 岁（入门超轻量）</option>
+              <option value="4-5">4–5 岁</option>
+              <option value="5-6">5–6 岁（进阶挑战）</option>
+            </select>
+          </label>
+          <label class="mini-filter">
+            <span>家长准备精力 / 手工难度</span>
+            <select id="filter-effort">
+              <option value="all">全部难度</option>
+              <option value="zero-cut">🟢 零剪刀（打出来直接玩）</option>
+              <option value="straight-cut">🟡 只剪大块直线</option>
+              <option value="fold-craft">🟠 简单折剪 + 小实验</option>
+            </select>
+          </label>
+          <label class="mini-filter">
+            <span>想侧重的启蒙方向</span>
+            <select id="filter-domain">
+              <option value="all">全部方向</option>
+              <option value="science">科学探索</option>
+              <option value="art">艺术美育</option>
+              <option value="math">数理逻辑</option>
+              <option value="pretend">假装游戏 / 过家家</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommended Kits -->
+    <section id="kits">
+      <div class="section-head">
+        <h2>为你推荐的活动包</h2>
+        <p id="results-summary"></p>
+      </div>
+      <div class="kits-grid" id="kits-grid"></div>
+    </section>
+
+    <!-- Classic Pedagogy -->
+    <section id="pedagogy">
+      <div class="section-head">
+        <h2>我们的设计来自这些 3–6 岁教育经典</h2>
+        <p>把专家的经典理念，变成家长下班后 2 分钟就能开玩的小游戏</p>
+      </div>
+      <div class="pedagogy-grid">
+        <div class="ped-card">
+          <span class="ped-book">蒙台梭利《童年的秘密》</span>
+          <h3>孤立难度 · 错误控制</h3>
+          <p>每个活动只聚焦 1 个小目标，不让剪纸、识字、逻辑混在一起压垮孩子；让孩子自己一眼看出对错。</p>
+        </div>
+        <div class="ped-card">
+          <span class="ped-book">瑞吉欧《儿童的一百种语言》</span>
+          <h3>光影 · 自然 · 多感官</h3>
+          <p>启蒙不必总坐在桌前！手电筒、窗户阳光、树叶花瓣，都能变成孩子惊呼连连的科学艺术课。</p>
+        </div>
+        <div class="ped-card">
+          <span class="ped-book">维果茨基 · 假装游戏</span>
+          <h3>过家家是最好的课堂</h3>
+          <p>在“开冰淇淋店 / 动物救援队”的角色扮演里，孩子自然而然学会点数、分类、表达与合作。</p>
+        </div>
+        <div class="ped-card">
+          <span class="ped-book">皮亚杰 &amp; 福禄贝尔</span>
+          <h3>从双手摸得到的世界出发</h3>
+          <p>3–6 岁靠具象操作认识规律。把平纸折成波浪、用圆和三角拼城堡，手在动，大脑也在长大。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Roadmap -->
+    <section id="roadmap">
+      <div class="section-head">
+        <h2>即将上线的极简迷你包（路线图）</h2>
+        <p>欢迎到 GitHub Issues 留下试玩反馈或许愿新主题</p>
+      </div>
+      <div class="roadmap-grid" id="roadmap-grid"></div>
+    </section>
+  </main>
+
+  <!-- Kit Detail Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modal-close" aria-label="关闭窗口">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PaperSpark 纸间火花</strong> · 面向 3–6 岁儿童的开源无屏幕 A4 启蒙项目
+      </div>
+      <div>
+        代码协议：MIT · 图纸与内容协议：CC BY-SA 4.0 · 100% 原创无第三方商业 IP
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data/kits.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
