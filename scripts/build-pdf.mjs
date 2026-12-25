@@ -1,0 +1,168 @@
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const KITS_DIR = path.join(ROOT, "kits");
+
+const KIT_LABELS = {
+  "01-rescue-bridge": "PaperSpark-Kit01-小小救援队",
+};
+
+function findBrowser() {
+  const candidates = [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+  ];
+  for (const bin of candidates) {
+    if (fs.existsSync(bin)) return bin;
+  }
+  throw new Error(
+    "未找到 Chrome 或 Edge 浏览器。请先安装其中之一后再运行 PDF 生成脚本。"
+  );
+}
+
+function setBodyMode(html, mode) {
+  const className = mode === "bw" ? "mode-bw" : "mode-color";
+  if (/<body\s+class="[^"]*"/i.test(html)) {
+    return html.replace(/<body\s+class="[^"]*"/i, `<body class="${className}"`);
+  }
+  if (/<body\b[^>]*>/i.test(html)) {
+    return html.replace(/<body\b([^>]*)>/i, `<body class="${className}"$1>`);
+  }
+  throw new Error("HTML 文件中未找到 <body> 标签");
+}
+
+function formatSizeKB(bytes) {
+  return `${(bytes / 1024).toFixed(1)} KB`;
+}
+
+function buildKit(browser, kitName) {
+  const kitDir = path.join(KITS_DIR, kitName);
+  const srcHtmlPath = path.join(kitDir, "index.html");
+  if (!fs.existsSync(srcHtmlPath)) {
+    console.warn(`跳过 ${kitName}：未找到 index.html`);
+    return;
+  }
+
+  const distDir = path.join(kitDir, "dist");
+  fs.mkdirSync(distDir, { recursive: true });
+
+  const rawHtml = fs.readFileSync(srcHtmlPath, "utf8");
+  const baseLabel = KIT_LABELS[kitName] || `PaperSpark-${kitName}`;
+
+  const targets = [
+    {
+      mode: "bw",
+      suffix: "黑白涂色版-A4.pdf",
+      tmpFile: path.join(kitDir, "_render_bw.tmp.html"),
+    },
+    {
+      mode: "color",
+      suffix: "彩色打印版-A4.pdf",
+      tmpFile: path.join(kitDir, "_render_color.tmp.html"),
+    },
+  ];
+
+  const userDataDir = path.join(kitDir, "_chrome_profile.tmp");
+
+  try {
+    for (const t of targets) {
+      const html = setBodyMode(rawHtml, t.mode);
+      fs.writeFileSync(t.tmpFile, html, "utf8");
+
+      const outPath = path.join(distDir, `${baseLabel}-${t.suffix}`);
+      const fileUrl = pathToFileURL(t.tmpFile).href;
+
+      const args = [
+        "--headless=new",
+        "--disable-gpu",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--allow-file-access-from-files",
+        "--no-pdf-header-footer",
+        `--user-data-dir=${userDataDir}`,
+        `--print-to-pdf=${outPath}`,
+        fileUrl,
+      ];
+
+      console.log(`正在生成：${path.relative(ROOT, outPath)} ...`);
+      const res = spawnSync(browser, args, {
+        stdio: "pipe",
+        timeout: 60000,
+      });
+
+      if (res.status !== 0 || !fs.existsSync(outPath)) {
+        // Fallback to legacy --headless if --headless=new fails
+        const fallbackArgs = args.map((a) =>
+          a === "--headless=new" ? "--headless" : a
+        );
+        const res2 = spawnSync(browser, fallbackArgs, {
+          stdio: "pipe",
+          timeout: 60000,
+        });
+        if (res2.status !== 0 || !fs.existsSync(outPath)) {
+          throw new Error(
+            `生成失败 (${outPath}):\n${res.stderr?.toString() || ""}\n${res2.stderr?.toString() || ""}`
+          );
+        }
+      }
+
+      const stat = fs.statSync(outPath);
+      if (stat.size < 1024) {
+        throw new Error(`生成的 PDF 异常过小 (${stat.size} bytes): ${outPath}`);
+      }
+      console.log(`  ✓ 完成 (${formatSizeKB(stat.size)})`);
+    }
+  } finally {
+    for (const t of targets) {
+      if (fs.existsSync(t.tmpFile)) {
+        try {
+          fs.unlinkSync(t.tmpFile);
+        } catch {
+          // ignore cleanup warning
+        }
+      }
+    }
+    if (fs.existsSync(userDataDir)) {
+      try {
+        fs.rmSync(userDataDir, { recursive: true, force: true });
+      } catch {
+        // ignore cleanup warning
+      }
+    }
+  }
+}
+
+function main() {
+  const browser = findBrowser();
+  console.log(`使用浏览器引擎：${browser}`);
+
+  const requestedKit = process.argv[2];
+  const kitNames = requestedKit
+    ? [requestedKit]
+    : fs
+        .readdirSync(KITS_DIR, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => d.name)
+        .sort();
+
+  if (kitNames.length === 0) {
+    throw new Error("未在 kits/ 目录下找到任何活动包。");
+  }
+
+  for (const kit of kitNames) {
+    buildKit(browser, kit);
+  }
+  console.log("\n全部 PDF 生成完成！");
+}
+
+main();

@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #01 — 小小救援队：地图与造桥任务</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <style>
+    /* ============================================================
+       Kit #01 Specific Styles (Exact A4 mm Geometry)
+       ============================================================ */
+
+    /* ---- Reusable badges / chips / headers ---- */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 2.5mm;
+      margin-bottom: 3.5mm;
+    }
+
+    .page-header .ph-left {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+    }
+
+    .page-header .ph-num {
+      width: 9mm;
+      height: 9mm;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--fill-sun);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13pt;
+      flex-shrink: 0;
+    }
+
+    .page-header h2 {
+      margin: 0;
+      font-size: 16pt;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .page-header .ph-sub {
+      margin: 0.6mm 0 0;
+      font-size: 9pt;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      background: var(--fill-sky);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 0.8mm 3.2mm;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ---- Page 1: Parent Guide ---- */
+    .p1-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+      background: var(--fill-sun);
+      border: 2.2px solid var(--border);
+      border-radius: 4mm;
+      padding: 3.2mm 4.8mm;
+      margin-bottom: 3mm;
+    }
+
+    .p1-hero-badge {
+      display: inline-block;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 0.5mm 3mm;
+      font-size: 8.2pt;
+      font-weight: 700;
+      margin-bottom: 1.2mm;
+    }
+
+    .p1-hero h1 {
+      margin: 0;
+      font-size: 20pt;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .p1-hero .tagline {
+      margin: 1mm 0 2mm;
+      font-size: 9.6pt;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8mm;
+    }
+
+    .meta-pill {
+      background: var(--paper);
+      border: 1.4px solid var(--border);
+      border-radius: 2mm;
+      padding: 0.6mm 2.4mm;
+      font-size: 8.2pt;
+      font-weight: 700;
+    }
+
+    .p1-hero-art {
+      width: 28mm;
+      height: 28mm;
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .p1-sec-title {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      font-size: 11pt;
+      font-weight: 800;
+      margin: 0 0 1.8mm;
+    }
+
+    .p1-sec-num {
+      width: 5.4mm;
+      height: 5.4mm;
+      border-radius: 1.6mm;
+      border: 1.5px solid var(--border);
+      background: var(--fill-coral);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.8pt;
+      font-weight: 800;
+    }
+
+    .p1-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+      margin-bottom: 3mm;
+    }
+
+    .p1-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2.8mm;
+      margin-bottom: 3mm;
+    }
+
+    .info-card {
+      border: 1.6px solid var(--border);
+      border-radius: 3mm;
+      padding: 2.2mm 3mm;
+      background: var(--paper);
+    }
+
+    .info-card.tint-sky { background: var(--fill-sky); }
+    .info-card.tint-mint { background: var(--fill-mint); }
+    .info-card.tint-coral { background: var(--fill-coral); }
+    .info-card.tint-lavender { background: var(--fill-lavender); }
+    .info-card.tint-sun { background: var(--fill-sun); }
+
+    .info-card h3 {
+      margin: 0 0 1mm;
+      font-size: 9.4pt;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 4.2mm;
+      font-size: 8.4pt;
+      line-height: 1.46;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 8.3pt;
+      line-height: 1.44;
+      color: var(--ink-soft);
+    }
+
+    .p1-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2mm;
+      margin-bottom: 3mm;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 2.8mm;
+      border: 1.6px solid var(--border);
+      border-radius: 3mm;
+      padding: 2mm 3.2mm;
+      background: var(--paper);
+    }
+
+    .flow-badge {
+      min-width: 16mm;
+      padding: 1mm 1.8mm;
+      border-radius: 2mm;
+      border: 1.5px solid var(--border);
+      text-align: center;
+      font-size: 8.2pt;
+      font-weight: 800;
+      background: var(--fill-sky);
+      flex-shrink: 0;
+    }
+    .flow-step:nth-child(2) .flow-badge { background: var(--fill-sun); }
+    .flow-step:nth-child(3) .flow-badge { background: var(--fill-mint); }
+
+    .flow-body {
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+
+    .flow-body strong {
+      font-size: 9.2pt;
+      display: block;
+      margin-bottom: 0.3mm;
+    }
+
+    .flow-page {
+      margin-left: auto;
+      font-size: 7.8pt;
+      font-weight: 700;
+      border: 1px dashed var(--border);
+      border-radius: 999px;
+      padding: 0.5mm 2.2mm;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .prompts-box {
+      border: 2px dashed var(--border);
+      border-radius: 3.5mm;
+      background: var(--fill-sky);
+      padding: 2.4mm 3.6mm;
+      margin-bottom: 2.8mm;
+    }
+
+    .prompts-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.3mm;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .prompts-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 2mm;
+      font-size: 8.5pt;
+      line-height: 1.38;
+    }
+
+    .prompts-list .q-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 4.6mm;
+      height: 4.6mm;
+      border-radius: 50%;
+      border: 1.3px solid var(--border);
+      background: var(--paper);
+      font-size: 7.2pt;
+      font-weight: 800;
+      margin-top: 0.2mm;
+      flex-shrink: 0;
+    }
+
+    .origin-note {
+      border-top: 1px dashed var(--border-light);
+      padding-top: 1.6mm;
+      font-size: 7.6pt;
+      color: var(--muted);
+      line-height: 1.4;
+      display: flex;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    /* ---- Page 2: Rescue Map ---- */
+    .map-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4mm;
+      border: 1.5px solid var(--border);
+      border-radius: 2.5mm;
+      padding: 1.8mm 3mm;
+      margin-bottom: 3.5mm;
+      background: var(--fill-sun);
+      font-size: 8.8pt;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.4mm;
+    }
+
+    .map-grid-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4mm;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 45.5mm);
+      grid-template-rows: repeat(5, 38mm);
+      border: 2.5px solid var(--border);
+      border-radius: 3mm;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .map-cell {
+      border: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5mm;
+      background: var(--paper);
+    }
+
+    .map-cell.road {
+      background: var(--paper);
+    }
+
+    .map-cell.river {
+      background: var(--fill-river);
+      border-left: 1px dashed var(--fill-river-wave);
+      border-right: 1px dashed var(--fill-river-wave);
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+
+    body.mode-bw .map-cell.river {
+      background: repeating-linear-gradient(
+        0deg,
+        #ffffff,
+        #ffffff 5mm,
+        #e2e8f0 5mm,
+        #e2e8f0 5.5mm
+      );
+    }
+
+    .map-cell.bridge-gap {
+      background: var(--fill-sun);
+      border: 2.2px dashed var(--border);
+    }
+
+    body.mode-bw .map-cell.bridge-gap {
+      background: #ffffff;
+    }
+
+    .map-cell.hq {
+      background: var(--fill-mint);
+    }
+
+    .map-cell.target {
+      background: var(--fill-coral);
+    }
+
+    .map-cell.target.duck {
+      background: var(--fill-sky);
+    }
+
+    .map-cell.target.bear {
+      background: var(--fill-sun);
+    }
+
+    .map-cell.obstacle {
+      background: var(--fill-stone);
+    }
+
+    body.mode-bw .map-cell.obstacle {
+      background: #f8fafc;
+    }
+
+    .cell-coord {
+      position: absolute;
+      top: 1.1mm;
+      left: 1.5mm;
+      font-size: 6.5pt;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cell-tag {
+      position: absolute;
+      top: 1mm;
+      right: 1.4mm;
+      font-size: 7pt;
+      font-weight: 800;
+      border: 1.2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2mm 1.8mm;
+      background: var(--paper);
+    }
+
+    .cell-label {
+      margin-top: 0.8mm;
+      font-size: 8.6pt;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .cell-label.soft {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 7.8pt;
+    }
+
+    .road-dots {
+      display: grid;
+      grid-template-columns: repeat(3, 4mm);
+      gap: 4mm;
+      opacity: 0.3;
+    }
+
+    .road-dots span {
+      width: 2mm;
+      height: 2mm;
+      border-radius: 50%;
+      background: var(--border);
+      display: block;
+    }
+
+    .code-strip-box {
+      border: 2px solid var(--border);
+      border-radius: 3mm;
+      padding: 2.8mm 3.5mm 3mm;
+      background: var(--fill-sky);
+    }
+
+    .code-strip-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.2mm;
+      font-size: 9.8pt;
+      font-weight: 800;
+    }
+
+    .code-strip-title span.hint {
+      font-size: 8pt;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .code-slots {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 2mm;
+    }
+
+    .code-slot {
+      height: 22.5mm;
+      border: 1.8px dashed var(--border);
+      border-radius: 2mm;
+      background: var(--paper);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 1.2mm;
+    }
+
+    .code-slot .slot-num {
+      position: absolute;
+      top: 0.9mm;
+      left: 1.3mm;
+      width: 4.5mm;
+      height: 4.5mm;
+      border-radius: 50%;
+      border: 1.2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7pt;
+      font-weight: 800;
+      background: var(--fill-sun);
+    }
+
+    /* ---- Page 3: Command Cards & Mission Cards ---- */
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(5, 31.5mm);
+      border: 1.8px dashed var(--cut-color);
+      margin-bottom: 4mm;
+    }
+
+    .cmd-card {
+      border: 1.5px dashed var(--cut-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2mm;
+      position: relative;
+      background: var(--paper);
+    }
+
+    .cmd-card.card-up { background: var(--fill-sky); }
+    .cmd-card.card-right { background: var(--fill-mint); }
+    .cmd-card.card-left { background: var(--fill-sun); }
+    .cmd-card.card-down { background: var(--fill-coral); }
+    .cmd-card.card-bridge { background: var(--fill-lavender); }
+    .cmd-card.card-goal { background: var(--fill-orange); }
+
+    body.mode-bw .cmd-card {
+      background: #ffffff;
+    }
+
+    .cmd-card .cmd-label {
+      font-size: 10pt;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .cmd-card .cmd-corner {
+      position: absolute;
+      top: 1.2mm;
+      left: 1.5mm;
+      font-size: 6.8pt;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+
+    .mission-card {
+      border: 2px dashed var(--cut-color);
+      border-radius: 2.5mm;
+      padding: 2.5mm 3mm;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 33mm;
+    }
+
+    .mission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--border-light);
+      padding-bottom: 1.2mm;
+    }
+
+    .mission-title {
+      font-size: 9.8pt;
+      font-weight: 800;
+    }
+
+    .mission-stars {
+      display: flex;
+      gap: 0.8mm;
+    }
+
+    .mission-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5mm;
+      flex: 1;
+    }
+
+    .mission-node {
+      width: 14mm;
+      height: 14mm;
+      border: 1.5px solid var(--border);
+      border-radius: 2mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--fill-sun);
+    }
+
+    .mission-node.blank {
+      border-style: dashed;
+      background: var(--paper);
+      font-size: 16pt;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .mission-desc {
+      font-size: 8.2pt;
+      text-align: center;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* ---- Page 4: Badges & Standees ---- */
+    .badges-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      margin-bottom: 5mm;
+    }
+
+    .badge-cut-box {
+      border: 1.8px dashed var(--cut-color);
+      border-radius: 3mm;
+      padding: 2.5mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper);
+      height: 100mm;
+      position: relative;
+    }
+
+    .badge-cut-hint {
+      position: absolute;
+      top: 1.6mm;
+      right: 2.2mm;
+      font-size: 7pt;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .standees-intro {
+      border: 1.5px solid var(--border);
+      border-radius: 2.5mm;
+      background: var(--fill-sun);
+      padding: 1.8mm 3mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.6pt;
+      font-weight: 700;
+    }
+
+    .standees-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.6mm;
+    }
+
+    .standee-unit {
+      border: 2px dashed var(--cut-color);
+      border-radius: 2mm;
+      display: flex;
+      flex-direction: column;
+      height: 112mm;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .standee-back {
+      height: 45mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2mm;
+      transform: rotate(180deg);
+      background: var(--fill-sky);
+      border-bottom: none;
+    }
+
+    body.mode-bw .standee-back {
+      background: #ffffff;
+    }
+
+    .standee-back .sb-title {
+      font-size: 9pt;
+      font-weight: 800;
+      margin-top: 1.5mm;
+      text-align: center;
+    }
+
+    .standee-back .sb-sub {
+      font-size: 7pt;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .standee-fold-line {
+      border-top: 2px dashed var(--fold-mountain-color);
+      position: relative;
+      height: 0;
+    }
+
+    .standee-fold-tag {
+      position: absolute;
+      top: -2.4mm;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--paper);
+      padding: 0 1.4mm;
+      font-size: 6.2pt;
+      font-weight: 800;
+      color: var(--fold-mountain-color);
+      white-space: nowrap;
+      border: 1px solid var(--fold-mountain-color);
+      border-radius: 999px;
+    }
+
+    .standee-front {
+      height: 47mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2mm 1.5mm 1.5mm;
+      background: var(--paper);
+    }
+
+    .standee-front .sf-name {
+      font-size: 9.2pt;
+      font-weight: 800;
+      margin-top: 1mm;
+      text-align: center;
+    }
+
+    .standee-base-fold {
+      border-top: 2px dotted var(--fold-valley-color);
+      position: relative;
+      height: 0;
+    }
+
+    .standee-base-tag {
+      position: absolute;
+      top: -2.3mm;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--paper);
+      padding: 0 1.2mm;
+      font-size: 6pt;
+      font-weight: 800;
+      color: var(--fold-valley-color);
+      white-space: nowrap;
+      border: 1px solid var(--fold-valley-color);
+      border-radius: 999px;
+    }
+
+    .standee-glue {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 7.2pt;
+      color: var(--ink-soft);
+      font-weight: 700;
+      background: var(--fill-sun);
+      padding: 1mm;
+    }
+
+    body.mode-bw .standee-glue {
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffffff,
+        #ffffff 3px,
+        #e2e8f0 3px,
+        #e2e8f0 4.2px
+      );
+    }
+
+    /* ---- Page 5: Bridge Engineering Templates ---- */
+    .bridge-panel {
+      border: 2px solid var(--border);
+      border-radius: 2.5mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .bridge-top-panel {
+      height: 112mm;
+    }
+
+    .bridge-bottom-panel {
+      height: 122mm;
+    }
+
+    .bridge-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2mm 3.5mm;
+      border-bottom: 1.5px solid var(--border);
+      background: var(--fill-sun);
+    }
+
+    .bridge-banner.wave {
+      background: var(--fill-mint);
+    }
+
+    .bridge-banner h3 {
+      margin: 0;
+      font-size: 11.5pt;
+      font-weight: 800;
+    }
+
+    .bridge-banner p {
+      margin: 0.4mm 0 0;
+      font-size: 8.2pt;
+      color: var(--ink-soft);
+    }
+
+    .bridge-surface {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .book-zone {
+      width: 28mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2mm;
+      padding: 2mm;
+      background: var(--fill-sky);
+      border-right: 2px dashed var(--border);
+      text-align: center;
+      font-size: 8.4pt;
+      font-weight: 800;
+      color: var(--ink-soft);
+      z-index: 1;
+    }
+
+    .book-zone.right {
+      border-right: none;
+      border-left: 2px dashed var(--border);
+    }
+
+    body.mode-bw .book-zone {
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffffff,
+        #ffffff 4px,
+        #e2e8f0 4px,
+        #e2e8f0 5.5px
+      );
+    }
+
+    .bridge-span {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--paper);
+    }
+
+    .flat-deck-art {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5mm;
+      padding: 4mm;
+      text-align: center;
+    }
+
+    .fold-strip {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 7.4pt;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .fold-strip.alt {
+      background: var(--fill-sky);
+    }
+
+    body.mode-bw .fold-strip.alt {
+      background: #f8fafc;
+    }
+
+    .fold-strip + .fold-strip.mountain,
+    .fold-strip + .fold-strip.valley {
+      border-top: none;
+    }
+
+    .fold-pill {
+      position: absolute;
+      top: -2.4mm;
+      background: var(--paper);
+      border: 1.2px solid var(--fold-mountain-color);
+      color: var(--fold-mountain-color);
+      border-radius: 999px;
+      padding: 0 2.4mm;
+      font-size: 6.8pt;
+      font-weight: 800;
+      line-height: 4.3mm;
+      z-index: 5;
+    }
+
+    .fold-pill.valley {
+      border-color: var(--fold-valley-color);
+      color: var(--fold-valley-color);
+    }
+
+    .fold-pill.p-left { left: 4mm; }
+    .fold-pill.p-right { right: 4mm; }
+
+    .bridge-cut-divider {
+      height: 12mm;
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      margin: 1mm 0;
+    }
+
+    .bridge-cut-divider .dash-line {
+      flex: 1;
+      border-top: 2.2px dashed var(--cut-color);
+    }
+
+    .bridge-cut-divider .cut-pill {
+      border: 1.4px solid var(--cut-color);
+      border-radius: 999px;
+      padding: 0.6mm 3mm;
+      font-size: 8.2pt;
+      font-weight: 800;
+      background: var(--paper);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2mm;
+    }
+
+    /* ---- Page 6: Lab Sheet & Drawing Canvas ---- */
+    .pk-box {
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      padding: 3mm 3.5mm;
+      background: var(--paper);
+      margin-bottom: 4mm;
+    }
+
+    .pk-title {
+      font-size: 11.5pt;
+      font-weight: 800;
+      margin: 0 0 2.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pk-title span.sub {
+      font-size: 8.5pt;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .pk-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5mm;
+      margin-bottom: 2.8mm;
+    }
+
+    .pk-col {
+      border: 1.8px solid var(--border);
+      border-radius: 2.8mm;
+      padding: 2.5mm 3mm;
+      background: var(--fill-sun);
+    }
+
+    .pk-col.wave {
+      background: var(--fill-mint);
+    }
+
+    body.mode-bw .pk-col,
+    body.mode-bw .pk-col.wave {
+      background: #ffffff;
+    }
+
+    .pk-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.2mm;
+      font-size: 9.8pt;
+      font-weight: 800;
+    }
+
+    .pk-tokens {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.8mm;
+      justify-items: center;
+    }
+
+    .pk-result-bar {
+      border: 1.8px dashed var(--border);
+      border-radius: 2.5mm;
+      padding: 2mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--fill-sky);
+      font-size: 9.5pt;
+      font-weight: 800;
+    }
+
+    body.mode-bw .pk-result-bar {
+      background: #f8fafc;
+    }
+
+    .pk-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 2mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 1.2mm 4mm;
+      background: var(--paper);
+      font-size: 9.2pt;
+      font-weight: 800;
+    }
+
+    .draw-box {
+      border: 2.2px solid var(--border);
+      border-radius: 4mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 146mm;
+      background: var(--paper);
+    }
+
+    .draw-header {
+      background: var(--fill-sun);
+      border-bottom: 1.8px solid var(--border);
+      padding: 2.4mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .draw-header h3 {
+      margin: 0;
+      font-size: 12pt;
+      font-weight: 800;
+    }
+
+    .draw-header span {
+      font-size: 8.4pt;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .draw-canvas-wrap {
+      flex: 1;
+      position: relative;
+      background: var(--paper);
+    }
+
+    .draw-keepsake {
+      border-top: 1.6px dashed var(--border);
+      padding: 2.6mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.2pt;
+      font-weight: 700;
+      background: var(--fill-sky);
+    }
+
+    body.mode-bw .draw-keepsake {
+      background: #ffffff;
+    }
+
+    .sign-line {
+      display: inline-block;
+      min-width: 40mm;
+      border-bottom: 1.6px solid var(--border);
+      height: 4.5mm;
+      vertical-align: bottom;
+    }
+
+    .date-line {
+      display: inline-block;
+      min-width: 10mm;
+      border-bottom: 1.6px solid var(--border);
+      height: 4.5mm;
+      vertical-align: bottom;
+    }
+  </style>
+</head>
+<body class="mode-bw">
+  <!-- Interactive Screen Preview Bar (hidden in print/PDF) -->
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #01 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (6页)</button>
+  </div>
+
+  <!-- ============================================================
+       Reusable Original Storybook SVG Symbol Library (No Emojis!)
+       100% Original Copyright-Free Artwork
+       ============================================================ -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Original Rescue Shiba Pup: 豆豆 -->
+      <symbol id="art-shiba" viewBox="0 0 100 100">
+        <!-- Ears -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-shiba)" d="M22 40 L16 14 Q28 14 38 28 Z" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-shiba)" d="M78 40 L84 14 Q72 14 62 28 Z" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-cheek)" d="M23 34 L20 20 Q28 21 33 29 Z" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-cheek)" d="M77 34 L80 20 Q72 21 67 29 Z" />
+        <!-- Bandana body base -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-truck-red)" d="M26 78 Q50 96 74 78 L70 68 Q50 75 30 68 Z" />
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-badge-star)" points="50,74 52.2,78.5 57.2,79.2 53.6,82.6 54.4,87.5 50,85.2 45.6,87.5 46.4,82.6 42.8,79.2 47.8,78.5" />
+        <!-- Head -->
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" fill="var(--svg-body-shiba)" cx="50" cy="49" rx="34" ry="27" />
+        <!-- Cream Shiba Cheeks & Muzzle -->
+        <path fill="var(--svg-body-shiba-light)" d="M22 54 Q26 39 40 46 Q50 40 60 46 Q74 39 78 54 Q76 72 50 74 Q24 72 22 54 Z" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-body-shiba-light)" cx="50" cy="59" rx="14" ry="10" />
+        <!-- Little rescue cap -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--svg-badge-ribbon)" d="M31 28 Q50 16 69 28 L66 34 Q50 28 34 34 Z" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-badge-star)" cx="50" cy="25" r="4.5" />
+        <!-- Eyes -->
+        <circle fill="var(--ink)" cx="37" cy="46" r="4" />
+        <circle fill="var(--ink)" cx="63" cy="46" r="4" />
+        <circle fill="#fff" cx="38.2" cy="44.8" r="1.3" />
+        <circle fill="#fff" cx="64.2" cy="44.8" r="1.3" />
+        <!-- Eyebrow dots -->
+        <ellipse fill="#fff" stroke="var(--ink)" stroke-width="1.2" cx="37" cy="37" rx="3.2" ry="1.9" />
+        <ellipse fill="#fff" stroke="var(--ink)" stroke-width="1.2" cx="63" cy="37" rx="3.2" ry="1.9" />
+        <!-- Rosy cheeks -->
+        <ellipse fill="var(--svg-cheek)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2" cx="27" cy="56" rx="4.5" ry="2.8" />
+        <ellipse fill="var(--svg-cheek)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2" cx="73" cy="56" rx="4.5" ry="2.8" />
+        <!-- Nose & Smile -->
+        <ellipse fill="var(--ink)" cx="50" cy="55" rx="4" ry="2.8" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none" d="M43 61 Q47 65 50 61 Q53 65 57 61" />
+      </symbol>
+
+      <!-- Original Kitten: 团团 -->
+      <symbol id="art-kitten" viewBox="0 0 100 100">
+        <!-- Ears -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-cat)" d="M23 44 L17 15 L42 29 Z" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-cat)" d="M77 44 L83 15 L58 29 Z" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-cheek)" d="M25 38 L22 23 L36 31 Z" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-cheek)" d="M75 38 L78 23 L64 31 Z" />
+        <!-- Collar & bell -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--svg-arrow-up)" d="M30 76 Q50 86 70 76 L68 85 Q50 93 32 85 Z" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="var(--svg-badge-star)" cx="50" cy="84" r="6" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="46" y1="84" x2="54" y2="84" />
+        <!-- Head -->
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" fill="var(--svg-body-cat)" cx="50" cy="52" rx="33" ry="26" />
+        <ellipse fill="var(--svg-body-cat-light)" cx="50" cy="60" rx="18" ry="12" />
+        <!-- Forehead stripes -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" d="M44 28 L44 37 M50 26 L50 38 M56 28 L56 37" />
+        <!-- Eyes -->
+        <circle fill="var(--ink)" cx="37" cy="49" r="3.8" />
+        <circle fill="var(--ink)" cx="63" cy="49" r="3.8" />
+        <circle fill="#fff" cx="38.2" cy="47.8" r="1.2" />
+        <circle fill="#fff" cx="64.2" cy="47.8" r="1.2" />
+        <!-- Nose & mouth -->
+        <polygon fill="var(--ink)" points="50,58 46.5,54 53.5,54" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none" d="M44 62 Q47 66 50 61 Q53 66 56 62" />
+        <!-- Whiskers -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M12 52 L28 54 M11 60 L28 59 M88 52 L72 54 M89 60 L72 59" />
+      </symbol>
+
+      <!-- Original Duckling: 嘎嘎 -->
+      <symbol id="art-duck" viewBox="0 0 100 100">
+        <!-- Tuft -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--svg-body-duck)" d="M46 18 Q40 7 50 10 Q56 4 58 17" />
+        <!-- Body -->
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-duck)" cx="50" cy="70" rx="28" ry="20" />
+        <!-- Wings -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--svg-body-duck)" d="M23 64 Q10 60 15 74 Q22 80 30 74" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--svg-body-duck)" d="M77 64 Q90 60 85 74 Q78 80 70 74" />
+        <!-- Head -->
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-duck)" cx="50" cy="40" r="24" />
+        <!-- Eyes -->
+        <circle fill="var(--ink)" cx="40" cy="36" r="3.6" />
+        <circle fill="var(--ink)" cx="60" cy="36" r="3.6" />
+        <circle fill="#fff" cx="41" cy="34.8" r="1.1" />
+        <circle fill="#fff" cx="61" cy="34.8" r="1.1" />
+        <!-- Bill -->
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--svg-body-duck-bill)" cx="50" cy="47" rx="11" ry="6.5" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M41 47 Q50 51 59 47" />
+        <!-- Feet -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--svg-body-duck-bill)" d="M35 88 L28 94 L42 94 Z M65 88 L58 94 L72 94 Z" />
+        <!-- Little sailor bow -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-arrow-up)" d="M36 66 L50 71 L64 66 L61 77 L50 73 L39 77 Z" />
+      </symbol>
+
+      <!-- Original Bear: 抱抱 -->
+      <symbol id="art-bear" viewBox="0 0 100 100">
+        <!-- Ears -->
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-bear)" cx="25" cy="28" r="12" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-body-bear-light)" cx="25" cy="28" r="6" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-bear)" cx="75" cy="28" r="12" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-body-bear-light)" cx="75" cy="28" r="6" />
+        <!-- Body -->
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-bear)" cx="50" cy="79" rx="25" ry="15" />
+        <!-- Head -->
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" fill="var(--svg-body-bear)" cx="50" cy="49" rx="31" ry="26" />
+        <!-- Snout -->
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--svg-body-bear-light)" cx="50" cy="58" rx="14" ry="10" />
+        <!-- Eyes -->
+        <circle fill="var(--ink)" cx="37" cy="45" r="3.6" />
+        <circle fill="var(--ink)" cx="63" cy="45" r="3.6" />
+        <circle fill="#fff" cx="38" cy="44" r="1.1" />
+        <circle fill="#fff" cx="64" cy="44" r="1.1" />
+        <!-- Nose & Smile -->
+        <ellipse fill="var(--ink)" cx="50" cy="54" rx="4.5" ry="3" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none" d="M44 61 Q50 66 56 61" />
+        <!-- Tiny honey pot badge -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--svg-badge-star)" d="M42 74 H58 L60 88 Q50 92 40 88 Z" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-body-duck-bill)" d="M40 74 Q50 70 60 74" />
+      </symbol>
+
+      <!-- Original Chunky Rescue Truck -->
+      <symbol id="art-truck" viewBox="0 0 110 90">
+        <!-- Siren Light -->
+        <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="var(--svg-badge-star)" x="43" y="13" width="16" height="10" rx="5" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="51" y1="6" x2="51" y2="10" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="39" y1="10" x2="42" y2="13" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="63" y1="10" x2="60" y2="13" />
+        <!-- Body -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-truck-red)" d="M12 64 V34 Q12 24 22 24 H66 L76 42 H92 Q99 42 99 50 V64 Q99 69 93 69 H18 Q12 69 12 64 Z" />
+        <!-- Cab Window -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="var(--svg-truck-win)" d="M49 30 H63 L70 43 H49 Z" />
+        <!-- White door stripe -->
+        <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-truck-cab)" x="16" y="48" width="79" height="8" rx="3" />
+        <!-- Star emblem -->
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-badge-star)" points="30,30 32.5,35 38,35.8 34,39.5 35,45 30,42.3 25,45 26,39.5 22,35.8 27.5,35" />
+        <!-- Headlight -->
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-badge-star)" cx="95" cy="54" r="4.2" />
+        <!-- Wheels -->
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-wheel)" cx="32" cy="70" r="12" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-hub)" cx="32" cy="70" r="5" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-wheel)" cx="79" cy="70" r="12" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-hub)" cx="79" cy="70" r="5" />
+      </symbol>
+
+      <!-- Rescue HQ House -->
+      <symbol id="art-hq" viewBox="0 0 100 100">
+        <!-- Flag -->
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" x1="50" y1="24" x2="50" y2="8" />
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--svg-flag)" points="50,9 72,15 50,21" />
+        <!-- Walls -->
+        <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-wall)" x="18" y="46" width="64" height="40" rx="3" />
+        <!-- Roof -->
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-roof)" points="10,48 50,20 90,48" />
+        <!-- Garage Door -->
+        <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--fill-sky)" x="34" y="56" width="32" height="30" rx="4" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="34" y1="66" x2="66" y2="66" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="34" y1="76" x2="66" y2="76" />
+        <!-- Star badge on roof -->
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-badge-star)" points="50,31 52.4,36 57.8,36.8 53.8,40.4 54.8,45.6 50,43.1 45.2,45.6 46.2,40.4 42.2,36.8 47.6,36" />
+      </symbol>
+
+      <!-- Obstacle: Big Rock -->
+      <symbol id="art-rock" viewBox="0 0 100 80">
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--fill-stone)" d="M12 66 Q10 38 30 22 Q50 10 72 24 Q90 36 88 66 Z" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none" d="M28 42 Q40 34 52 44 M56 32 Q66 36 72 48" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M20 56 Q34 52 44 58" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" x1="8" y1="66" x2="92" y2="66" />
+      </symbol>
+
+      <!-- Obstacle: Mud Puddle -->
+      <symbol id="art-mud" viewBox="0 0 100 80">
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--fill-mud)" d="M14 48 Q8 30 30 26 Q42 12 62 24 Q88 22 88 46 Q90 66 64 64 Q44 74 26 62 Q10 62 14 48 Z" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--paper)" cx="36" cy="40" rx="8" ry="4" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--paper)" cx="66" cy="50" rx="6" ry="3.2" />
+        <!-- Splash droplets -->
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--fill-mud)" cx="20" cy="20" r="3.5" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--fill-mud)" cx="82" cy="18" r="4" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="var(--fill-mud)" cx="52" cy="12" r="2.6" />
+      </symbol>
+
+      <!-- Obstacle: Fallen Log -->
+      <symbol id="art-log" viewBox="0 0 100 80">
+        <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-log)" x="12" y="34" width="76" height="28" rx="12" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--fill-brown)" cx="24" cy="48" rx="9" ry="13" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none" cx="24" cy="48" rx="4.5" ry="6.5" />
+        <!-- Wood bark lines -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M40 42 H60 M48 53 H74 M66 42 H78" />
+        <!-- Little leaves sprouting -->
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--svg-leaf)" d="M58 34 Q58 18 72 20 Q72 34 58 34 Z" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--svg-leaf)" d="M56 34 Q42 22 44 12 Q58 18 56 34 Z" />
+      </symbol>
+
+      <!-- Bridge Icon -->
+      <symbol id="art-bridge" viewBox="0 0 100 70">
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-body-shiba-light)" d="M8 28 H92 V56 H76 Q76 38 50 38 Q24 38 24 56 H8 Z" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" x1="6" y1="28" x2="94" y2="28" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" x1="16" y1="16" x2="84" y2="16" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none" d="M18 16 V28 M34 16 V28 M50 16 V28 M66 16 V28 M82 16 V28" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none" stroke="var(--fill-river-wave)" d="M10 62 Q22 57 34 62 T58 62 T82 62" />
+      </symbol>
+
+      <!-- Corrugated / Wave Bridge Icon -->
+      <symbol id="art-wave-bridge" viewBox="0 0 120 60">
+        <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="var(--fill-sky)" x="4" y="28" width="20" height="24" rx="2" />
+        <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="var(--fill-sky)" x="96" y="28" width="20" height="24" rx="2" />
+        <polyline stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" fill="none" points="14,28 24,14 34,28 44,14 54,28 64,14 74,28 84,14 94,28 104,14" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" x1="10" y1="28" x2="110" y2="28" />
+      </symbol>
+
+      <!-- Flat Bridge Icon -->
+      <symbol id="art-flat-bridge" viewBox="0 0 120 60">
+        <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="var(--fill-sky)" x="4" y="28" width="20" height="24" rx="2" />
+        <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="var(--fill-sky)" x="96" y="28" width="20" height="24" rx="2" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="none" d="M12 27 Q60 40 108 27" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="4 3" x1="16" y1="26" x2="104" y2="26" />
+      </symbol>
+
+      <!-- Chunky Arrows -->
+      <symbol id="ico-arrow-up" viewBox="0 0 80 80">
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" fill="var(--svg-arrow-up)" d="M40 8 L69 38 H52 V70 H28 V38 H11 Z" />
+      </symbol>
+      <symbol id="ico-arrow-down" viewBox="0 0 80 80">
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" fill="var(--svg-arrow-down)" d="M40 72 L11 42 H28 V10 H52 V42 H69 Z" />
+      </symbol>
+      <symbol id="ico-arrow-right" viewBox="0 0 80 80">
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" fill="var(--svg-arrow-right)" d="M72 40 L42 11 V28 H10 V52 H42 V69 Z" />
+      </symbol>
+      <symbol id="ico-arrow-left" viewBox="0 0 80 80">
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" fill="var(--svg-arrow-left)" d="M8 40 L38 69 V52 H70 V28 H38 V11 Z" />
+      </symbol>
+
+      <!-- Star / Success / Token -->
+      <symbol id="ico-star" viewBox="0 0 60 60">
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--svg-badge-star)" points="30,6 37.4,21 54,23.4 42,35.2 44.8,51.6 30,43.8 15.2,51.6 18,35.2 6,23.4 22.6,21" />
+      </symbol>
+      <symbol id="ico-star-outline" viewBox="0 0 60 60">
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="#ffffff" points="30,7 37,21.5 53,23.8 41.5,35 44.2,51 30,43.5 15.8,51 18.5,35 7,23.8 23,21.5" />
+      </symbol>
+
+      <!-- Scissors Icon -->
+      <symbol id="ico-scissors" viewBox="0 0 64 48">
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="none" cx="14" cy="14" r="8" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="none" cx="14" cy="34" r="8" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" x1="21" y1="18" x2="58" y2="38" />
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" x1="21" y1="30" x2="58" y2="10" />
+        <circle fill="var(--ink)" cx="35" cy="24" r="2.6" />
+      </symbol>
+
+      <!-- Compass Icon -->
+      <symbol id="ico-compass" viewBox="0 0 60 60">
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--paper)" cx="30" cy="30" r="23" />
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-truck-red)" points="30,11 36,30 30,27 24,30" />
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="var(--svg-arrow-up)" points="30,49 36,30 30,33 24,30" />
+        <circle fill="var(--ink)" cx="30" cy="30" r="2.5" />
+      </symbol>
+
+      <!-- Palette Icon -->
+      <symbol id="ico-palette" viewBox="0 0 60 60">
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--paper)" d="M30 8 C16 8 7 18 7 31 C7 43 17 52 29 52 C34 52 36 48 34 44 C32 40 35 37 39 37 H43 C49 37 53 33 53 27 C53 16 43 8 30 8 Z" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-truck-red)" cx="20" cy="23" r="4" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-badge-star)" cx="31" cy="18" r="4" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-arrow-up)" cx="42" cy="24" r="4" />
+        <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-arrow-right)" cx="18" cy="36" r="4" />
+      </symbol>
+
+      <!-- Paw Icon -->
+      <symbol id="ico-paw" viewBox="0 0 80 80">
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--paper)" cx="40" cy="51" rx="18" ry="15" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--paper)" cx="20" cy="30" rx="7" ry="9" transform="rotate(-18 20 30)" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--paper)" cx="34" cy="19" rx="6.5" ry="9" transform="rotate(-6 34 19)" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--paper)" cx="49" cy="19" rx="6.5" ry="9" transform="rotate(6 49 19)" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="var(--paper)" cx="62" cy="30" rx="7" ry="9" transform="rotate(18 62 30)" />
+      </symbol>
+
+      <!-- Flag / Goal Icon -->
+      <symbol id="ico-flag" viewBox="0 0 80 80">
+        <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" x1="20" y1="10" x2="20" y2="70" />
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-flag)" d="M22 14 H66 L54 29 L66 44 H22 Z" />
+        <polygon stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--svg-badge-star)" points="39,20 41.5,25.5 47.5,26.2 43,30.2 44.2,36 39,33 33.8,36 35,30.2 30.5,26.2 36.5,25.5" />
+        <ellipse stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="var(--fill-mint)" cx="20" cy="70" rx="10" ry="4" />
+      </symbol>
+
+      <!-- River Waves Tile -->
+      <symbol id="ico-river-waves" viewBox="0 0 120 60">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" stroke="var(--fill-river-wave)" d="M6 18 Q18 10 30 18 T54 18 T78 18 T102 18 T118 18" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" stroke="var(--fill-river-wave)" d="M2 34 Q14 26 26 34 T50 34 T74 34 T98 34 T118 34" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="none" stroke="var(--fill-river-wave)" d="M10 49 Q22 42 34 49 T58 49 T82 49 T106 49" />
+      </symbol>
+
+      <!-- Mini Right Arrow for Mission Cards -->
+      <symbol id="ico-mini-arrow" viewBox="0 0 28 24">
+        <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--svg-badge-star)" d="M2 9 H15 V3 L26 12 L15 21 V15 H2 Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="pages">
+    <!-- ============================================================
+         PAGE 1 — 家长极简指南 & 玩法说明书
+         ============================================================ -->
+    <section class="sheet" id="page-1">
+      <div class="p1-hero">
+        <div>
+          <span class="p1-hero-badge">PaperSpark 纸间火花 · 开源无屏幕启蒙</span>
+          <h1>小小救援队：<br />地图与造桥任务</h1>
+          <p class="tagline">用一张 A4 纸，把编程思维、结构力学与角色扮演带回家</p>
+          <div class="meta-pills">
+            <span class="meta-pill">Kit #01</span>
+            <span class="meta-pill">适合 4–6 岁</span>
+            <span class="meta-pill">游玩 25–40 分钟</span>
+            <span class="meta-pill">A4 单面打印 6 页</span>
+          </div>
+        </div>
+        <div class="p1-hero-art">
+          <svg class="art-svg" width="88" height="88" viewBox="0 0 100 100">
+            <use href="#art-shiba" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 1. Preparation -->
+      <h2 class="p1-sec-title"><span class="p1-sec-num">1</span>开玩前准备（2 分钟搞定）</h2>
+      <div class="p1-grid-2">
+        <div class="info-card">
+          <h3>
+            <svg class="art-svg" width="16" height="16" viewBox="0 0 64 48"><use href="#ico-scissors" /></svg>
+            桌面打印与文具
+          </h3>
+          <ul>
+            <li>办公室黑白/彩色 A4 打印本套 <strong>6 页</strong></li>
+            <li>儿童安全剪刀 1 把（家长可帮忙先剪外框）</li>
+            <li>固体胶棒或透明胶带（折立体小棋子用）</li>
+            <li>彩笔或蜡笔（黑白版涂色本身就是艺术课！）</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>
+            <svg class="art-svg" width="16" height="16" viewBox="0 0 100 70"><use href="#art-bridge" /></svg>
+            家里随手找的小道具
+          </h3>
+          <ul>
+            <li><strong>2 本一样厚的书</strong>（或 2 个纸杯）当河岸桥墩</li>
+            <li><strong>硬币、小积木或棋子</strong> 10–15 个当测试砝码</li>
+            <li>如果暂时没有剪刀：也可先手折撕开纸条</li>
+            <li>建议第 2–6 页单面打印，方便剪裁与反复玩</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Art x Tech Learning Goals -->
+      <h2 class="p1-sec-title"><span class="p1-sec-num">2</span>这套包的「艺术 × 科技」启蒙点</h2>
+      <div class="p1-grid-3">
+        <div class="info-card tint-sky">
+          <h3>
+            <svg class="art-svg" width="16" height="16" viewBox="0 0 60 60"><use href="#ico-compass" /></svg>
+            无屏幕编程思维
+          </h3>
+          <p>把“出发救小动物”拆成一步步方向指令卡；走歪了没关系，重新摆卡就是“调试”！</p>
+        </div>
+        <div class="info-card tint-mint">
+          <h3>
+            <svg class="art-svg" width="16" height="16" viewBox="0 0 100 70"><use href="#art-bridge" /></svg>
+            结构力学小实验
+          </h3>
+          <p>同一张纸，平着放一压就塌，折成波浪褶皱就能撑起好多积木——亲眼见证形状的力量。</p>
+        </div>
+        <div class="info-card tint-coral">
+          <h3>
+            <svg class="art-svg" width="16" height="16" viewBox="0 0 60 60"><use href="#ico-palette" /></svg>
+            艺术创作与表达
+          </h3>
+          <p>给徽章与小动物涂上喜欢的颜色，再画一座只属于自己的梦幻救援大桥。</p>
+        </div>
+      </div>
+
+      <!-- 3. 3-Stage Flow -->
+      <h2 class="p1-sec-title"><span class="p1-sec-num">3</span>三关玩法流程（可以分两次玩）</h2>
+      <div class="p1-flow">
+        <div class="flow-step">
+          <div class="flow-badge">第 1 关<br />队长报到</div>
+          <div class="flow-body">
+            <strong>制作徽章与立体小棋子</strong>
+            先给小狗豆豆、小猫团团、小鸭嘎嘎和救援车涂色，沿虚线剪下。徽章贴衣服上或挂绳子上，棋子对折就能站在地图上。
+          </div>
+          <span class="flow-page">第 4 页</span>
+        </div>
+        <div class="flow-step">
+          <div class="flow-badge">第 2 关<br />地图救援</div>
+          <div class="flow-body">
+            <strong>用方向卡规划路线，避开障碍</strong>
+            把救援车放在左下角「救援总部」。先用任务卡看懂要救谁，再按顺序把方向卡放进底部指令槽，最后一步一步“开车”验证！
+          </div>
+          <span class="flow-page">第 2–3 页</span>
+        </div>
+        <div class="flow-step">
+          <div class="flow-badge">第 3 关<br />紧急造桥</div>
+          <div class="flow-body">
+            <strong>小河挡路啦！对比平纸桥 vs 波浪桥</strong>
+            剪开第 5 页两张桥纸，分别架在两本书之间放积木数数看。把结果涂在第 6 页记录表里，最后画出自己的梦幻大桥！
+          </div>
+          <span class="flow-page">第 5–6 页</span>
+        </div>
+      </div>
+
+      <!-- 4. Parent Prompts -->
+      <h2 class="p1-sec-title"><span class="p1-sec-num">4</span>家长启发提问卡（不用背知识，照着问就好）</h2>
+      <div class="prompts-box">
+        <ul class="prompts-list">
+          <li><span class="q-tag">1</span><span>“哇，前面有大泥坑过不去了，你觉得小车应该<strong>往哪边转弯</strong>？”</span></li>
+          <li><span class="q-tag">2</span><span>“先别急着开车，我们能不能提前猜一猜，<strong>一共需要几张箭头卡</strong>？”</span></li>
+          <li><span class="q-tag">3</span><span>“哎呀，刚刚撞到石头了！要不要把<strong>哪一张卡片换掉</strong>再试一次？”</span></li>
+          <li><span class="q-tag">4</span><span>“两张桥纸一模一样重，为什么<strong>折成波浪以后</strong>突然变这么强壮？”</span></li>
+          <li><span class="q-tag">5</span><span>“如果让你给小动物建一座<strong>全世界最棒的桥</strong>，你会给它加上什么？”</span></li>
+        </ul>
+      </div>
+
+      <!-- 5. Age Tips -->
+      <div class="p1-grid-2" style="margin-bottom:2.8mm;">
+        <div class="info-card tint-sun">
+          <h3>4 岁入门玩法（轻松好玩）</h3>
+          <p>一次只走 <strong>1–2 步</strong>，边走边摆卡；小手剪纸困难时家长代剪，孩子负责涂色、摆箭头、折波浪桥（家长先压折痕）和放积木数数。</p>
+        </div>
+        <div class="info-card tint-lavender">
+          <h3>5–6 岁进阶玩法（挑战大脑）</h3>
+          <p>鼓励<strong>一次摆完全部指令</strong>再出发检验；比赛谁的路线步骤最少；或者试着用两张纸挑战把桥搭得更宽、撑住更多重物！</p>
+        </div>
+      </div>
+
+      <div class="origin-note">
+        <div><strong>原创与开源声明：</strong>本活动包所有角色（小柴犬豆豆、小橘猫团团、小鸭嘎嘎、小熊抱抱）与插画均为 100% 原创矢量绘制，不包含任何第三方商业动画 IP 形象。</div>
+        <div style="white-space:nowrap;"><strong>协议：</strong>CC BY-SA 4.0（可自由打印分享）</div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #01 小小救援队</span>
+        <span>家长极简指南 · 第 1 / 6 页 · 办公室 A4 打印友好</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — 救援任务大地图（4×5 大网格 + 8 格指令槽）
+         ============================================================ -->
+    <section class="sheet" id="page-2">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-num">2</div>
+          <div>
+            <h2>救援任务大地图</h2>
+            <p class="ph-sub">把立体小车放在左下角「救援总部」，绕开障碍、搭桥过河，救出小伙伴！</p>
+          </div>
+        </div>
+        <span class="section-pill">4 × 5 超大格</span>
+      </div>
+
+      <!-- Compact Visual Legend -->
+      <div class="map-legend">
+        <span class="legend-item">
+          <svg class="art-svg" width="19" height="19" viewBox="0 0 100 100"><use href="#art-hq" /></svg>
+          出发起点
+        </span>
+        <span class="legend-item">
+          <svg class="art-svg" width="19" height="16" viewBox="0 0 100 80"><use href="#art-rock" /></svg>
+          障碍不能走
+        </span>
+        <span class="legend-item">
+          <svg class="art-svg" width="19" height="15" viewBox="0 0 100 70"><use href="#art-bridge" /></svg>
+          断桥处放搭桥卡
+        </span>
+        <span class="legend-item">
+          <svg class="art-svg" width="19" height="19" viewBox="0 0 100 100"><use href="#art-kitten" /></svg>
+          等待救援的小伙伴
+        </span>
+      </div>
+
+      <!-- 4 x 5 Grid Map -->
+      <div class="map-grid-wrap">
+        <div class="map-grid">
+          <!-- Row 1 -->
+          <div class="map-cell target bear">
+            <span class="cell-coord">A1</span>
+            <span class="cell-tag">任务 3</span>
+            <svg class="art-svg" width="76" height="76" viewBox="0 0 100 100"><use href="#art-bear" /></svg>
+            <div class="cell-label">小熊抱抱</div>
+          </div>
+          <div class="map-cell road">
+            <span class="cell-coord">B1</span>
+            <div class="road-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cell-label soft" style="margin-top:4mm;">草地路</div>
+          </div>
+          <div class="map-cell road">
+            <span class="cell-coord">C1</span>
+            <div class="road-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cell-label soft" style="margin-top:4mm;">草地路</div>
+          </div>
+          <div class="map-cell target duck">
+            <span class="cell-coord">D1</span>
+            <span class="cell-tag">任务 2</span>
+            <svg class="art-svg" width="76" height="76" viewBox="0 0 100 100"><use href="#art-duck" /></svg>
+            <div class="cell-label">小鸭嘎嘎</div>
+          </div>
+
+          <!-- Row 2 (River Band) -->
+          <div class="map-cell river">
+            <span class="cell-coord">A2</span>
+            <svg class="art-svg" width="110" height="55" viewBox="0 0 120 60"><use href="#ico-river-waves" /></svg>
+            <div class="cell-label">哗啦小河</div>
+          </div>
+          <div class="map-cell river">
+            <span class="cell-coord">B2</span>
+            <svg class="art-svg" width="110" height="55" viewBox="0 0 120 60"><use href="#ico-river-waves" /></svg>
+            <div class="cell-label">哗啦小河</div>
+          </div>
+          <div class="map-cell bridge-gap">
+            <span class="cell-coord">C2</span>
+            <span class="cell-tag">放搭桥卡</span>
+            <svg class="art-svg" width="84" height="58" viewBox="0 0 100 70" style="opacity:0.9"><use href="#art-bridge" /></svg>
+            <div class="cell-label">断桥处（搭桥通行）</div>
+          </div>
+          <div class="map-cell river">
+            <span class="cell-coord">D2</span>
+            <svg class="art-svg" width="110" height="55" viewBox="0 0 120 60"><use href="#ico-river-waves" /></svg>
+            <div class="cell-label">哗啦小河</div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="map-cell road">
+            <span class="cell-coord">A3</span>
+            <div class="road-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cell-label soft" style="margin-top:4mm;">草地路</div>
+          </div>
+          <div class="map-cell obstacle">
+            <span class="cell-coord">B3</span>
+            <span class="cell-tag">绕开</span>
+            <svg class="art-svg" width="82" height="66" viewBox="0 0 100 80"><use href="#art-mud" /></svg>
+            <div class="cell-label">大泥坑</div>
+          </div>
+          <div class="map-cell road">
+            <span class="cell-coord">C3</span>
+            <div class="road-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cell-label soft" style="margin-top:4mm;">草地路</div>
+          </div>
+          <div class="map-cell target">
+            <span class="cell-coord">D3</span>
+            <span class="cell-tag">任务 1</span>
+            <svg class="art-svg" width="76" height="76" viewBox="0 0 100 100"><use href="#art-kitten" /></svg>
+            <div class="cell-label">小猫团团</div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="map-cell road">
+            <span class="cell-coord">A4</span>
+            <div class="road-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cell-label soft" style="margin-top:4mm;">草地路</div>
+          </div>
+          <div class="map-cell obstacle">
+            <span class="cell-coord">B4</span>
+            <span class="cell-tag">绕开</span>
+            <svg class="art-svg" width="82" height="66" viewBox="0 0 100 80"><use href="#art-rock" /></svg>
+            <div class="cell-label">大石头</div>
+          </div>
+          <div class="map-cell road">
+            <span class="cell-coord">C4</span>
+            <div class="road-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cell-label soft" style="margin-top:4mm;">草地路</div>
+          </div>
+          <div class="map-cell obstacle">
+            <span class="cell-coord">D4</span>
+            <span class="cell-tag">绕开</span>
+            <svg class="art-svg" width="82" height="66" viewBox="0 0 100 80"><use href="#art-log" /></svg>
+            <div class="cell-label">倒下的大树</div>
+          </div>
+
+          <!-- Row 5 -->
+          <div class="map-cell hq">
+            <span class="cell-coord">A5</span>
+            <span class="cell-tag">出发！</span>
+            <svg class="art-svg" width="76" height="76" viewBox="0 0 100 100"><use href="#art-hq" /></svg>
+            <div class="cell-label">救援总部</div>
+          </div>
+          <div class="map-cell road">
+            <span class="cell-coord">B5</span>
+            <div class="road-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cell-label soft" style="margin-top:4mm;">草地路</div>
+          </div>
+          <div class="map-cell road">
+            <span class="cell-coord">C5</span>
+            <div class="road-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cell-label soft" style="margin-top:4mm;">草地路</div>
+          </div>
+          <div class="map-cell road">
+            <span class="cell-coord">D5</span>
+            <div class="road-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cell-label soft" style="margin-top:4mm;">草地路</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Code Strip -->
+      <div class="code-strip-box">
+        <div class="code-strip-title">
+          <span>我的路线指令槽（零屏幕编程条）</span>
+          <span class="hint">按 1 → 8 顺序摆好方向卡，再开着救援车出发吧！</span>
+        </div>
+        <div class="code-slots">
+          <div class="code-slot"><span class="slot-num">1</span></div>
+          <div class="code-slot"><span class="slot-num">2</span></div>
+          <div class="code-slot"><span class="slot-num">3</span></div>
+          <div class="code-slot"><span class="slot-num">4</span></div>
+          <div class="code-slot"><span class="slot-num">5</span></div>
+          <div class="code-slot"><span class="slot-num">6</span></div>
+          <div class="code-slot"><span class="slot-num">7</span></div>
+          <div class="code-slot"><span class="slot-num">8</span></div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #01 小小救援队</span>
+        <span>救援任务大地图 · 第 2 / 6 页 · 可用白纸小片画新障碍反复玩</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 3 — 方向指令卡（20张）& 任务挑战卡（4张）
+         ============================================================ -->
+    <section class="sheet" id="page-3">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-num">3</div>
+          <div>
+            <h2>方向指令卡 &amp; 任务挑战卡</h2>
+            <p class="ph-sub">
+              <svg class="art-svg" width="16" height="12" viewBox="0 0 64 48"><use href="#ico-scissors" /></svg>
+              全部是直线虚线，最适合练习剪纸！可以先给不同方向涂上不同颜色。
+            </p>
+          </div>
+        </div>
+        <span class="section-pill">沿虚线剪开</span>
+      </div>
+
+      <!-- 20 Command Cards: 4 cols x 5 rows -->
+      <div class="cmd-grid">
+        <!-- Row 1: 4x Up -->
+        <div class="cmd-card card-up">
+          <span class="cmd-corner">向上</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-up" /></svg>
+          <span class="cmd-label">向上走</span>
+        </div>
+        <div class="cmd-card card-up">
+          <span class="cmd-corner">向上</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-up" /></svg>
+          <span class="cmd-label">向上走</span>
+        </div>
+        <div class="cmd-card card-up">
+          <span class="cmd-corner">向上</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-up" /></svg>
+          <span class="cmd-label">向上走</span>
+        </div>
+        <div class="cmd-card card-up">
+          <span class="cmd-corner">向上</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-up" /></svg>
+          <span class="cmd-label">向上走</span>
+        </div>
+
+        <!-- Row 2: 2x Up + 2x Right -->
+        <div class="cmd-card card-up">
+          <span class="cmd-corner">向上</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-up" /></svg>
+          <span class="cmd-label">向上走</span>
+        </div>
+        <div class="cmd-card card-up">
+          <span class="cmd-corner">向上</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-up" /></svg>
+          <span class="cmd-label">向上走</span>
+        </div>
+        <div class="cmd-card card-right">
+          <span class="cmd-corner">向右</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-right" /></svg>
+          <span class="cmd-label">向右走</span>
+        </div>
+        <div class="cmd-card card-right">
+          <span class="cmd-corner">向右</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-right" /></svg>
+          <span class="cmd-label">向右走</span>
+        </div>
+
+        <!-- Row 3: 3x Right + 1x Left -->
+        <div class="cmd-card card-right">
+          <span class="cmd-corner">向右</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-right" /></svg>
+          <span class="cmd-label">向右走</span>
+        </div>
+        <div class="cmd-card card-right">
+          <span class="cmd-corner">向右</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-right" /></svg>
+          <span class="cmd-label">向右走</span>
+        </div>
+        <div class="cmd-card card-right">
+          <span class="cmd-corner">向右</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-right" /></svg>
+          <span class="cmd-label">向右走</span>
+        </div>
+        <div class="cmd-card card-left">
+          <span class="cmd-corner">向左</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-left" /></svg>
+          <span class="cmd-label">向左走</span>
+        </div>
+
+        <!-- Row 4: 3x Left + 1x Down -->
+        <div class="cmd-card card-left">
+          <span class="cmd-corner">向左</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-left" /></svg>
+          <span class="cmd-label">向左走</span>
+        </div>
+        <div class="cmd-card card-left">
+          <span class="cmd-corner">向左</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-left" /></svg>
+          <span class="cmd-label">向左走</span>
+        </div>
+        <div class="cmd-card card-left">
+          <span class="cmd-corner">向左</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-left" /></svg>
+          <span class="cmd-label">向左走</span>
+        </div>
+        <div class="cmd-card card-down">
+          <span class="cmd-corner">向下</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-down" /></svg>
+          <span class="cmd-label">向下走</span>
+        </div>
+
+        <!-- Row 5: 1x Down + 2x Bridge + 1x Goal -->
+        <div class="cmd-card card-down">
+          <span class="cmd-corner">向下</span>
+          <svg class="art-svg" width="60" height="60" viewBox="0 0 80 80"><use href="#ico-arrow-down" /></svg>
+          <span class="cmd-label">向下走</span>
+        </div>
+        <div class="cmd-card card-bridge">
+          <span class="cmd-corner">道具</span>
+          <svg class="art-svg" width="68" height="48" viewBox="0 0 100 70"><use href="#art-bridge" /></svg>
+          <span class="cmd-label">搭桥卡</span>
+        </div>
+        <div class="cmd-card card-bridge">
+          <span class="cmd-corner">道具</span>
+          <svg class="art-svg" width="68" height="48" viewBox="0 0 100 70"><use href="#art-bridge" /></svg>
+          <span class="cmd-label">搭桥卡</span>
+        </div>
+        <div class="cmd-card card-goal">
+          <span class="cmd-corner">终点</span>
+          <svg class="art-svg" width="58" height="58" viewBox="0 0 80 80"><use href="#ico-flag" /></svg>
+          <span class="cmd-label">救援成功！</span>
+        </div>
+      </div>
+
+      <!-- Section Bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2.2mm;">
+        <span class="section-pill">图形化任务挑战卡（不识字也能看懂）</span>
+        <span style="font-size:8pt;color:var(--muted);font-weight:600;">剪下来，每次抽 1 张开始任务！</span>
+      </div>
+
+      <!-- 4 Mission Cards: 2 cols x 2 rows -->
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-top">
+            <span class="mission-title">任务 1：营救小猫团团</span>
+            <span class="mission-stars">
+              <svg width="13" height="13" viewBox="0 0 60 60"><use href="#ico-star" /></svg>
+              <svg width="13" height="13" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="13" height="13" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+            </span>
+          </div>
+          <div class="mission-flow">
+            <div class="mission-node"><svg width="36" height="36" viewBox="0 0 100 100"><use href="#art-hq" /></svg></div>
+            <svg width="20" height="17" viewBox="0 0 28 24"><use href="#ico-mini-arrow" /></svg>
+            <div class="mission-node"><svg width="36" height="36" viewBox="0 0 100 100"><use href="#art-kitten" /></svg></div>
+          </div>
+          <div class="mission-desc">绕开大石头和大泥坑，找到小猫团团！</div>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-top">
+            <span class="mission-title">任务 2：搭桥救小鸭嘎嘎</span>
+            <span class="mission-stars">
+              <svg width="13" height="13" viewBox="0 0 60 60"><use href="#ico-star" /></svg>
+              <svg width="13" height="13" viewBox="0 0 60 60"><use href="#ico-star" /></svg>
+              <svg width="13" height="13" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+            </span>
+          </div>
+          <div class="mission-flow">
+            <div class="mission-node"><svg width="36" height="36" viewBox="0 0 100 100"><use href="#art-hq" /></svg></div>
+            <svg width="16" height="14" viewBox="0 0 28 24"><use href="#ico-mini-arrow" /></svg>
+            <div class="mission-node"><svg width="36" height="26" viewBox="0 0 100 70"><use href="#art-bridge" /></svg></div>
+            <svg width="16" height="14" viewBox="0 0 28 24"><use href="#ico-mini-arrow" /></svg>
+            <div class="mission-node"><svg width="36" height="36" viewBox="0 0 100 100"><use href="#art-duck" /></svg></div>
+          </div>
+          <div class="mission-desc">先在断桥处放「搭桥卡」，再过河救小鸭！</div>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-top">
+            <span class="mission-title">任务 3：远征救小熊抱抱</span>
+            <span class="mission-stars">
+              <svg width="13" height="13" viewBox="0 0 60 60"><use href="#ico-star" /></svg>
+              <svg width="13" height="13" viewBox="0 0 60 60"><use href="#ico-star" /></svg>
+              <svg width="13" height="13" viewBox="0 0 60 60"><use href="#ico-star" /></svg>
+            </span>
+          </div>
+          <div class="mission-flow">
+            <div class="mission-node"><svg width="36" height="36" viewBox="0 0 100 100"><use href="#art-hq" /></svg></div>
+            <svg width="16" height="14" viewBox="0 0 28 24"><use href="#ico-mini-arrow" /></svg>
+            <div class="mission-node"><svg width="36" height="26" viewBox="0 0 100 70"><use href="#art-bridge" /></svg></div>
+            <svg width="16" height="14" viewBox="0 0 28 24"><use href="#ico-mini-arrow" /></svg>
+            <div class="mission-node"><svg width="36" height="36" viewBox="0 0 100 100"><use href="#art-bear" /></svg></div>
+          </div>
+          <div class="mission-desc">过河后再向左转弯，挑战找到小熊抱抱！</div>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-top">
+            <span class="mission-title">任务 4：小小队长自由出题</span>
+            <span class="mission-stars" style="font-size:7.5pt;font-weight:800;color:var(--muted);">创意卡</span>
+          </div>
+          <div class="mission-flow">
+            <div class="mission-node"><svg width="36" height="36" viewBox="0 0 100 100"><use href="#art-hq" /></svg></div>
+            <svg width="20" height="17" viewBox="0 0 28 24"><use href="#ico-mini-arrow" /></svg>
+            <div class="mission-node blank">?</div>
+          </div>
+          <div class="mission-desc">在框里画一个目标，考考爸爸妈妈怎么走！</div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #01 小小救援队</span>
+        <span>方向指令卡 &amp; 任务卡 · 第 3 / 6 页 · 可装进小信封反复使用</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 4 — 荣誉徽章（2枚）& 立体三角纸偶棋子（4个）
+         ============================================================ -->
+    <section class="sheet" id="page-4">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-num">4</div>
+          <div>
+            <h2>小小队长装扮 &amp; 立体纸偶棋子</h2>
+            <p class="ph-sub">先涂色、再沿虚线剪下来！底部 4 个小纸偶折两下就能稳稳站在地图上。</p>
+          </div>
+        </div>
+        <span class="section-pill">涂色 + 剪折</span>
+      </div>
+
+      <!-- 2 Large Coloring Honor Badges -->
+      <div class="badges-row">
+        <!-- Badge 1: Rescue Captain Shield -->
+        <div class="badge-cut-box">
+          <span class="badge-cut-hint">沿虚线框或盾牌剪下</span>
+          <svg class="art-svg" width="100%" height="100%" viewBox="0 0 240 240">
+            <!-- Outer shield -->
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" fill="var(--fill-sky)" d="M120 12 L208 40 V118 C208 176 168 208 120 228 C72 208 32 176 32 118 V40 Z" />
+            <!-- Inner decorative shield -->
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="6 4" fill="var(--paper)" d="M120 26 L194 50 V116 C194 166 160 194 120 212 C80 194 46 166 46 116 V50 Z" />
+            <!-- Center paw emblem -->
+            <g transform="translate(82,52) scale(0.95)">
+              <use href="#ico-paw" width="80" height="80" />
+            </g>
+            <!-- Top mini stars -->
+            <g transform="translate(58,46) scale(0.38)"><use href="#ico-star" width="60" height="60" /></g>
+            <g transform="translate(108,32) scale(0.42)"><use href="#ico-star" width="60" height="60" /></g>
+            <g transform="translate(159,46) scale(0.38)"><use href="#ico-star" width="60" height="60" /></g>
+            <!-- Ribbon banner -->
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-badge-star)" d="M18 134 H222 L210 153 L222 172 H18 L30 153 Z" />
+            <text x="120" y="160" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小小救援队长</text>
+            <!-- Clean white name pill centered inside shield -->
+            <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--paper)" x="66" y="178" width="108" height="22" rx="11" />
+            <text x="120" y="193.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">队长：________</text>
+          </svg>
+        </div>
+
+        <!-- Badge 2: Bridge Engineer Seal -->
+        <div class="badge-cut-box">
+          <span class="badge-cut-hint">沿虚线框或圆环剪下</span>
+          <svg class="art-svg" width="100%" height="100%" viewBox="0 0 240 240">
+            <!-- Ribbon tails at bottom (behind circle!) -->
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-badge-ribbon)" d="M76 184 L58 232 L88 218 L104 232 L114 194 Z" />
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" fill="var(--svg-badge-ribbon)" d="M164 184 L182 232 L152 218 L136 232 L126 194 Z" />
+            <!-- Scalloped seal outer ring -->
+            <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" fill="var(--fill-sun)" cx="120" cy="112" r="96" />
+            <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" stroke-dasharray="7 5" fill="var(--paper)" cx="120" cy="112" r="82" />
+            <!-- Decorative arch bridge inside -->
+            <g transform="translate(65,58) scale(1.1)">
+              <use href="#art-bridge" width="100" height="70" />
+            </g>
+            <!-- Stars around top -->
+            <g transform="translate(66,42) scale(0.38)"><use href="#ico-star" width="60" height="60" /></g>
+            <g transform="translate(108,31) scale(0.45)"><use href="#ico-star" width="60" height="60" /></g>
+            <g transform="translate(152,42) scale(0.38)"><use href="#ico-star" width="60" height="60" /></g>
+            <!-- Banner text -->
+            <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--fill-mint)" x="30" y="130" width="180" height="34" rx="17" />
+            <text x="120" y="153" text-anchor="middle" font-size="18.5" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">超级造桥工程师</text>
+            <!-- Clean white name pill centered inside circle -->
+            <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--paper)" x="62" y="168" width="116" height="22" rx="11" />
+            <text x="120" y="183.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">颁发给：________</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Standees Instruction Bar -->
+      <div class="standees-intro">
+        <span>立体三角棋子（4 个）— 折法超简单：</span>
+        <span>① 沿中间虚线对折成帐篷 &nbsp;→&nbsp; ② 底部虚点线向内折平 &nbsp;→&nbsp; ③ 涂胶粘住就能站起来！</span>
+      </div>
+
+      <!-- 4 Standee Units -->
+      <div class="standees-grid">
+        <!-- Standee 1: Rescue Truck -->
+        <div class="standee-unit">
+          <div class="standee-back">
+            <svg class="art-svg" width="84" height="68" viewBox="0 0 110 90"><use href="#art-truck" /></svg>
+            <div class="sb-title">小小救援车</div>
+            <div class="sb-sub">背面（出发啦！）</div>
+          </div>
+          <div class="standee-fold-line"><span class="standee-fold-tag">▲ 顶部对折</span></div>
+          <div class="standee-front">
+            <svg class="art-svg" width="102" height="84" viewBox="0 0 110 90"><use href="#art-truck" /></svg>
+            <div class="sf-name">小小救援车</div>
+          </div>
+          <div class="standee-base-fold"><span class="standee-base-tag">▼ 向内折平</span></div>
+          <div class="standee-glue">底座粘合区<br />涂胶或贴胶带</div>
+        </div>
+
+        <!-- Standee 2: Shiba Pup 豆豆 -->
+        <div class="standee-unit">
+          <div class="standee-back">
+            <svg class="art-svg" width="76" height="76" viewBox="0 0 100 100"><use href="#art-shiba" /></svg>
+            <div class="sb-title">豆豆队长</div>
+            <div class="sb-sub">背面（随时出发！）</div>
+          </div>
+          <div class="standee-fold-line"><span class="standee-fold-tag">▲ 顶部对折</span></div>
+          <div class="standee-front">
+            <svg class="art-svg" width="96" height="96" viewBox="0 0 100 100"><use href="#art-shiba" /></svg>
+            <div class="sf-name">小狗队长·豆豆</div>
+          </div>
+          <div class="standee-base-fold"><span class="standee-base-tag">▼ 向内折平</span></div>
+          <div class="standee-glue">底座粘合区<br />涂胶或贴胶带</div>
+        </div>
+
+        <!-- Standee 3: Kitten 团团 -->
+        <div class="standee-unit">
+          <div class="standee-back">
+            <svg class="art-svg" width="76" height="76" viewBox="0 0 100 100"><use href="#art-kitten" /></svg>
+            <div class="sb-title">小猫团团</div>
+            <div class="sb-sub">背面（谢谢救我！）</div>
+          </div>
+          <div class="standee-fold-line"><span class="standee-fold-tag">▲ 顶部对折</span></div>
+          <div class="standee-front">
+            <svg class="art-svg" width="96" height="96" viewBox="0 0 100 100"><use href="#art-kitten" /></svg>
+            <div class="sf-name">小橘猫·团团</div>
+          </div>
+          <div class="standee-base-fold"><span class="standee-base-tag">▼ 向内折平</span></div>
+          <div class="standee-glue">底座粘合区<br />涂胶或贴胶带</div>
+        </div>
+
+        <!-- Standee 4: Duckling 嘎嘎 -->
+        <div class="standee-unit">
+          <div class="standee-back">
+            <svg class="art-svg" width="76" height="76" viewBox="0 0 100 100"><use href="#art-duck" /></svg>
+            <div class="sb-title">小鸭嘎嘎</div>
+            <div class="sb-sub">背面（嘎嘎真棒！）</div>
+          </div>
+          <div class="standee-fold-line"><span class="standee-fold-tag">▲ 顶部对折</span></div>
+          <div class="standee-front">
+            <svg class="art-svg" width="96" height="96" viewBox="0 0 100 100"><use href="#art-duck" /></svg>
+            <div class="sf-name">小鸭子·嘎嘎</div>
+          </div>
+          <div class="standee-base-fold"><span class="standee-base-tag">▼ 向内折平</span></div>
+          <div class="standee-glue">底座粘合区<br />涂胶或贴胶带</div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #01 小小救援队</span>
+        <span>徽章与立体棋子 · 第 4 / 6 页 · 提示：用稍厚一点的 A4 纸会更挺括哦</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 5 — 紧急造桥实验室：折纸桥实操模板（力学方向严格正确！）
+         ============================================================ -->
+    <section class="sheet" id="page-5">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-num">5</div>
+          <div>
+            <h2>紧急造桥实验室：折纸桥模板</h2>
+            <p class="ph-sub">先沿正中间那一条线剪成两张桥纸，把左右两端架在两本一样厚的书上比一比！</p>
+          </div>
+        </div>
+        <span class="section-pill">结构力学实验</span>
+      </div>
+
+      <!-- TOP HALF: Flat Paper Bridge -->
+      <div class="bridge-panel bridge-top-panel">
+        <div class="bridge-banner">
+          <div>
+            <h3>① 1 号测试桥：平纸桥（不要折！）</h3>
+            <p>直接剪下来平铺架在两本书中间，慢慢把硬币或小积木放上去，数数能撑住几个？</p>
+          </div>
+          <svg class="art-svg" width="84" height="42" viewBox="0 0 120 60"><use href="#art-flat-bridge" /></svg>
+        </div>
+        <div class="bridge-surface">
+          <div class="book-zone">
+            <svg width="26" height="26" viewBox="0 0 40 40"><rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--paper)" x="6" y="8" width="28" height="24" rx="2" /><line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="12" y1="8" x2="12" y2="32" /></svg>
+            <span>左边<br />压在书上</span>
+          </div>
+          <div class="bridge-span">
+            <div class="flat-deck-art">
+              <div style="border:2px dashed var(--border-light);border-radius:3mm;padding:5mm 10mm;display:flex;flex-direction:column;align-items:center;gap:2.5mm;">
+                <svg class="art-svg" width="90" height="46" viewBox="0 0 120 60"><use href="#art-flat-bridge" /></svg>
+                <div style="font-size:11pt;font-weight:800;">把硬币 / 小积木轻轻放在这里</div>
+                <div style="font-size:8.6pt;color:var(--muted);">猜一猜：平平的一张纸，能撑住几个重物呢？</div>
+              </div>
+              <div style="font-size:8.2pt;color:var(--ink-soft);font-weight:600;">提示：两本书之间大约留出 <strong>12–13 厘米</strong> 宽的小河（正好对齐左右两条虚线）。</div>
+            </div>
+          </div>
+          <div class="book-zone right">
+            <svg width="26" height="26" viewBox="0 0 40 40"><rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--paper)" x="6" y="8" width="28" height="24" rx="2" /><line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="28" y1="8" x2="28" y2="32" /></svg>
+            <span>右边<br />压在书上</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ONE Straight Horizontal Cut Line -->
+      <div class="bridge-cut-divider">
+        <span class="dash-line"></span>
+        <span class="cut-pill">
+          <svg class="art-svg" width="16" height="12" viewBox="0 0 64 48"><use href="#ico-scissors" /></svg>
+          沿这一条虚线剪开，分成 1 号平纸桥 和 2 号波浪桥
+        </span>
+        <span class="dash-line"></span>
+      </div>
+
+      <!-- BOTTOM HALF: Longitudinal Corrugated Accordion Bridge -->
+      <!-- Physics verified: creases run LEFT-TO-RIGHT parallel to the span between the two books! -->
+      <div class="bridge-panel bridge-bottom-panel">
+        <div class="bridge-banner wave">
+          <div>
+            <h3>② 2 号超级桥：波浪手风琴桥（横向折！）</h3>
+            <p><strong>秘诀：</strong>折痕要从左往右<strong>整张纸一起</strong>平行折！从侧面看像山峰一样 /\/\/\，超级结实！</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:2mm;background:var(--paper);border:1.5px solid var(--border);border-radius:2mm;padding:1mm 2mm;">
+            <svg class="art-svg" width="76" height="36" viewBox="0 0 120 60"><use href="#art-wave-bridge" /></svg>
+            <span style="font-size:7pt;font-weight:800;line-height:1.2;color:var(--ink-soft);">侧面看<br />波浪形</span>
+          </div>
+        </div>
+        <div class="bridge-surface" style="position:relative;">
+          <div class="book-zone">
+            <span>左边<br />放书上</span>
+            <span style="font-size:7pt;font-weight:600;color:var(--muted);">整张一起<br />折波浪</span>
+          </div>
+          <div class="bridge-span">
+            <!-- 8 equal horizontal strips = 7 alternating mountain/valley creases -->
+            <div class="fold-strip"></div>
+            <div class="fold-strip alt mountain">
+              <span class="fold-pill p-left">▲ 第 1 条：向上折（山折）</span>
+              <span class="fold-pill p-right">→→</span>
+            </div>
+            <div class="fold-strip valley">
+              <span class="fold-pill valley p-right">▼ 第 2 条：向下折（谷折）</span>
+            </div>
+            <div class="fold-strip alt mountain">
+              <span class="fold-pill p-left">▲ 第 3 条：向上折（山折）</span>
+            </div>
+            <div class="fold-strip valley">
+              <span class="fold-pill valley p-right">▼ 第 4 条：向下折（谷折）</span>
+            </div>
+            <div class="fold-strip alt mountain">
+              <span class="fold-pill p-left">▲ 第 5 条：向上折（山折）</span>
+            </div>
+            <div class="fold-strip valley">
+              <span class="fold-pill valley p-right">▼ 第 6 条：向下折（谷折）</span>
+            </div>
+            <div class="fold-strip alt mountain">
+              <span class="fold-pill p-left">▲ 第 7 条：向上折（山折）</span>
+            </div>
+          </div>
+          <div class="book-zone right">
+            <span>右边<br />放书上</span>
+            <span style="font-size:7pt;font-weight:600;color:var(--muted);">整张一起<br />折波浪</span>
+          </div>
+          <!-- Full-width guide lines crossing book zones so parents fold edge-to-edge (behind pill labels) -->
+          <div style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;z-index:2;">
+            <div style="flex:1;"></div>
+            <div style="flex:1;border-top:2px dashed var(--fold-mountain-color);"></div>
+            <div style="flex:1;border-top:2px dotted var(--fold-valley-color);"></div>
+            <div style="flex:1;border-top:2px dashed var(--fold-mountain-color);"></div>
+            <div style="flex:1;border-top:2px dotted var(--fold-valley-color);"></div>
+            <div style="flex:1;border-top:2px dashed var(--fold-mountain-color);"></div>
+            <div style="flex:1;border-top:2px dotted var(--fold-valley-color);"></div>
+            <div style="flex:1;border-top:2px dashed var(--fold-mountain-color);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #01 小小救援队</span>
+        <span>折纸桥实验模板 · 第 5 / 6 页 · 纸越挺括、波浪越整齐，承重越大哦！</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 6 — 小小科学家实验记录单 & 梦幻大桥画板
+         ============================================================ -->
+    <section class="sheet" id="page-6">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-num">6</div>
+          <div>
+            <h2>实验记录单 &amp; 梦幻大桥画板</h2>
+            <p class="ph-sub">每放上去 1 个重物，就给 1 颗小星星涂上颜色！然后画出你自己的神奇大桥。</p>
+          </div>
+        </div>
+        <span class="section-pill">记录 + 创作</span>
+      </div>
+
+      <!-- Top: Bridge PK Experiment Record -->
+      <div class="pk-box">
+        <div class="pk-title">
+          <span>造桥大 PK：哪座桥更强壮？</span>
+          <span class="sub">每撑住 1 个积木/硬币 → 涂色 1 颗星星</span>
+        </div>
+
+        <div class="pk-cols">
+          <!-- Flat Bridge Count (10 stars) -->
+          <div class="pk-col">
+            <div class="pk-col-head">
+              <span>① 平纸桥撑住了几个？</span>
+              <svg class="art-svg" width="46" height="23" viewBox="0 0 120 60"><use href="#art-flat-bridge" /></svg>
+            </div>
+            <div class="pk-tokens">
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="32" height="32" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+            </div>
+            <div style="margin-top:2.4mm;font-size:8.6pt;font-weight:700;text-align:right;color:var(--ink-soft);">
+              总数：<span style="display:inline-block;width:14mm;border-bottom:1.6px solid var(--border);"></span> 个
+            </div>
+          </div>
+
+          <!-- Wave Bridge Count (15 stars) -->
+          <div class="pk-col wave">
+            <div class="pk-col-head">
+              <span>② 波浪桥撑住了几个？</span>
+              <svg class="art-svg" width="46" height="23" viewBox="0 0 120 60"><use href="#art-wave-bridge" /></svg>
+            </div>
+            <div class="pk-tokens">
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+              <svg width="28" height="28" viewBox="0 0 60 60"><use href="#ico-star-outline" /></svg>
+            </div>
+            <div style="margin-top:1.4mm;font-size:8.6pt;font-weight:700;text-align:right;color:var(--ink-soft);">
+              总数：<span style="display:inline-block;width:14mm;border-bottom:1.6px solid var(--border);"></span> 个（超过 15 写下来！）
+            </div>
+          </div>
+        </div>
+
+        <div class="pk-result-bar">
+          <span>哪座桥更强壮？请把它圈出来！</span>
+          <div style="display:flex;gap:4mm;">
+            <span class="pk-choice">
+              <svg width="36" height="18" viewBox="0 0 120 60"><use href="#art-flat-bridge" /></svg>
+              平纸桥
+            </span>
+            <span class="pk-choice">
+              <svg width="36" height="18" viewBox="0 0 120 60"><use href="#art-wave-bridge" /></svg>
+              波浪桥
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Open Drawing Canvas -->
+      <div class="draw-box">
+        <div class="draw-header">
+          <h3>小小工程师画板：设计你的梦幻救援桥！</h3>
+          <span>豆豆和团团正等着过河见面呢，画一座神奇的大桥吧！</span>
+        </div>
+        <div class="draw-canvas-wrap">
+          <svg class="art-svg" width="100%" height="100%" viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice">
+            <!-- Soft puffy clouds at top corners & happy sun to color -->
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--fill-sky)" d="M40 62 Q40 42 62 42 Q72 24 98 30 Q122 28 124 48 Q144 48 142 64 Z" />
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--fill-sky)" d="M552 58 Q552 38 576 38 Q588 20 614 28 Q638 24 640 46 Q660 46 658 60 Z" />
+            <g transform="translate(320,16)">
+              <circle stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="var(--svg-badge-star)" cx="30" cy="30" r="18" />
+              <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="30" y1="2" x2="30" y2="8" />
+              <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="30" y1="52" x2="30" y2="58" />
+              <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="2" y1="30" x2="8" y2="30" />
+              <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="52" y1="30" x2="58" y2="30" />
+              <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="10" y1="10" x2="15" y2="15" />
+              <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="45" y1="45" x2="50" y2="50" />
+              <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="50" y1="10" x2="45" y2="15" />
+              <line stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="15" y1="45" x2="10" y2="50" />
+              <circle fill="var(--ink)" cx="24" cy="27" r="2" />
+              <circle fill="var(--ink)" cx="36" cy="27" r="2" />
+              <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M23 34 Q30 40 37 34" />
+            </g>
+
+            <!-- Faint prompt text in the sky center -->
+            <text x="350" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="var(--border-light)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">在这里自由画出你的大桥（彩虹桥？积木桥？恐龙桥？）</text>
+            <!-- Faint dashed span guide -->
+            <line x1="150" y1="278" x2="550" y2="278" stroke="var(--border-light)" stroke-width="2" stroke-dasharray="10 8" />
+
+            <!-- River between banks -->
+            <path fill="var(--fill-river)" d="M126 320 H574 V440 H126 Z" />
+            <!-- River waves -->
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none" stroke="var(--fill-river-wave)" d="M148 352 Q178 338 208 352 T268 352 T328 352 T388 352 T448 352 T508 352 T556 352" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none" stroke="var(--fill-river-wave)" d="M158 386 Q188 372 218 386 T278 386 T338 386 T398 386 T458 386 T518 386 T560 386" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="none" stroke="var(--fill-river-wave)" d="M174 416 Q204 404 234 416 T294 416 T354 416 T414 416 T474 416 T534 416" />
+
+            <!-- Left grass riverbank -->
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--fill-mint)" d="M-2 278 H134 Q152 278 148 308 L138 442 H-2 Z" />
+            <!-- Grass tufts left -->
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none" d="M26 340 L22 326 M26 340 L28 323 M26 340 L34 328" />
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none" d="M84 378 L80 364 M84 378 L86 362 M84 378 L92 366" />
+
+            <!-- Right grass riverbank -->
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="var(--fill-mint)" d="M702 278 H566 Q548 278 552 308 L562 442 H702 Z" />
+            <!-- Grass tufts right -->
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none" d="M620 350 L616 336 M620 350 L622 334 M620 350 L628 338" />
+            <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none" d="M666 392 L662 378 M666 392 L668 376 M666 392 L674 380" />
+
+            <!-- Shiba Pup waving on left bank -->
+            <g transform="translate(22,188) scale(0.92)">
+              <use href="#art-shiba" width="100" height="100" />
+            </g>
+
+            <!-- Kitten waving on right bank -->
+            <g transform="translate(588,188) scale(0.92)">
+              <use href="#art-kitten" width="100" height="100" />
+            </g>
+          </svg>
+        </div>
+        <div class="draw-keepsake">
+          <span>小小设计师：<span class="sign-line"></span></span>
+          <span>日期：<span class="date-line"></span> 年 <span class="date-line" style="min-width:7mm"></span> 月 <span class="date-line" style="min-width:7mm"></span> 日</span>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #01 小小救援队</span>
+        <span>实验记录 &amp; 作品留念 · 第 6 / 6 页 · 画完可以贴在冰箱上展示！</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function setMode(mode) {
+      document.body.classList.remove("mode-bw", "mode-color");
+      document.body.classList.add(mode === "color" ? "mode-color" : "mode-bw");
+      document.getElementById("btn-bw").classList.toggle("active", mode === "bw");
+      document.getElementById("btn-color").classList.toggle("active", mode === "color");
+    }
+  </script>
+</body>
+</html>

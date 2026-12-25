@@ -1,0 +1,331 @@
+/* PaperSpark 纸间火花 — Shared A4 Print Base & Dual-Mode Theme */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+:root {
+  --font-main: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+
+  /* Default: Color Edition Palette (Warm Storybook) */
+  --ink: #1e293b;
+  --ink-soft: #475569;
+  --muted: #64748b;
+  --border: #334155;
+  --border-light: #cbd5e1;
+  --paper: #ffffff;
+
+  --accent-blue: #0284c7;
+  --accent-sky: #38bdf8;
+  --fill-sky: #e0f2fe;
+  --fill-sky-deep: #bae6fd;
+
+  --accent-coral: #e11d48;
+  --fill-coral: #ffe4e6;
+  --fill-coral-deep: #fecdd3;
+
+  --accent-amber: #d97706;
+  --accent-sun: #f59e0b;
+  --fill-sun: #fef9c3;
+  --fill-sun-deep: #fde68a;
+
+  --accent-mint: #059669;
+  --fill-mint: #dcfce7;
+  --fill-mint-deep: #a7f3d0;
+
+  --accent-lavender: #7c3aed;
+  --fill-lavender: #ede9fe;
+
+  --fill-orange: #ffedd5;
+  --accent-orange: #ea580c;
+
+  --fill-brown: #fef3c7;
+  --stroke-brown: #92400e;
+
+  --fill-stone: #e2e8f0;
+  --fill-mud: #d6c5b3;
+  --fill-river: #bae6fd;
+  --fill-river-wave: #0284c7;
+
+  --cut-color: #334155;
+  --fold-mountain-color: #0284c7;
+  --fold-valley-color: #ea580c;
+
+  --svg-body-shiba: #f4b860;
+  --svg-body-shiba-light: #fff3d6;
+  --svg-body-cat: #fb923c;
+  --svg-body-cat-light: #ffedd5;
+  --svg-body-duck: #facc15;
+  --svg-body-duck-bill: #f97316;
+  --svg-body-bear: #b47b4e;
+  --svg-body-bear-light: #f3dcc4;
+  --svg-truck-red: #f43f5e;
+  --svg-truck-cab: #ffe4e6;
+  --svg-truck-win: #bae6fd;
+  --svg-wheel: #334155;
+  --svg-hub: #fde68a;
+  --svg-leaf: #4ade80;
+  --svg-log: #a16207;
+  --svg-roof: #f43f5e;
+  --svg-wall: #fef9c3;
+  --svg-badge-star: #facc15;
+  --svg-badge-ribbon: #38bdf8;
+  --svg-badge-gear: #c4b5fd;
+  --svg-arrow-up: #38bdf8;
+  --svg-arrow-right: #34d399;
+  --svg-arrow-left: #fbbf24;
+  --svg-arrow-down: #fb7185;
+  --svg-flag: #f43f5e;
+  --svg-cheek: #fda4af;
+}
+
+/* Black & White Print-and-Color Edition */
+body.mode-bw {
+  --ink: #0f172a;
+  --ink-soft: #1e293b;
+  --muted: #475569;
+  --border: #111827;
+  --border-light: #94a3b8;
+  --paper: #ffffff;
+
+  --accent-blue: #111827;
+  --accent-sky: #111827;
+  --fill-sky: #ffffff;
+  --fill-sky-deep: #f8fafc;
+
+  --accent-coral: #111827;
+  --fill-coral: #ffffff;
+  --fill-coral-deep: #f8fafc;
+
+  --accent-amber: #111827;
+  --accent-sun: #111827;
+  --fill-sun: #ffffff;
+  --fill-sun-deep: #ffffff;
+
+  --accent-mint: #111827;
+  --fill-mint: #ffffff;
+  --fill-mint-deep: #f8fafc;
+
+  --accent-lavender: #111827;
+  --fill-lavender: #ffffff;
+
+  --fill-orange: #ffffff;
+  --accent-orange: #111827;
+
+  --fill-brown: #ffffff;
+  --stroke-brown: #111827;
+
+  --fill-stone: #f1f5f9;
+  --fill-mud: #f1f5f9;
+  --fill-river: #f8fafc;
+  --fill-river-wave: #334155;
+
+  --cut-color: #111827;
+  --fold-mountain-color: #111827;
+  --fold-valley-color: #475569;
+
+  --svg-body-shiba: #ffffff;
+  --svg-body-shiba-light: #ffffff;
+  --svg-body-cat: #ffffff;
+  --svg-body-cat-light: #ffffff;
+  --svg-body-duck: #ffffff;
+  --svg-body-duck-bill: #ffffff;
+  --svg-body-bear: #ffffff;
+  --svg-body-bear-light: #ffffff;
+  --svg-truck-red: #ffffff;
+  --svg-truck-cab: #ffffff;
+  --svg-truck-win: #f8fafc;
+  --svg-wheel: #ffffff;
+  --svg-hub: #ffffff;
+  --svg-leaf: #ffffff;
+  --svg-log: #ffffff;
+  --svg-roof: #ffffff;
+  --svg-wall: #ffffff;
+  --svg-badge-star: #ffffff;
+  --svg-badge-ribbon: #ffffff;
+  --svg-badge-gear: #ffffff;
+  --svg-arrow-up: #ffffff;
+  --svg-arrow-right: #ffffff;
+  --svg-arrow-left: #ffffff;
+  --svg-arrow-down: #ffffff;
+  --svg-flag: #ffffff;
+  --svg-cheek: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  color: var(--ink);
+  background: #e2e8f0;
+  line-height: 1.4;
+}
+
+/* Preview toolbar (visible only in browser, hidden when printing/PDF) */
+.preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.preview-bar .brand {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.preview-bar button {
+  appearance: none;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preview-bar button.active {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #0f172a;
+}
+
+.preview-bar button.print-btn {
+  background: #facc15;
+  border-color: #facc15;
+  color: #0f172a;
+}
+
+/* Sheet geometry: Exact A4 Portrait */
+.pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0 32px;
+}
+
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  padding: 11mm 12mm 11mm;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+  break-after: page;
+}
+
+.sheet:last-of-type {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+@media print {
+  html, body {
+    background: #fff;
+  }
+  .preview-bar {
+    display: none !important;
+  }
+  .pages {
+    display: block;
+    padding: 0;
+    gap: 0;
+  }
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+  }
+}
+
+/* Footer strip on every A4 sheet */
+.sheet-footer {
+  margin-top: auto;
+  padding-top: 2.5mm;
+  border-top: 0.75px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8.5pt;
+  color: var(--muted);
+  letter-spacing: 0.2px;
+}
+
+.sheet-footer .ft-left {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Utility line styles */
+.cut-line {
+  border-color: var(--cut-color);
+  border-style: dashed;
+}
+
+.fold-mountain {
+  border-top: 2px dashed var(--fold-mountain-color);
+}
+
+.fold-valley {
+  border-top: 2px dotted var(--fold-valley-color);
+}
+
+/* Ensure crisp SVG strokes across editions */
+.art-svg {
+  display: block;
+}
+
+.art-svg .ink {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-svg .ink-fill {
+  fill: var(--ink);
+}
+
+/* Hide subtle color fills in BW mode for crisp laser prints */
+body.mode-bw .bw-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(15, 23, 42, 0.08) 4px,
+    rgba(15, 23, 42, 0.08) 5.5px
+  );
+}
+
+body.mode-bw .bw-dot {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.22) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+.bw-only {
+  display: none;
+}
+body.mode-bw .bw-only {
+  display: inline-block;
+}
