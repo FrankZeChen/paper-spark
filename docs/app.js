@@ -133,6 +133,12 @@
       if (state.effort !== "all" && kit.effort !== state.effort) return null;
       if (state.domain !== "all" && !kit.domains.includes(state.domain)) return null;
 
+      if (state.age === "4" && kit.pages <= 2) {
+        score += 3;
+      } else if (state.age === "6" && kit.pages > 2) {
+        score += 2;
+      }
+
       for (const tag of state.selectedInterests) {
         if (kit.interestTags.includes(tag)) {
           score += 6;
