@@ -77,7 +77,8 @@
       shop: `<svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" stroke="#1e293b" stroke-width="2" fill="#ffe4e6"/><path d="M2 9 L5 3 H19 L22 9 Z" stroke="#1e293b" stroke-width="2" fill="#fb7185"/></svg>`,
       truck: `<svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="7" width="13" height="9" rx="1.5" stroke="#1e293b" stroke-width="2" fill="#f43f5e"/><path d="M15 9 H19 L22 13 V16 H15 Z" stroke="#1e293b" stroke-width="2" fill="#bae6fd"/><circle cx="7" cy="17" r="2.6" fill="#1e293b"/><circle cx="17.5" cy="17" r="2.6" fill="#1e293b"/></svg>`,
       star: `<svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#1e293b" stroke-width="2" fill="#fef08a"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">3</text></svg>`,
-      palette: `<svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#1e293b" stroke-width="2" fill="#ede9fe"/><circle cx="9" cy="10" r="1.8" fill="#f43f5e"/><circle cx="15" cy="10" r="1.8" fill="#38bdf8"/><circle cx="12" cy="15.5" r="1.8" fill="#4ade80"/></svg>`
+      palette: `<svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#1e293b" stroke-width="2" fill="#ede9fe"/><circle cx="9" cy="10" r="1.8" fill="#f43f5e"/><circle cx="15" cy="10" r="1.8" fill="#38bdf8"/><circle cx="12" cy="15.5" r="1.8" fill="#4ade80"/></svg>`,
+      leaf: `<svg width="14" height="14" viewBox="0 0 24 24"><path stroke="#1e293b" stroke-width="2" stroke-linejoin="round" fill="#86efac" d="M4 20 Q4 6 20 4 Q18 18 4 20 Z"/><line x1="4" y1="20" x2="14" y2="10" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/></svg>`
     };
     return map[name] || "";
   }
@@ -113,6 +114,43 @@
           <line stroke="#1e293b" stroke-width="4.6" stroke-linecap="round" x1="28" y1="48" x2="56" y2="12" />
           <line stroke="#1e293b" stroke-width="4.6" stroke-linecap="round" x1="52" y1="48" x2="24" y2="12" />
           <circle fill="#f43f5e" stroke="#1e293b" stroke-width="2" cx="40" cy="33" r="4" />
+        </svg>`;
+    }
+    if (type === "camera") {
+      return `
+        <svg width="44" height="44" viewBox="0 0 80 68" aria-hidden="true">
+          <path stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round" fill="#fef9c3" d="M28 18 L32 10 H48 L52 18 Z" />
+          <rect stroke="#1e293b" stroke-width="3.2" fill="#bae6fd" x="8" y="18" width="64" height="40" rx="8" />
+          <circle stroke="#1e293b" stroke-width="3.2" fill="#ffffff" cx="40" cy="38" r="14" />
+          <circle stroke="#1e293b" stroke-width="2.4" stroke-dasharray="4 3" fill="#fef08a" cx="40" cy="38" r="8" />
+          <rect stroke="#1e293b" stroke-width="2.2" fill="#fb7185" x="14" y="12" width="12" height="6" rx="2" />
+        </svg>`;
+    }
+    if (type === "snowflake") {
+      return `
+        <svg width="44" height="44" viewBox="0 0 80 80" aria-hidden="true">
+          <g stroke="#1e293b" stroke-width="3.6" stroke-linecap="round" fill="none">
+            <line x1="40" y1="8" x2="40" y2="72" />
+            <line x1="12.3" y1="24" x2="67.7" y2="56" />
+            <line x1="67.7" y1="24" x2="12.3" y2="56" />
+            <path d="M32 18 L40 26 L48 18 M32 62 L40 54 L48 62" />
+          </g>
+          <polygon stroke="#1e293b" stroke-width="2.8" fill="#bae6fd" points="40,24 54,32 54,48 40,56 26,48 26,32" />
+        </svg>`;
+    }
+    if (type === "shapes") {
+      return `
+        <svg width="44" height="44" viewBox="0 0 80 80" aria-hidden="true">
+          <polygon stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round" fill="#86efac" points="40,8 66,40 14,40" />
+          <rect stroke="#1e293b" stroke-width="3.2" fill="#fde68a" x="12" y="44" width="26" height="26" rx="3" />
+          <circle stroke="#1e293b" stroke-width="3.2" fill="#fda4af" cx="56" cy="57" r="14" />
+        </svg>`;
+    }
+    if (type === "leaf") {
+      return `
+        <svg width="44" height="44" viewBox="0 0 80 80" aria-hidden="true">
+          <path stroke="#1e293b" stroke-width="3.6" stroke-linejoin="round" fill="#86efac" d="M16 64 Q14 20 66 14 Q62 62 16 64 Z" />
+          <path stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none" d="M16 64 L50 30 M28 52 L28 38 M38 42 L52 42" />
         </svg>`;
     }
     return `

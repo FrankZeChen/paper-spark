@@ -39,7 +39,8 @@ window.PAPERSPARK_INTEREST_CHIPS = [
   { tag: "过家家开小店", icon: "shop" },
   { tag: "救援与小车", icon: "truck" },
   { tag: "数数与分类", icon: "star" },
-  { tag: "涂色与手工", icon: "palette" }
+  { tag: "涂色与手工", icon: "palette" },
+  { tag: "户外与自然", icon: "leaf" }
 ];
 
 window.PAPERSPARK_KITS = [
@@ -172,6 +173,172 @@ window.PAPERSPARK_KITS = [
     iconType: "barber"
   },
   {
+    id: "05-color-camera",
+    code: "Kit #05",
+    title: "小小摄影师：挖洞找色彩",
+    subtitle: "挖空 1 个大圆洞，把整间屋子和整个小区变成孩子眼里的复古取景器！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 1,
+    duration: "10–20 分钟",
+    prepMinutes: 2,
+    effort: "straight-cut",
+    effortLabel: "剪 1 个洞",
+    effortEmoji: "🟡",
+    domains: ["art", "science"],
+    domainLabels: ["艺术美育", "科学探索"],
+    moodTags: ["户外观察", "超快开玩"],
+    pedagogy: ["穆纳里艺术", "瑞吉欧观察"],
+    pedagogyNote: "来自设计大师布鲁诺·穆纳里《幻想》的灵感：用最简单的取景框限制视线，孩子反而会重新惊喜地发现身边的色彩、材质与花纹。",
+    interestTags: ["涂色与手工", "户外与自然", "数数与分类"],
+    keywords: [
+      "相机", "摄影", "拍照", "颜色", "色彩", "找颜色", "纹理", "户外", "寻宝",
+      "观察", "艺术", "画画", "涂色", "简单", "1页", "挖洞", "萌可", "收集"
+    ],
+    homeItems: ["普通 A4 纸 1 张", "剪刀（家长帮忙挖中间圆洞）", "彩笔或蜡笔（给色卡打勾涂色）"],
+    parentQuestions: [
+      "透过这个小圆洞看一看，家里哪里藏着暖暖的黄色？",
+      "把镜头凑近地板、衣服和石头，摸一摸它们的感觉一样吗？",
+      "今天你“拍”到最神奇的一幅画面是什么？"
+    ],
+    highlights: ["只需打印 1 页、挖 1 个圆洞就能全屋/下楼玩", "内置 8 格颜色 + 材质 + 花纹寻宝任务单", "支持定制小名：「XX的魔法相机」"],
+    liveUrl: "./kits/05-color-camera/index.html",
+    pdfs: {
+      bw: "./downloads/05-color-camera/PaperSpark-Kit05-小小摄影师挖洞找色彩-黑白涂色版-A4.pdf",
+      color: "./downloads/05-color-camera/PaperSpark-Kit05-小小摄影师挖洞找色彩-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "复古相机取景框 & 寻宝色卡", desc: "大号可涂色相机挖洞取景 + 8 格颜色/材质/条纹观察任务单 + 小小摄影师署名" }
+    ],
+    accent: "sky",
+    iconType: "camera"
+  },
+  {
+    id: "08-nature-frame",
+    code: "Kit #08",
+    title: "下楼寻宝自然画框",
+    subtitle: "零剪刀带出门！捡掉落的叶子、花瓣与小树枝贴成画，还能做树皮拓印！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 1,
+    duration: "20–40 分钟",
+    prepMinutes: 1,
+    effort: "zero-cut",
+    effortLabel: "零剪刀",
+    effortEmoji: "🟢",
+    domains: ["art", "science"],
+    domainLabels: ["艺术美育", "科学探索"],
+    moodTags: ["户外散步", "零准备"],
+    pedagogy: ["瑞吉欧自然美育", "蒙氏感官分类"],
+    pedagogyNote: "把下楼散步变成一场感官采集之旅：对比深绿与浅绿、区分软硬触觉、用蜡笔躺平拓印树皮纹路，孩子自然爱上季节变化。",
+    interestTags: ["户外与自然", "涂色与手工", "数数与分类"],
+    keywords: [
+      "户外", "自然", "树叶", "叶子", "花瓣", "寻宝", "散步", "公园", "树枝",
+      "拓印", "树皮", "标本", "零剪刀", "简单", "1页", "植物", "收集", "佩奇"
+    ],
+    homeItems: ["普通 A4 纸 1 张", "透明胶带或双面胶", "蜡笔 1 支（第 6 格树皮拓印用）"],
+    parentQuestions: [
+      "我们来找两片不一样绿色的叶子，哪一片更像嫩嫩的新芽？",
+      "这根小树枝长得像不像什么小动物或魔法棒？",
+      "把纸贴在树干上用蜡笔轻轻涂，哇，纸上长出了什么花纹？"
+    ],
+    highlights: ["完全零剪刀、拿上胶带蜡笔就出门", "含 6 格分类画框 + 专属「树皮拓印魔法窗」", "倡导爱护草木：只捡地上自然掉落的小礼物"],
+    liveUrl: "./kits/08-nature-frame/index.html",
+    pdfs: {
+      bw: "./downloads/08-nature-frame/PaperSpark-Kit08-下楼寻宝自然画框-黑白涂色版-A4.pdf",
+      color: "./downloads/08-nature-frame/PaperSpark-Kit08-下楼寻宝自然画框-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "6 格自然标本画框", desc: "尖叶、圆叶/花瓣、深浅绿对比、软软触觉、小树枝/种子、树皮拓印魔法窗 + 地点日期留念栏" }
+    ],
+    accent: "mint",
+    iconType: "leaf"
+  },
+  {
+    id: "06-snow-symmetry",
+    code: "Kit #06",
+    title: "冰雪实验室：六角雪花",
+    subtitle: "剪出 6 角对称雪花，再在厨房用一小撮食盐把冰块“钓”起来！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 2,
+    duration: "20–30 分钟",
+    prepMinutes: 3,
+    effort: "fold-craft",
+    effortLabel: "简单折剪",
+    effortEmoji: "🟠",
+    domains: ["science", "art", "math"],
+    domainLabels: ["科学探索", "艺术美育", "数理逻辑"],
+    moodTags: ["厨房实验", "冬日魔法"],
+    pedagogy: ["蒙氏视觉辨别", "皮亚杰具象实验"],
+    pedagogyNote: "通过折剪让孩子亲手发现“六角旋转对称”，再用 1 碗水 + 1 根棉线 + 1 撮盐直观感受“融化再结冰”的神奇物态变化。",
+    interestTags: ["光影与魔法", "涂色与手工", "数数与分类"],
+    keywords: [
+      "冰雪", "雪花", "冰块", "盐", "钓鱼", "对称", "实验", "厨房", "冬天",
+      "艾莎", "爱莎", "冰雪奇缘", "极光", "科学", "连连看", "剪纸", "魔法"
+    ],
+    homeItems: ["A4 纸 2 张", "儿童剪刀、胶棒", "1 碗凉水 + 2 块冰 + 1 根棉线 + 一撮食盐"],
+    parentQuestions: [
+      "展开纸片数一数，你的雪花一共有几个一模一样的角？",
+      "为什么撒了一点点盐，棉线就能把滑溜溜的冰块钓起来？",
+      "把剪好的雪花贴在极光夜空里，你还想给它画上什么？"
+    ],
+    highlights: ["精确 60° 六等份圆盘折剪模板", "含 4 步图解「食盐钓冰块」厨房小实验", "附「雪花找双胞胎」连连看 + 极光画板"],
+    liveUrl: "./kits/06-snow-symmetry/index.html",
+    pdfs: {
+      bw: "./downloads/06-snow-symmetry/PaperSpark-Kit06-冰雪实验室六角雪花-黑白涂色版-A4.pdf",
+      color: "./downloads/06-snow-symmetry/PaperSpark-Kit06-冰雪实验室六角雪花-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "六角雪花模板 & 冰盐实验", desc: "60° 径向折剪圆盘 + 4 步折法 + 食盐钓冰块图解实验卡" },
+      { page: "第 2 页", name: "找双胞胎 & 极光冬日画板", desc: "4 对晶体连连看 + 自由涂画极光与粘贴雪花夜空" }
+    ],
+    accent: "sky",
+    iconType: "snowflake"
+  },
+  {
+    id: "07-shape-magic",
+    code: "Kit #07",
+    title: "几何变变变",
+    subtitle: "用 9 个大号圆/方/三角魔法块，按影子轮廓拼城堡、火箭、小猫和小船！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 2,
+    duration: "15–25 分钟",
+    prepMinutes: 4,
+    effort: "straight-cut",
+    effortLabel: "基础剪纸",
+    effortEmoji: "🟡",
+    domains: ["math", "art"],
+    domainLabels: ["数理逻辑", "艺术美育"],
+    moodTags: ["空间启蒙", "反复可玩"],
+    pedagogy: ["福禄贝尔恩物", "蒙氏错误控制"],
+    pedagogyNote: "呼应福禄贝尔经典恩物体系：基础几何形状是数学与艺术共同的语言，轮廓底板让孩子自己发现怎么旋转对齐才放得进去。",
+    interestTags: ["数数与分类", "涂色与手工", "救援与小车"],
+    keywords: [
+      "几何", "形状", "拼图", "城堡", "火箭", "小猫", "小船", "圆形", "三角",
+      "正方形", "长方形", "数学", "空间", "七巧板", "福禄贝尔", "积木", "反复玩"
+    ],
+    homeItems: ["普通或稍厚 A4 纸 2 张", "儿童安全剪刀", "彩笔或蜡笔", "小信封 1 个（装好 9 块反复玩）"],
+    parentQuestions: [
+      "小火箭的尖头需要什么形状？如果把三角形倒过来会变成什么？",
+      "这 9 块图形里，哪两块合起来能变成一个新的大图形？",
+      "不用看轮廓图，你能用它们拼出一只恐龙或汽车考考我吗？"
+    ],
+    highlights: ["4 张渐进式影子轮廓底板（城堡/火箭/小猫/小船）", "9 个超大号基础形状块，玩完装信封反复拼", "支持定制小名：「XX的几何魔法板」"],
+    liveUrl: "./kits/07-shape-magic/index.html",
+    pdfs: {
+      bw: "./downloads/07-shape-magic/PaperSpark-Kit07-几何变变变-黑白涂色版-A4.pdf",
+      color: "./downloads/07-shape-magic/PaperSpark-Kit07-几何变变变-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "4 张影子轮廓拼图底板", desc: "小城堡（★）、小火箭（★）、几何小猫（★★）、扬帆小船（★★★）" },
+      { page: "第 2 页", name: "9 个超大号几何魔法块", desc: "大小正方形/长方形/三角形/圆形配件 + 自由发明挑战提示" }
+    ],
+    accent: "sun",
+    iconType: "shapes"
+  },
+  {
     id: "01-rescue-bridge",
     code: "Kit #01",
     title: "小小救援队：地图与造桥任务",
@@ -235,7 +402,7 @@ window.PAPERSPARK_BOOKS = [
     principle: "光影 · 自然 · 多感官表达",
     takeaway: "孩子不只是用语言学习，也用光影、声音、触摸和涂鸦思考。手机手电筒 + 两张白纸就能开启科学魔术。",
     pitfall: "避坑：别急着给孩子背诵“光的透射”名词，先陪她猜一猜、惊呼一次，好奇心比名词珍贵十倍。",
-    kitIds: ["02-flashlight-cave"]
+    kitIds: ["02-flashlight-cave", "08-nature-frame", "05-color-camera"]
   },
   {
     id: "vygotsky",
@@ -262,7 +429,7 @@ window.PAPERSPARK_BOOKS = [
     principle: "最简几何长出万物",
     takeaway: "圆、方、三角是最基础的数学与艺术共同语言。先摸熟悉形状，再自由拼出城堡、小猫和恐龙。",
     pitfall: "避坑：不要急着要求孩子拼得和标准答案一模一样，允许“四不像的创意飞船”。",
-    kitIds: ["01-rescue-bridge"]
+    kitIds: ["07-shape-magic", "06-snow-symmetry", "01-rescue-bridge"]
   },
   {
     id: "munari",
@@ -271,41 +438,41 @@ window.PAPERSPARK_BOOKS = [
     principle: "一张纸本身就是魔法",
     takeaway: "在纸上挖一个洞、折一道波浪、透一束光，零复杂手工却能释放极高的艺术想象力与参与感。",
     pitfall: "避坑：不要追求“必须剪得像印刷品”，留白越大，孩子涂鸦创造的空间就越大。",
-    kitIds: ["04-animal-barber", "02-flashlight-cave", "03-icecream-shop"]
+    kitIds: ["05-color-camera", "04-animal-barber", "02-flashlight-cave"]
   }
 ];
 
 window.PAPERSPARK_UPCOMING = [
   {
-    code: "Kit #08",
-    title: "下楼寻宝自然画框",
-    pages: "1 页 A4",
-    effort: "🟢 零剪刀",
-    desc: "瑞吉欧自然美育：带 1 张纸和双面胶下楼散步，按格子寻找尖尖的叶子、软软的花瓣和两种绿色粘成自然标本画！",
-    tags: ["户外观察", "艺术美育", "零剪刀"]
-  },
-  {
-    code: "Kit #05",
-    title: "小小摄影师：挖洞找色彩",
-    pages: "1 页 A4",
-    effort: "🟡 剪 1 个洞",
-    desc: "布鲁诺·穆纳里灵感：把大相机挖出一个取景洞，在家里或小区里“咔嚓”寻找各种颜色和花纹！",
-    tags: ["户外观察", "艺术美育", "色彩收集"]
-  },
-  {
-    code: "Kit #06",
-    title: "冰雪实验室：六角雪花",
-    pages: "2 页 A4",
-    effort: "🟠 简单折剪",
-    desc: "用大粗线折剪对称六角雪花，再搭配一个“加盐钓冰块”的厨房小实验，把冬日好奇心变成科学探索。",
-    tags: ["光影与魔法", "科学探索", "冰雪"]
-  },
-  {
-    code: "Kit #07",
-    title: "几何变变变",
+    code: "Kit #09",
+    title: "情绪小精灵：色彩魔法图鉴",
     pages: "2 页 A4",
     effort: "🟡 只剪直线",
-    desc: "福禄贝尔恩物启蒙：7 个大号基础几何块，先按影子轮廓拼城堡与小猫，再自由发明新图形。",
-    tags: ["数数与分类", "几何空间", "艺术美育"]
+    desc: "把开心、生气、害羞、惊喜变成可爱小精灵，自由拼换表情 + 三原色混色小游戏，折成口袋收集图鉴！",
+    tags: ["过家家开小店", "涂色与手工", "情绪表达"]
+  },
+  {
+    code: "Kit #10",
+    title: "恐龙足迹大侦探",
+    pages: "2 页 A4",
+    effort: "🟢 零剪刀",
+    desc: "观察三趾脚印、大圆脚印和小爪印，连线推理找到隐藏的主人，再摇自制“故事骰子”一起编恐龙冒险！",
+    tags: ["恐龙与探险", "数数与分类", "观察推理"]
+  },
+  {
+    code: "Kit #11",
+    title: "声音从哪里来？传声筒与节奏卡",
+    pages: "2 页 A4",
+    effort: "🟢 零剪刀",
+    desc: "2 个纸杯 + 1 根棉线体验“声音振动传声”，搭配 4 拍子图形身体打击乐卡片（拍手/跺脚/轻轻敲桌）。",
+    tags: ["科学探索", "艺术美育", "音乐节奏"]
+  },
+  {
+    code: "Kit #12",
+    title: "睡前影子剧场：手影与故事舞台",
+    pages: "2 页 A4",
+    effort: "🟡 剪大轮廓",
+    desc: "瑞吉欧光影叙事：关灯对着白墙照出小狗、飞鸟、兔子手影和原创剪影小角色，把睡前 10 分钟变成魔法剧场！",
+    tags: ["光影与魔法", "睡前惊喜", "角色扮演"]
   }
 ];

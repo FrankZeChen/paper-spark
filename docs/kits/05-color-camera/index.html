@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #05 — 小小摄影师：挖洞找色彩</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <script src="../../shared/kit-runtime.js" defer></script>
+  <style>
+    :root {
+      --cam-body: #bae6fd;
+      --cam-band: #fef9c3;
+      --cam-btn: #fb7185;
+      --sw-yellow: #fde047;
+      --sw-green: #86efac;
+      --sw-blue: #93c5fd;
+      --sw-red: #fda4af;
+      --sw-soft: #f3e8ff;
+      --sw-hard: #e2e8f0;
+      --sw-stripe: #ffedd5;
+      --sw-free: #fef9c3;
+    }
+
+    body.mode-bw {
+      --cam-body: #ffffff;
+      --cam-band: #f8fafc;
+      --cam-btn: #ffffff;
+      --sw-yellow: #ffffff;
+      --sw-green: #ffffff;
+      --sw-blue: #ffffff;
+      --sw-red: #ffffff;
+      --sw-soft: #ffffff;
+      --sw-hard: #f1f5f9;
+      --sw-stripe: #ffffff;
+      --sw-free: #ffffff;
+    }
+
+    .cam-header {
+      height: 23mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--fill-sun);
+      padding: 2mm 4mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+    body.mode-bw .cam-header { background: #ffffff; }
+
+    .cam-header h1 {
+      margin: 0;
+      font-size: 17.5pt;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .cam-header p {
+      margin: 0.8mm 0 0;
+      font-size: 8.2pt;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9mm 3mm;
+      background: var(--fill-sky);
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.mode-bw .effort-pill { background: #ffffff; }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+    body.mode-bw .effort-dot { background: #111827; }
+
+    /* Big Camera Section */
+    .cam-stage {
+      height: 126mm;
+      margin: 0 auto 3.5mm;
+      width: 186mm;
+      border: 2px dashed var(--border-light);
+      border-radius: 4mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .cam-plate {
+      position: absolute;
+      top: 4mm;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.7mm 4.5mm;
+      font-size: 10pt;
+      font-weight: 900;
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    .cam-cut-hint {
+      position: absolute;
+      bottom: 2.8mm;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    /* Treasure Swatch Cards (4 x 2) */
+    .swatch-sec-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.6px solid var(--border);
+      border-radius: 2.4mm;
+      background: var(--fill-mint);
+      padding: 1.4mm 3.2mm;
+      margin-bottom: 2.4mm;
+      font-size: 8.8pt;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    body.mode-bw .swatch-sec-bar { background: #f8fafc; }
+
+    .swatch-grid {
+      width: 186mm;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 41mm);
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+
+    .swatch-card {
+      border: 2px solid var(--border);
+      border-radius: 3mm;
+      background: #ffffff;
+      padding: 2mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .sw-check {
+      position: absolute;
+      top: 1.8mm;
+      right: 1.8mm;
+      width: 5mm;
+      height: 5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 1.2mm;
+      background: #ffffff;
+    }
+
+    .sw-sample {
+      width: 100%;
+      height: 22mm;
+      border: 1.8px solid var(--border);
+      border-radius: 2.2mm;
+      margin-top: 2mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sw-label {
+      font-size: 8.6pt;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .sw-sub {
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Bottom Keepsake */
+    .cam-foot {
+      height: 12.5mm;
+      margin-top: 3mm;
+      border: 1.6px dashed var(--border);
+      border-radius: 2.8mm;
+      background: var(--fill-sky);
+      padding: 1.2mm 3.6mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.2pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    body.mode-bw .cam-foot { background: #ffffff; }
+
+    .sign-blank {
+      display: inline-block;
+      min-width: 24mm;
+      border-bottom: 1.5px solid var(--border);
+      text-align: center;
+      height: 4.3mm;
+      line-height: 4.3mm;
+      vertical-align: bottom;
+    }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #05 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (1页)</button>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ico-scissors" viewBox="0 0 64 48">
+        <circle stroke="var(--ink)" stroke-width="3.4" fill="none" cx="14" cy="14" r="8" />
+        <circle stroke="var(--ink)" stroke-width="3.4" fill="none" cx="14" cy="34" r="8" />
+        <line stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round" x1="21" y1="18" x2="58" y2="38" />
+        <line stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round" x1="21" y1="30" x2="58" y2="10" />
+        <circle fill="var(--ink)" cx="35" cy="24" r="2.6" />
+      </symbol>
+      <symbol id="ico-sun-mini" viewBox="0 0 60 60">
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--sw-yellow)" cx="30" cy="30" r="14" />
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" d="M30 5 V11 M30 49 V55 M5 30 H11 M49 30 H55 M12 12 L16 16 M44 44 L48 48 M48 12 L44 16 M16 44 L12 48" />
+      </symbol>
+      <symbol id="ico-leaf-mini" viewBox="0 0 60 60">
+        <path stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--sw-green)" d="M12 48 Q12 16 48 12 Q46 46 12 48 Z" />
+        <path stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none" d="M12 48 L36 24 M22 38 L22 28 M30 30 L38 30" />
+      </symbol>
+      <symbol id="ico-cloud-mini" viewBox="0 0 64 48">
+        <path stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--sw-blue)" d="M16 38 Q6 38 6 28 Q6 20 16 18 Q20 6 34 8 Q46 6 50 18 Q58 20 58 28 Q58 38 48 38 Z" />
+      </symbol>
+      <symbol id="ico-berry-mini" viewBox="0 0 60 60">
+        <path stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--sw-red)" d="M14 24 Q14 14 30 14 Q46 14 46 24 Q46 46 30 52 Q14 46 14 24 Z" />
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" fill="var(--sw-green)" d="M18 16 Q24 8 30 16 Q36 8 42 16 L30 22 Z" />
+        <circle fill="var(--ink)" cx="23" cy="30" r="2" />
+        <circle fill="var(--ink)" cx="36" cy="30" r="2" />
+        <circle fill="var(--ink)" cx="30" cy="40" r="2" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="pages">
+    <section class="sheet" id="page-1">
+      <div class="cam-header">
+        <div>
+          <h1>小小摄影师：挖洞找色彩</h1>
+          <p>家长帮忙挖空中间大圆洞，孩子举着相机去家里或小区“咔嚓”寻找各种颜色和神奇花纹！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>剪 1 个洞 · 4–6岁</span>
+      </div>
+
+      <!-- Big Coloring Retro Camera with Cut-Out Lens Hole -->
+      <div class="cam-stage">
+        <span class="cam-plate" data-child-slot="prefix" data-default="小小摄影师相机" data-template="{name}的魔法相机">小小摄影师相机</span>
+        <svg width="680" height="410" viewBox="0 0 680 410" aria-label="大号复古相机取景框">
+          <!-- Shutter button on top left -->
+          <rect stroke="var(--ink)" stroke-width="4" fill="var(--cam-btn)" x="132" y="42" width="76" height="30" rx="10" />
+          <text x="170" y="62" text-anchor="middle" font-size="13" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">咔嚓！</text>
+          <!-- Top flash hump -->
+          <path stroke="var(--ink)" stroke-width="4.5" stroke-linejoin="round" fill="var(--cam-band)" d="M262 72 L286 30 H394 L418 72 Z" />
+          <rect stroke="var(--ink)" stroke-width="3.2" fill="#ffffff" x="306" y="42" width="68" height="20" rx="6" />
+          <!-- Right knob -->
+          <rect stroke="var(--ink)" stroke-width="4" fill="var(--cam-band)" x="486" y="50" width="52" height="22" rx="6" />
+
+          <!-- Strap holes -->
+          <circle stroke="var(--ink)" stroke-width="4" fill="#ffffff" cx="56" cy="146" r="14" />
+          <circle stroke="var(--ink)" stroke-width="4" fill="#ffffff" cx="624" cy="146" r="14" />
+
+          <!-- Main Camera Body -->
+          <rect stroke="var(--ink)" stroke-width="5" fill="var(--cam-body)" x="66" y="72" width="548" height="302" rx="38" />
+          <!-- Decorative Horizontal Band -->
+          <rect stroke="var(--ink)" stroke-width="3.5" fill="var(--cam-band)" x="66" y="138" width="548" height="172" />
+
+          <!-- Decorative Star & Little Heart on Left/Right -->
+          <polygon stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--sw-yellow)" points="148,184 156,202 175,204 160,217 164,235 148,225 132,235 136,217 121,204 140,202" />
+          <circle stroke="var(--ink)" stroke-width="3" fill="var(--sw-red)" cx="148" cy="272" r="16" />
+          <!-- Flash lens dot on right -->
+          <rect stroke="var(--ink)" stroke-width="3.4" fill="#ffffff" x="502" y="182" width="68" height="44" rx="10" />
+          <path stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" d="M518 196 H554 M518 212 H554" />
+          <circle stroke="var(--ink)" stroke-width="3" fill="var(--sw-green)" cx="536" cy="268" r="18" />
+
+          <!-- Outer decorative lens ring -->
+          <circle stroke="var(--ink)" stroke-width="4.5" fill="#ffffff" cx="340" cy="224" r="128" />
+          <!-- CUT-OUT BIG ROUND HOLE (~64mm diameter inside A4 print!) -->
+          <circle stroke="var(--ink)" stroke-width="4.2" stroke-dasharray="12 8" fill="#ffffff" cx="340" cy="224" r="106" />
+
+          <!-- Mini scissors + clear cut-out prompt inside circle -->
+          <g transform="translate(308,152)"><use href="#ico-scissors" width="64" height="48" /></g>
+          <text x="340" y="232" text-anchor="middle" font-size="23" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">沿虚线挖空这里</text>
+          <text x="340" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">透过圆洞去“拍”世界吧！</text>
+        </svg>
+        <div class="cam-cut-hint">提示：不用剪下相机外框也可以直接双手举着这张 A4 纸到处取景；想更有仪式感就沿相机外框也剪下来！</div>
+      </div>
+
+      <!-- 8 Visual Swatch & Texture Challenges -->
+      <div class="swatch-sec-bar">
+        <span>寻宝色卡任务单（每“拍”到 1 个，就在右上角方框打勾！）</span>
+        <span style="font-size:7.6pt;color:var(--muted);font-weight:600;">布鲁诺·穆纳里灵感：观察色彩、材质与花纹</span>
+      </div>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <span class="sw-check"></span>
+          <div class="sw-sample" style="background:var(--sw-yellow);">
+            <svg width="36" height="36" viewBox="0 0 60 60"><use href="#ico-sun-mini" /></svg>
+          </div>
+          <div>
+            <div class="sw-label">1. 暖暖的黄色</div>
+            <div class="sw-sub">像太阳或香蕉</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <span class="sw-check"></span>
+          <div class="sw-sample" style="background:var(--sw-green);">
+            <svg width="36" height="36" viewBox="0 0 60 60"><use href="#ico-leaf-mini" /></svg>
+          </div>
+          <div>
+            <div class="sw-label">2. 清新的绿色</div>
+            <div class="sw-sub">像树叶或蔬菜</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <span class="sw-check"></span>
+          <div class="sw-sample" style="background:var(--sw-blue);">
+            <svg width="40" height="30" viewBox="0 0 64 48"><use href="#ico-cloud-mini" /></svg>
+          </div>
+          <div>
+            <div class="sw-label">3. 亮亮的蓝色</div>
+            <div class="sw-sub">像天空或杯子</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <span class="sw-check"></span>
+          <div class="sw-sample" style="background:var(--sw-red);">
+            <svg width="36" height="36" viewBox="0 0 60 60"><use href="#ico-berry-mini" /></svg>
+          </div>
+          <div>
+            <div class="sw-label">4. 甜甜的红色</div>
+            <div class="sw-sub">像草莓或小花</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <span class="sw-check"></span>
+          <div class="sw-sample" style="background:var(--sw-soft);">
+            <svg width="78" height="34" viewBox="0 0 100 40">
+              <path stroke="var(--ink)" stroke-width="2.6" fill="none" stroke-linecap="round" d="M8 22 Q20 6 32 22 T56 22 T80 22 T94 20" />
+              <path stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round" d="M12 32 Q24 20 36 32 T60 32 T84 32" />
+            </svg>
+          </div>
+          <div>
+            <div class="sw-label">5. 软软的东西</div>
+            <div class="sw-sub">毛巾、抱枕或衣服</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <span class="sw-check"></span>
+          <div class="sw-sample" style="background:var(--sw-hard);">
+            <svg width="78" height="34" viewBox="0 0 100 40">
+              <path stroke="var(--ink)" stroke-width="2.4" fill="none" d="M6 12 H94 M6 26 H94 M34 4 V12 M66 12 V26 M26 26 V36 M74 26 V36" />
+            </svg>
+          </div>
+          <div>
+            <div class="sw-label">6. 硬硬的纹理</div>
+            <div class="sw-sub">地板、石头或树皮</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <span class="sw-check"></span>
+          <div class="sw-sample" style="background:var(--sw-stripe);">
+            <svg width="78" height="34" viewBox="0 0 100 40">
+              <path stroke="var(--ink)" stroke-width="2.4" fill="none" d="M16 4 V36 M38 4 V36 M60 4 V36 M82 4 V36 M4 14 H96 M4 28 H96" />
+            </svg>
+          </div>
+          <div>
+            <div class="sw-label">7. 条纹或格子</div>
+            <div class="sw-sub">找找哪里有花纹？</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <span class="sw-check"></span>
+          <div class="sw-sample" style="background:var(--sw-free);border-style:dashed;">
+            <span style="font-size:15pt;font-weight:900;color:var(--muted);">?</span>
+          </div>
+          <div>
+            <div class="sw-label">8. 最喜欢的发现</div>
+            <div class="sw-sub">把它简单画在框里！</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cam-foot">
+        <span>拍完问问孩子：“<strong>你今天最喜欢的画面在哪里？它是什么颜色、摸起来怎么样？</strong>”</span>
+        <span>小小摄影师：<span class="sign-blank" data-child-slot="line" data-default=""></span></span>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #05 小小摄影师：挖洞找色彩</span>
+        <span>观察与美育 · 第 1 / 1 页 · 办公室 A4 打印友好</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

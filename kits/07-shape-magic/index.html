@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #07 — 几何变变变</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <script src="../../shared/kit-runtime.js" defer></script>
+  <style>
+    :root {
+      --sh-sq: #fde68a;
+      --sh-rect: #bae6fd;
+      --sh-srect: #fecdd3;
+      --sh-tri: #a7f3d0;
+      --sh-stri: #ddd6fe;
+      --sh-circ: #fed7aa;
+      --sh-scirc: #fef08a;
+    }
+
+    body.mode-bw {
+      --sh-sq: #ffffff;
+      --sh-rect: #ffffff;
+      --sh-srect: #ffffff;
+      --sh-tri: #ffffff;
+      --sh-stri: #ffffff;
+      --sh-circ: #ffffff;
+      --sh-scirc: #ffffff;
+    }
+
+    .geo-header {
+      height: 23mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--fill-sun);
+      padding: 2mm 4mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+    body.mode-bw .geo-header { background: #ffffff; }
+
+    .geo-header h1 { margin: 0; font-size: 17.5pt; font-weight: 900; line-height: 1.15; }
+    .geo-header p { margin: 0.8mm 0 0; font-size: 8.2pt; color: var(--ink-soft); font-weight: 600; }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9mm 3mm;
+      background: var(--fill-sky);
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.mode-bw .effort-pill { background: #ffffff; }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+    body.mode-bw .effort-dot { background: #111827; }
+
+    /* Page 1: 2x2 Silhouette Puzzle Cards */
+    .puzzle-grid {
+      width: 186mm;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 90.5mm);
+      grid-template-rows: repeat(2, 108mm);
+      gap: 5mm;
+      flex-shrink: 0;
+    }
+
+    .puzzle-card {
+      border: 2.2px solid var(--border);
+      border-radius: 3.5mm;
+      background: #ffffff;
+      padding: 2.4mm 3mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.4px dashed var(--border-light);
+      padding-bottom: 1.2mm;
+      font-size: 9.6pt;
+      font-weight: 900;
+    }
+
+    .pz-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pz-foot {
+      text-align: center;
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .geo-foot {
+      height: 13mm;
+      margin-top: 3mm;
+      border: 1.8px dashed var(--border);
+      border-radius: 2.8mm;
+      background: var(--fill-mint);
+      padding: 1.4mm 3.6mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.3pt;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    body.mode-bw .geo-foot { background: #ffffff; }
+
+    .sign-blank {
+      display: inline-block;
+      min-width: 24mm;
+      border-bottom: 1.5px solid var(--border);
+      text-align: center;
+      height: 4.3mm;
+      line-height: 4.3mm;
+      vertical-align: bottom;
+    }
+
+    /* Page 2: Cut-out Shapes Sheet */
+    .shapes-board {
+      width: 186mm;
+      height: 214mm;
+      margin: 0 auto;
+      border: 2px dashed var(--border-light);
+      border-radius: 3.5mm;
+      background: #ffffff;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .creative-box {
+      height: 16mm;
+      margin-top: 3.5mm;
+      border: 1.8px dashed var(--border);
+      border-radius: 3mm;
+      background: var(--fill-lavender);
+      padding: 2mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 8.8pt;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    body.mode-bw .creative-box { background: #ffffff; }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #07 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (2页)</button>
+  </div>
+
+  <main class="pages">
+    <!-- ============================================================
+         PAGE 1 — 4 张影子轮廓拼图底板
+         ============================================================ -->
+    <section class="sheet" id="page-1">
+      <div class="geo-header">
+        <div>
+          <h1 data-child-slot="prefix" data-default="几何变变变" data-template="{name}的几何魔法板">几何变变变</h1>
+          <p>剪下第 2 页的 9 个基础几何块，按影子轮廓拼出城堡、火箭、小猫和小船，再自由发明新图形！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>直线剪纸 · 4–6岁</span>
+      </div>
+
+      <div class="puzzle-grid">
+        <!-- Puzzle 1: Castle -->
+        <div class="puzzle-card">
+          <div class="pz-head"><span>1. 小城堡</span><span>入门 ★</span></div>
+          <div class="pz-body">
+            <svg width="240" height="240" viewBox="0 0 240 240">
+              <!-- Outer silhouette fill -->
+              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" points="120,30 198,108 42,108" />
+              <rect fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" x="58" y="108" width="124" height="106" />
+              <rect fill="#ffffff" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="5 4" x="98" y="156" width="44" height="58" />
+              <text x="120" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
+              <text x="120" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大正方形</text>
+              <text x="120" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小长方</text>
+            </svg>
+          </div>
+          <div class="pz-foot">用到：1 个大三角 + 1 个大正方形 + 1 个小长方形</div>
+        </div>
+
+        <!-- Puzzle 2: Rocket -->
+        <div class="puzzle-card">
+          <div class="pz-head"><span>2. 小火箭</span><span>入门 ★</span></div>
+          <div class="pz-body">
+            <svg width="240" height="240" viewBox="0 0 240 240">
+              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" points="120,18 162,76 78,76" />
+              <rect fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" x="78" y="76" width="84" height="122" />
+              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="6 4" points="78,150 40,198 78,198" />
+              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="6 4" points="162,150 200,198 162,198" />
+              <circle fill="#ffffff" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="5 4" cx="120" cy="118" r="20" />
+              <text x="120" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
+              <text x="120" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方形</text>
+              <text x="120" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆</text>
+            </svg>
+          </div>
+          <div class="pz-foot">用到：大长方 + 大三角 + 2 小三角 + 1 小圆</div>
+        </div>
+
+        <!-- Puzzle 3: Cat -->
+        <div class="puzzle-card">
+          <div class="pz-head"><span>3. 几何小猫</span><span>进阶 ★★</span></div>
+          <div class="pz-body">
+            <svg width="240" height="240" viewBox="0 0 240 240">
+              <!-- Ears -->
+              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="6 4" points="86,32 76,72 108,58" />
+              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="6 4" points="154,32 164,72 132,58" />
+              <!-- Head small circle -->
+              <circle fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" cx="120" cy="84" r="36" />
+              <!-- Body big circle -->
+              <circle fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" cx="120" cy="166" r="52" />
+              <text x="120" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆形</text>
+              <text x="120" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大圆形</text>
+              <path stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" d="M168 188 Q206 184 202 150" />
+            </svg>
+          </div>
+          <div class="pz-foot">用到：大圆形 + 小圆形 + 2 小三角（再画上眼睛！）</div>
+        </div>
+
+        <!-- Puzzle 4: Sailboat -->
+        <div class="puzzle-card">
+          <div class="pz-head"><span>4. 扬帆小船</span><span>挑战 ★★★</span></div>
+          <div class="pz-body">
+            <svg width="240" height="240" viewBox="0 0 240 240">
+              <!-- Sun -->
+              <circle fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="5 4" cx="188" cy="48" r="24" />
+              <text x="188" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆</text>
+              <!-- Mast -->
+              <line stroke="var(--ink)" stroke-width="4" stroke-linecap="round" x1="116" y1="42" x2="116" y2="152" />
+              <!-- Two big sails -->
+              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" points="116,46 116,144 46,144" />
+              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" points="122,68 122,144 176,144" />
+              <!-- Hull big rect -->
+              <rect fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" x="48" y="152" width="144" height="50" rx="6" />
+              <text x="120" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方形</text>
+              <!-- Waves -->
+              <path stroke="var(--ink)" stroke-width="2.2" fill="none" d="M24 214 Q44 206 64 214 T104 214 T144 214 T184 214 T218 214" />
+            </svg>
+          </div>
+          <div class="pz-foot">用到：2 个大三角 + 大长方形 + 小圆形太阳</div>
+        </div>
+      </div>
+
+      <div class="geo-foot">
+        <span>福禄贝尔恩物灵感：圆、方、三角是所有建筑和艺术的起点！</span>
+        <span>小小建筑师：<span class="sign-blank" data-child-slot="line" data-default=""></span></span>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #07 几何变变变</span>
+        <span>影子轮廓拼图底板 · 第 1 / 2 页 · 蒙氏错误控制</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — 9 个超大号基础几何魔法块（剪下反复玩！）
+         ============================================================ -->
+    <section class="sheet" id="page-2">
+      <div class="geo-header" style="background:var(--fill-sky);">
+        <div>
+          <h1 style="font-size:16pt;">先涂色，再沿粗虚线剪下 9 个几何魔法块！</h1>
+          <p>建议用稍厚一点的 A4 纸，玩完装进小信封就能反复摆拼！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>第 2 页 · 剪纸配件</span>
+      </div>
+
+      <div class="shapes-board">
+        <svg width="100%" height="100%" viewBox="0 0 700 806" aria-label="9 个超大号基础几何块">
+          <!-- Row 1: Big Square + Big Rect -->
+          <rect stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-sq)" x="38" y="34" width="176" height="176" rx="4" />
+          <text x="126" y="128" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大正方形</text>
+
+          <rect stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-rect)" x="262" y="54" width="398" height="136" rx="4" />
+          <text x="461" y="128" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方形</text>
+
+          <!-- Row 2: 2 Big Triangles -->
+          <polygon stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round" fill="var(--sh-tri)" points="190,256 322,442 58,442" />
+          <text x="190" y="396" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角形 1</text>
+
+          <polygon stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round" fill="var(--sh-tri)" points="512,256 644,442 380,442" />
+          <text x="512" y="396" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角形 2</text>
+
+          <!-- Row 3: Big Circle + Small Circle + Small Rect -->
+          <circle stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-circ)" cx="146" cy="566" r="90" />
+          <text x="146" y="572" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大圆形</text>
+
+          <circle stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-scirc)" cx="366" cy="566" r="64" />
+          <text x="366" y="572" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆形</text>
+
+          <rect stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-srect)" x="486" y="514" width="166" height="106" rx="4" />
+          <text x="569" y="573" text-anchor="middle" font-size="19" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小长方形</text>
+
+          <!-- Row 4: 2 Small Triangles -->
+          <polygon stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round" fill="var(--sh-stri)" points="200,664 294,780 106,780" />
+          <text x="200" y="754" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小三角 1</text>
+
+          <polygon stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round" fill="var(--sh-stri)" points="496,664 590,780 402,780" />
+          <text x="496" y="754" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小三角 2</text>
+        </svg>
+      </div>
+
+      <div class="creative-box">
+        自由发明时间：不用看第 1 页！用这 9 块图形拼出一只恐龙、一辆卡车或一朵大花，让爸爸妈妈猜一猜吧！
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #07 几何变变变</span>
+        <span>9 个几何魔法块 · 第 2 / 2 页 · CC BY-SA 4.0 开源免费</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #06 — 冰雪实验室：六角雪花</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <script src="../../shared/kit-runtime.js" defer></script>
+  <style>
+    :root {
+      --ice-sky: #e0f2fe;
+      --ice-deep: #bae6fd;
+      --ice-night: #dbeafe;
+      --ice-sun: #fef9c3;
+      --ice-shade: #93c5fd;
+    }
+
+    body.mode-bw {
+      --ice-sky: #ffffff;
+      --ice-deep: #f8fafc;
+      --ice-night: #ffffff;
+      --ice-sun: #ffffff;
+      --ice-shade: #cbd5e1;
+    }
+
+    .ice-header {
+      height: 23mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--ice-sky);
+      padding: 2mm 4mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+    body.mode-bw .ice-header { background: #ffffff; }
+
+    .ice-header h1 {
+      margin: 0;
+      font-size: 17.5pt;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .ice-header p {
+      margin: 0.8mm 0 0;
+      font-size: 8.2pt;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9mm 3mm;
+      background: var(--fill-coral);
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.mode-bw .effort-pill { background: #ffffff; }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #f97316;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+    body.mode-bw .effort-dot { background: #111827; }
+
+    /* Page 1 Top: Snowflake Cut Circle + Folding Steps */
+    .snow-lab-box {
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      padding: 3mm 3.5mm;
+      background: #ffffff;
+      margin-bottom: 3.5mm;
+      display: grid;
+      grid-template-columns: 112mm 1fr;
+      gap: 3.5mm;
+      align-items: center;
+      height: 132mm;
+      flex-shrink: 0;
+    }
+
+    .snow-circle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5mm;
+    }
+
+    .fold-steps-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .fold-steps-panel h3 {
+      margin: 0 0 1mm;
+      font-size: 10.5pt;
+      font-weight: 900;
+    }
+
+    .mini-step {
+      border: 1.5px solid var(--border);
+      border-radius: 2.5mm;
+      background: var(--ice-sky);
+      padding: 2mm 2.8mm;
+      display: flex;
+      align-items: center;
+      gap: 2.2mm;
+      font-size: 8pt;
+      line-height: 1.38;
+    }
+    body.mode-bw .mini-step { background: #ffffff; }
+
+    .step-badge {
+      width: 5.5mm;
+      height: 5.5mm;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8pt;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Page 1 Bottom: Salt Fishing Ice Experiment */
+    .exp-box {
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--ice-deep);
+      padding: 3mm 3.6mm;
+      height: 98mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    body.mode-bw .exp-box { background: #ffffff; }
+
+    .exp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .exp-head h3 { margin: 0; font-size: 11pt; font-weight: 900; }
+    .exp-head span { font-size: 8pt; font-weight: 700; color: var(--ink-soft); }
+
+    .exp-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.6mm;
+    }
+
+    .exp-card {
+      background: #ffffff;
+      border: 1.8px solid var(--border);
+      border-radius: 2.6mm;
+      padding: 2mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.2mm;
+      font-size: 7.8pt;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    .exp-science {
+      background: #ffffff;
+      border: 1.6px dashed var(--border);
+      border-radius: 2.4mm;
+      padding: 1.8mm 3mm;
+      font-size: 8pt;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+    .exp-science strong { color: var(--ink); }
+
+    /* Page 2: Match Twins + Aurora Canvas */
+    .match-box {
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      padding: 2.6mm 4mm 3mm;
+      background: #ffffff;
+      margin-bottom: 3.5mm;
+      height: 108mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .match-title {
+      font-size: 10.5pt;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.4px dashed var(--border-light);
+      padding-bottom: 1.4mm;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 36mm 1fr 36mm;
+      align-items: center;
+      flex: 1;
+      padding-top: 1.5mm;
+    }
+
+    .match-col {
+      display: grid;
+      grid-template-rows: repeat(4, 21.5mm);
+      gap: 1.2mm;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .snow-token {
+      display: flex;
+      align-items: center;
+      gap: 2.4mm;
+    }
+
+    .match-dot {
+      width: 3.8mm;
+      height: 3.8mm;
+      border-radius: 50%;
+      border: 1.8px solid var(--border);
+      background: var(--ice-sun);
+      flex-shrink: 0;
+    }
+    body.mode-bw .match-dot { background: #ffffff; }
+
+    .aurora-box {
+      border: 2.2px solid var(--border);
+      border-radius: 3.8mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 126mm;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .aurora-head {
+      background: var(--ice-sky);
+      border-bottom: 1.8px solid var(--border);
+      padding: 2mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    body.mode-bw .aurora-head { background: #ffffff; }
+    .aurora-head h3 { margin: 0; font-size: 11pt; font-weight: 900; }
+    .aurora-head span { font-size: 8pt; font-weight: 600; color: var(--ink-soft); }
+
+    .aurora-canvas {
+      flex: 1;
+      position: relative;
+    }
+
+    .aurora-foot {
+      border-top: 1.6px dashed var(--border);
+      background: var(--ice-sun);
+      padding: 2mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.6pt;
+      font-weight: 800;
+    }
+    body.mode-bw .aurora-foot { background: #ffffff; }
+
+    .sign-line {
+      display: inline-block;
+      min-width: 28mm;
+      border-bottom: 1.6px solid var(--border);
+      text-align: center;
+      height: 4.5mm;
+      line-height: 4.5mm;
+      vertical-align: bottom;
+    }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #06 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (2页)</button>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- 4 Distinct Symmetric 6-Point Snowflakes -->
+      <symbol id="snow-a" viewBox="0 0 80 80">
+        <g stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" fill="none">
+          <line x1="40" y1="8" x2="40" y2="72" />
+          <line x1="12.3" y1="24" x2="67.7" y2="56" />
+          <line x1="67.7" y1="24" x2="12.3" y2="56" />
+          <!-- Short outer Vs -->
+          <path d="M32 18 L40 26 L48 18" />
+          <path d="M32 62 L40 54 L48 62" />
+          <path d="M16 36 L27 32 L23 22" />
+          <path d="M64 36 L53 32 L57 22" />
+          <path d="M16 44 L27 48 L23 58" />
+          <path d="M64 44 L53 48 L57 58" />
+        </g>
+        <circle stroke="var(--ink)" stroke-width="2.6" fill="var(--ice-sky)" cx="40" cy="40" r="8" />
+      </symbol>
+
+      <symbol id="snow-b" viewBox="0 0 80 80">
+        <g stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" fill="none">
+          <line x1="40" y1="8" x2="40" y2="72" />
+          <line x1="12.3" y1="24" x2="67.7" y2="56" />
+          <line x1="67.7" y1="24" x2="12.3" y2="56" />
+        </g>
+        <polygon stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" fill="var(--ice-deep)" points="40,22 56,31 56,49 40,58 24,49 24,31" />
+        <circle fill="var(--ink)" cx="40" cy="9" r="3.5" />
+        <circle fill="var(--ink)" cx="40" cy="71" r="3.5" />
+        <circle fill="var(--ink)" cx="13" cy="24.5" r="3.5" />
+        <circle fill="var(--ink)" cx="67" cy="55.5" r="3.5" />
+        <circle fill="var(--ink)" cx="67" cy="24.5" r="3.5" />
+        <circle fill="var(--ink)" cx="13" cy="55.5" r="3.5" />
+      </symbol>
+
+      <symbol id="snow-c" viewBox="0 0 80 80">
+        <g stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="var(--ice-sky)">
+          <polygon points="40,8 46,24 62,18 52,32 68,40 52,48 62,62 46,56 40,72 34,56 18,62 28,48 12,40 28,32 18,18 34,24" />
+        </g>
+        <circle stroke="var(--ink)" stroke-width="2.2" fill="#ffffff" cx="40" cy="40" r="8" />
+      </symbol>
+
+      <symbol id="snow-d" viewBox="0 0 80 80">
+        <g stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" fill="none">
+          <line x1="40" y1="8" x2="40" y2="72" />
+          <line x1="12.3" y1="24" x2="67.7" y2="56" />
+          <line x1="67.7" y1="24" x2="12.3" y2="56" />
+        </g>
+        <polygon stroke="var(--ink)" stroke-width="2.2" fill="var(--ice-sun)" points="40,14 45,22 40,30 35,22" />
+        <polygon stroke="var(--ink)" stroke-width="2.2" fill="var(--ice-sun)" points="40,50 45,58 40,66 35,58" />
+        <polygon stroke="var(--ink)" stroke-width="2.2" fill="var(--ice-sun)" points="16,28 25,27 28,35 19,36" />
+        <polygon stroke="var(--ink)" stroke-width="2.2" fill="var(--ice-sun)" points="52,45 61,44 64,52 55,53" />
+        <polygon stroke="var(--ink)" stroke-width="2.2" fill="var(--ice-sun)" points="64,28 55,27 52,35 61,36" />
+        <polygon stroke="var(--ink)" stroke-width="2.2" fill="var(--ice-sun)" points="28,45 19,44 16,52 25,53" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="pages">
+    <!-- ============================================================
+         PAGE 1 — 六角雪花折剪模板 + 食盐钓冰块实验
+         ============================================================ -->
+    <section class="sheet" id="page-1">
+      <div class="ice-header">
+        <div>
+          <h1 data-child-slot="prefix" data-default="冰雪实验室：六角雪花" data-template="{name}的冰雪实验室">冰雪实验室：六角雪花</h1>
+          <p>剪一朵真正的六角对称雪花，再在厨房用一小撮食盐把冰块“钓”起来！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>简单折剪 · 4–6岁</span>
+      </div>
+
+      <!-- Top: Snowflake Circle Template + Visual Fold Steps -->
+      <div class="snow-lab-box">
+        <div class="snow-circle-wrap">
+          <svg width="390" height="390" viewBox="0 0 360 360" aria-label="六角雪花折剪圆盘">
+            <!-- Outer cut circle -->
+            <circle stroke="var(--ink)" stroke-width="3.6" stroke-dasharray="10 6" fill="#ffffff" cx="180" cy="180" r="160" />
+            <!-- One shaded wedge showing example cut-outs -->
+            <path fill="var(--ice-sky)" d="M180 180 L180 20 A160 160 0 0 1 318.6 100 Z" />
+            <!-- 6 Radial 60-degree fold lines -->
+            <g stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 5">
+              <line x1="180" y1="20" x2="180" y2="340" />
+              <line x1="41.4" y1="100" x2="318.6" y2="260" />
+              <line x1="318.6" y1="100" x2="41.4" y2="260" />
+            </g>
+            <!-- Bold cut-out triangle notches on wedge #1 -->
+            <polygon stroke="var(--ink)" stroke-width="2.8" fill="var(--ice-shade)" points="180,82 214,102 180,124" />
+            <polygon stroke="var(--ink)" stroke-width="2.8" fill="var(--ice-shade)" points="244,57 268,96 226,90" />
+            <polygon stroke="var(--ink)" stroke-width="2.8" fill="var(--ice-shade)" points="292,115 260,132 278,100" />
+            <!-- Center dot -->
+            <circle fill="var(--ink)" cx="180" cy="180" r="4.5" />
+            <rect x="86" y="206" width="188" height="44" rx="10" fill="#ffffff" stroke="var(--border-light)" stroke-width="1.4" />
+            <text x="180" y="224" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">沿外圈大虚线剪下这个圆</text>
+            <text x="180" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">再沿 3 条线折成 6 等份小三角</text>
+            <rect x="206" y="22" width="76" height="22" rx="11" fill="#ffffff" stroke="var(--ink)" stroke-width="1.6" />
+            <text x="244" y="37" text-anchor="middle" font-size="10.5" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">阴影处剪掉！</text>
+          </svg>
+        </div>
+
+        <div class="fold-steps-panel">
+          <h3>雪花剪纸 4 步（超简单）</h3>
+          <div class="mini-step">
+            <span class="step-badge">1</span>
+            <span>先沿着<strong>大圆圈虚线</strong>把整张圆盘剪下来。</span>
+          </div>
+          <div class="mini-step">
+            <span class="step-badge">2</span>
+            <span>沿任意一条直线<strong>对折成半圆</strong>。</span>
+          </div>
+          <div class="mini-step">
+            <span class="step-badge">3</span>
+            <span>按虚线像折扇子一样折成<strong>尖尖的小三角形</strong>（变成 6 层）。</span>
+          </div>
+          <div class="mini-step">
+            <span class="step-badge">4</span>
+            <span>在边缘剪掉 2–3 个<strong>阴影小三角</strong>，打开！哇——6 个角一模一样！</span>
+          </div>
+          <div style="font-size:7.6pt;color:var(--muted);padding:1mm 2mm;">
+            小贴士：4 岁宝贝剪 6 层较厚时，家长可帮忙压住纸角，或者先剪 2 层体验“对称变魔术”！
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Kitchen Experiment — Salt Ice Fishing -->
+      <div class="exp-box">
+        <div class="exp-head">
+          <h3>厨房小实验：用一小撮食盐“钓”冰块！</h3>
+          <span>家里找道具：1 碗凉水 + 2 块冰 + 1 根棉线 + 一小撮食盐</span>
+        </div>
+
+        <div class="exp-steps">
+          <div class="exp-card">
+            <svg width="92" height="62" viewBox="0 0 110 70">
+              <path stroke="var(--ink)" stroke-width="3" fill="#e0f2fe" d="M16 30 H94 Q88 64 55 64 Q22 64 16 30 Z" />
+              <rect stroke="var(--ink)" stroke-width="2.4" fill="#ffffff" x="34" y="20" width="22" height="20" rx="3" transform="rotate(-10 45 30)" />
+              <rect stroke="var(--ink)" stroke-width="2.4" fill="#ffffff" x="58" y="22" width="20" height="18" rx="3" transform="rotate(14 68 31)" />
+            </svg>
+            <span>① 碗里放凉水<br />丢进 1–2 块冰</span>
+          </div>
+
+          <div class="exp-card">
+            <svg width="92" height="62" viewBox="0 0 110 70">
+              <path stroke="var(--ink)" stroke-width="3" fill="#e0f2fe" d="M16 32 H94 Q88 64 55 64 Q22 64 16 32 Z" />
+              <rect stroke="var(--ink)" stroke-width="2.4" fill="#ffffff" x="42" y="24" width="26" height="22" rx="3" />
+              <path stroke="var(--ink)" stroke-width="2.8" fill="none" stroke-linecap="round" d="M26 12 Q52 28 84 22" />
+            </svg>
+            <span>② 把棉线轻轻<br />搭在冰块表面</span>
+          </div>
+
+          <div class="exp-card">
+            <svg width="92" height="62" viewBox="0 0 110 70">
+              <path stroke="var(--ink)" stroke-width="3" fill="#e0f2fe" d="M16 36 H94 Q88 64 55 64 Q22 64 16 36 Z" />
+              <rect stroke="var(--ink)" stroke-width="2.4" fill="#ffffff" x="42" y="28" width="26" height="20" rx="3" />
+              <path stroke="var(--ink)" stroke-width="2.4" fill="none" d="M30 22 Q55 30 80 28" />
+              <circle fill="var(--ink)" cx="48" cy="14" r="2" />
+              <circle fill="var(--ink)" cx="56" cy="10" r="2" />
+              <circle fill="var(--ink)" cx="62" cy="18" r="2" />
+              <circle fill="var(--ink)" cx="52" cy="21" r="1.8" />
+            </svg>
+            <span>③ 在线上撒一点盐<br />静静数 1 到 10</span>
+          </div>
+
+          <div class="exp-card">
+            <svg width="92" height="62" viewBox="0 0 110 70">
+              <line stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" x1="55" y1="6" x2="55" y2="30" />
+              <rect stroke="var(--ink)" stroke-width="2.6" fill="#ffffff" x="39" y="30" width="32" height="26" rx="4" />
+              <path stroke="var(--ink)" stroke-width="2" fill="none" d="M30 62 Q42 58 55 62 T80 62" />
+            </svg>
+            <span>④ 慢慢提起棉线<br />冰块钓起来啦！</span>
+          </div>
+        </div>
+
+        <div class="exp-science">
+          <strong>小科学秘密：</strong>食盐会让冰块表面先微微<strong>化出一点水</strong>；很快冰块周围的冷气又把这点水<strong>重新冻成冰</strong>，就把棉线牢牢抱住啦！（注意：数到 10 就提线，等太久盐太多冰会全融化哦！）
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #06 冰雪实验室：六角雪花</span>
+        <span>对称折剪 &amp; 冰盐实验 · 第 1 / 2 页 · 办公室 A4 打印友好</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — 雪花找双胞胎 + 极光星空画板
+         ============================================================ -->
+    <section class="sheet" id="page-2">
+      <div class="match-box">
+        <div class="match-title">
+          <span>雪花找双胞胎：把一模一样的两片连起来！</span>
+          <span style="font-size:8pt;color:var(--muted);font-weight:700;">蒙氏视觉辨别 + 对称几何</span>
+        </div>
+        <div class="match-grid">
+          <div class="match-col">
+            <div class="snow-token"><svg width="64" height="64" viewBox="0 0 80 80"><use href="#snow-a" /></svg><span class="match-dot"></span></div>
+            <div class="snow-token"><svg width="64" height="64" viewBox="0 0 80 80"><use href="#snow-b" /></svg><span class="match-dot"></span></div>
+            <div class="snow-token"><svg width="64" height="64" viewBox="0 0 80 80"><use href="#snow-c" /></svg><span class="match-dot"></span></div>
+            <div class="snow-token"><svg width="64" height="64" viewBox="0 0 80 80"><use href="#snow-d" /></svg><span class="match-dot"></span></div>
+          </div>
+          <div style="text-align:center;font-size:8.6pt;font-weight:700;color:var(--border-light);">
+            用彩笔连线吧<br />↙ &nbsp; ↘
+          </div>
+          <div class="match-col">
+            <div class="snow-token"><span class="match-dot"></span><svg width="64" height="64" viewBox="0 0 80 80"><use href="#snow-c" /></svg></div>
+            <div class="snow-token"><span class="match-dot"></span><svg width="64" height="64" viewBox="0 0 80 80"><use href="#snow-d" /></svg></div>
+            <div class="snow-token"><span class="match-dot"></span><svg width="64" height="64" viewBox="0 0 80 80"><use href="#snow-a" /></svg></div>
+            <div class="snow-token"><span class="match-dot"></span><svg width="64" height="64" viewBox="0 0 80 80"><use href="#snow-b" /></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Aurora & Snowflake Collage Canvas -->
+      <div class="aurora-box">
+        <div class="aurora-head">
+          <h3>极光冬日画板：把你剪好的六角雪花贴在这里吧！</h3>
+          <span>还可以画上会跳舞的彩虹极光和冬日城堡</span>
+        </div>
+        <div class="aurora-canvas">
+          <svg width="100%" height="100%" viewBox="0 0 700 380" preserveAspectRatio="xMidYMid slice">
+            <!-- Soft aurora ribbon guides -->
+            <path stroke="var(--border-light)" stroke-width="2" stroke-dasharray="10 8" fill="none" d="M20 90 Q180 28 340 88 T680 68" />
+            <text x="350" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="var(--border-light)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">在这里涂上彩色极光，或粘上你剪的六角雪花！</text>
+            <!-- Tiny twinkle stars -->
+            <circle stroke="var(--ink)" stroke-width="2" fill="var(--ice-sun)" cx="96" cy="54" r="7" />
+            <circle stroke="var(--ink)" stroke-width="2" fill="var(--ice-sun)" cx="596" cy="48" r="8" />
+            <path stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" d="M210 38 V52 M203 45 H217 M478 62 V74 M472 68 H484" />
+            <!-- Snowy hills at bottom -->
+            <path stroke="var(--ink)" stroke-width="3" fill="var(--ice-sky)" d="M-2 308 Q150 250 320 302 Q510 242 702 304 V382 H-2 Z" />
+            <!-- Tiny pine trees -->
+            <g transform="translate(56,232)">
+              <polygon stroke="var(--ink)" stroke-width="2.6" fill="var(--fill-mint)" points="24,0 44,32 4,32" />
+              <polygon stroke="var(--ink)" stroke-width="2.6" fill="var(--fill-mint)" points="24,20 48,56 0,56" />
+              <rect stroke="var(--ink)" stroke-width="2.4" fill="var(--ice-sun)" x="19" y="56" width="10" height="14" />
+            </g>
+            <g transform="translate(590,224)">
+              <polygon stroke="var(--ink)" stroke-width="2.6" fill="var(--fill-mint)" points="24,0 44,32 4,32" />
+              <polygon stroke="var(--ink)" stroke-width="2.6" fill="var(--fill-mint)" points="24,20 48,56 0,56" />
+              <rect stroke="var(--ink)" stroke-width="2.4" fill="var(--ice-sun)" x="19" y="56" width="10" height="14" />
+            </g>
+          </svg>
+        </div>
+        <div class="aurora-foot">
+          <span>小小冰雪科学家：<span class="sign-line" data-child-slot="line" data-default=""></span></span>
+          <span>数一数：我的雪花有 ____ 个一模一样的角！</span>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #06 冰雪实验室：六角雪花</span>
+        <span>找双胞胎 &amp; 极光画板 · 第 2 / 2 页 · CC BY-SA 4.0 开源免费</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

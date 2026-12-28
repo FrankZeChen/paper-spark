@@ -16,6 +16,10 @@ const KIT_LABELS = {
   "02-flashlight-cave": "PaperSpark-Kit02-手电筒魔法洞穴",
   "03-icecream-shop": "PaperSpark-Kit03-魔法冰淇淋小店",
   "04-animal-barber": "PaperSpark-Kit04-小动物理发店",
+  "05-color-camera": "PaperSpark-Kit05-小小摄影师挖洞找色彩",
+  "06-snow-symmetry": "PaperSpark-Kit06-冰雪实验室六角雪花",
+  "07-shape-magic": "PaperSpark-Kit07-几何变变变",
+  "08-nature-frame": "PaperSpark-Kit08-下楼寻宝自然画框",
 };
 
 function findBrowser() {

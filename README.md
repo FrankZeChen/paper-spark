@@ -37,8 +37,12 @@
 | 编号 | 主题名称 | 页数 & 难度 | 核心启蒙 | 下载链接 |
 | :---: | --- | --- | --- | --- |
 | **Kit #04** | **小动物理发店** | 1 页 A4 · 🟡 渐进剪纸 | 蒙台梭利生活区 · 短直线→长直线→斜线→大波浪 | [黑白涂色版](kits/04-animal-barber/dist/PaperSpark-Kit04-小动物理发店-黑白涂色版-A4.pdf) · [彩色打印版](kits/04-animal-barber/dist/PaperSpark-Kit04-小动物理发店-彩色打印版-A4.pdf) |
+| **Kit #05** | **小小摄影师：挖洞找色彩** | 1 页 A4 · 🟡 剪 1 个洞 | 穆纳里艺术 · 颜色/材质/花纹观察 | [黑白涂色版](kits/05-color-camera/dist/PaperSpark-Kit05-小小摄影师挖洞找色彩-黑白涂色版-A4.pdf) · [彩色打印版](kits/05-color-camera/dist/PaperSpark-Kit05-小小摄影师挖洞找色彩-彩色打印版-A4.pdf) |
+| **Kit #08** | **下楼寻宝自然画框** | 1 页 A4 · 🟢 零剪刀 | 瑞吉欧自然美育 · 户外标本采集 & 树皮拓印 | [黑白涂色版](kits/08-nature-frame/dist/PaperSpark-Kit08-下楼寻宝自然画框-黑白涂色版-A4.pdf) · [彩色打印版](kits/08-nature-frame/dist/PaperSpark-Kit08-下楼寻宝自然画框-彩色打印版-A4.pdf) |
 | **Kit #02** | **手电筒魔法洞穴** | 2 页 A4 · 🟢 零剪刀 | 瑞吉欧光影 · 光学透射 & 恐龙探险 | [黑白涂色版](kits/02-flashlight-cave/dist/PaperSpark-Kit02-手电筒魔法洞穴-黑白涂色版-A4.pdf) · [彩色打印版](kits/02-flashlight-cave/dist/PaperSpark-Kit02-手电筒魔法洞穴-彩色打印版-A4.pdf) |
 | **Kit #03** | **魔法冰淇淋小店** | 2 页 A4 · 🟡 只剪直线 | 维果茨基假装游戏 · 1–5 点数 & 分类 | [黑白涂色版](kits/03-icecream-shop/dist/PaperSpark-Kit03-魔法冰淇淋小店-黑白涂色版-A4.pdf) · [彩色打印版](kits/03-icecream-shop/dist/PaperSpark-Kit03-魔法冰淇淋小店-彩色打印版-A4.pdf) |
+| **Kit #06** | **冰雪实验室：六角雪花** | 2 页 A4 · 🟠 简单折剪 | 六角对称折剪 & 食盐钓冰块厨房实验 | [黑白涂色版](kits/06-snow-symmetry/dist/PaperSpark-Kit06-冰雪实验室六角雪花-黑白涂色版-A4.pdf) · [彩色打印版](kits/06-snow-symmetry/dist/PaperSpark-Kit06-冰雪实验室六角雪花-彩色打印版-A4.pdf) |
+| **Kit #07** | **几何变变变** | 2 页 A4 · 🟡 基础剪纸 | 福禄贝尔恩物 · 9 块基础图形拼轮廓 | [黑白涂色版](kits/07-shape-magic/dist/PaperSpark-Kit07-几何变变变-黑白涂色版-A4.pdf) · [彩色打印版](kits/07-shape-magic/dist/PaperSpark-Kit07-几何变变变-彩色打印版-A4.pdf) |
 | **Kit #01** | **小小救援队：地图与造桥任务** | 6 页 A4 · 🟠 简单折剪 | 编程思维 & 结构力学（建议 4 岁拆开玩） | [黑白涂色版](kits/01-rescue-bridge/dist/PaperSpark-Kit01-小小救援队-黑白涂色版-A4.pdf) · [彩色打印版](kits/01-rescue-bridge/dist/PaperSpark-Kit01-小小救援队-彩色打印版-A4.pdf) |
 
 ---
@@ -65,7 +69,11 @@ paper-spark/
     ├── 01-rescue-bridge/      # Kit #01 小小救援队（6 页）
     ├── 02-flashlight-cave/    # Kit #02 手电筒魔法洞穴（2 页·零剪刀）
     ├── 03-icecream-shop/      # Kit #03 魔法冰淇淋小店（2 页·直线剪纸）
-    └── 04-animal-barber/      # Kit #04 小动物理发店（1 页·渐进剪纸）
+    ├── 04-animal-barber/      # Kit #04 小动物理发店（1 页·渐进剪纸）
+    ├── 05-color-camera/       # Kit #05 小小摄影师：挖洞找色彩（1 页·剪 1 个洞）
+    ├── 06-snow-symmetry/      # Kit #06 冰雪实验室：六角雪花（2 页·折剪+实验）
+    ├── 07-shape-magic/        # Kit #07 几何变变变（2 页·基础剪纸）
+    └── 08-nature-frame/       # Kit #08 下楼寻宝自然画框（1 页·零剪刀）
 ```
 
 ---
