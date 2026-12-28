@@ -1,0 +1,44 @@
+name: 许愿新主题（100% 原创）
+description: 告诉我们孩子最近着迷什么，一起把它变成 1–2 页 A4 无屏幕启蒙包
+title: "[主题许愿] "
+labels: ["theme-idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        注意：为了避免版权纠纷，我们**不会直接使用第三方商业动画 IP 形象**，而是提取孩子喜欢的底层兴趣元素（恐龙、光影、过家家、交通工具、太空等），全部原创绘制。
+  - type: input
+    id: interest
+    attributes:
+      label: 孩子最近对什么最着迷？
+      placeholder: 例如：太空火箭、昆虫观察、厨房做饭、交通信号灯、色彩混合…
+    validations:
+      required: true
+  - type: dropdown
+    id: target_age
+    attributes:
+      label: 最希望适合哪个年龄段？
+      options:
+        - 4 岁（入门超轻量）
+        - 5 岁（观察与表达）
+        - 6 岁（进阶小挑战）
+        - 4–6 岁通用
+    validations:
+      required: true
+  - type: dropdown
+    id: effort
+    attributes:
+      label: 你希望家长准备难度是？
+      options:
+        - 🟢 零剪刀（打出来直接玩）
+        - 🟡 只剪大块直线（5 分钟内）
+        - 🟠 简单折剪 + 家里道具小实验
+    validations:
+      required: false
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想融入的艺术 / 科学 / 数学小点子（可选）
+      placeholder: 随便聊聊想法就行，我们会负责把它做成好玩的 A4 图纸！
+    validations:
+      required: false

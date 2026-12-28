@@ -214,6 +214,39 @@ html, body {
   color: #0f172a;
 }
 
+.preview-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 999px;
+  padding: 3px 10px 3px 12px;
+}
+
+.preview-name-wrap input {
+  width: 82px;
+  border: none;
+  outline: none;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #fffbeb;
+}
+
+.has-child-name {
+  text-align: center;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 0.4px;
+}
+
 /* Sheet geometry: Exact A4 Portrait */
 .pages {
   display: flex;

@@ -1,0 +1,62 @@
+name: 试玩反馈（零代码家长欢迎！）
+description: 分享你陪孩子玩过某套活动包后的真实感受、趣事或改进建议
+title: "[试玩反馈] "
+labels: ["playtest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢分享真实带娃体验！不需要懂代码，简单写几句就能帮助我们把图纸做得更适合 **4–6 岁** 孩子。
+  - type: dropdown
+    id: kit
+    attributes:
+      label: 这次玩的是哪一套活动包？
+      options:
+        - "Kit #01 小小救援队：地图与造桥任务"
+        - "Kit #02 手电筒魔法洞穴"
+        - "Kit #03 魔法冰淇淋小店"
+        - "Kit #04 小动物理发店"
+        - "其他 / 多套一起玩"
+    validations:
+      required: true
+  - type: input
+    id: age
+    attributes:
+      label: 孩子年龄
+      placeholder: 例如：4岁3个月
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 打印的是哪个版本？
+      options:
+        - 黑白涂色版
+        - 彩色打印版
+        - 网页定制小名后直接打印
+    validations:
+      required: false
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: 整体难度感觉如何？
+      options:
+        - 刚刚好，孩子玩得很开心
+        - 有点简单，希望增加进阶玩法
+        - 有点偏难，需要简化剪折/规则
+    validations:
+      required: false
+  - type: textarea
+    id: highlights
+    attributes:
+      label: 孩子最喜欢的瞬间 / 冒出的有趣话语
+      placeholder: 例如：关灯照出长颈龙时特别惊喜，反复玩了好几次…
+    validations:
+      required: true
+  - type: textarea
+    id: suggestions
+    attributes:
+      label: 你觉得哪里可以更好？（可选）
+      placeholder: 例如：剪纸虚线可以再粗一点、某句引导话术可以更简单…
+    validations:
+      required: false

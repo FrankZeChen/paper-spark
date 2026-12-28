@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PaperSpark Kit #01 — 小小救援队：地图与造桥任务</title>
   <link rel="stylesheet" href="../../shared/print-base.css" />
+  <script src="../../shared/kit-runtime.js" defer></script>
   <style>
     /* ============================================================
        Kit #01 Specific Styles (Exact A4 mm Geometry)
@@ -2020,7 +2021,7 @@
             <text x="120" y="160" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小小救援队长</text>
             <!-- Clean white name pill centered inside shield -->
             <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--paper)" x="66" y="178" width="108" height="22" rx="11" />
-            <text x="120" y="193.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">队长：________</text>
+            <text x="120" y="193.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" data-child-slot="line" data-prefix="队长：" data-default="________">队长：________</text>
           </svg>
         </div>
 
@@ -2047,7 +2048,7 @@
             <text x="120" y="153" text-anchor="middle" font-size="18.5" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">超级造桥工程师</text>
             <!-- Clean white name pill centered inside circle -->
             <rect stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="var(--paper)" x="62" y="168" width="116" height="22" rx="11" />
-            <text x="120" y="183.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">颁发给：________</text>
+            <text x="120" y="183.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" data-child-slot="line" data-prefix="颁发给：" data-default="________">颁发给：________</text>
           </svg>
         </div>
       </div>
@@ -2407,7 +2408,7 @@
           </svg>
         </div>
         <div class="draw-keepsake">
-          <span>小小设计师：<span class="sign-line"></span></span>
+          <span>小小设计师：<span class="sign-line" data-child-slot="line" data-default=""></span></span>
           <span>日期：<span class="date-line"></span> 年 <span class="date-line" style="min-width:7mm"></span> 月 <span class="date-line" style="min-width:7mm"></span> 日</span>
         </div>
       </div>

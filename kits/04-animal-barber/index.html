@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #04 — 小动物理发店</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <script src="../../shared/kit-runtime.js" defer></script>
+  <style>
+    /* ============================================================
+       Kit #04: Animal Barber Shop — EXACT 1-PAGE A4
+       Montessori progressive scissor skills:
+       1. 短直线  2. 长直线  3. 斜线酷发型  4. 大波浪
+       ============================================================ */
+
+    :root {
+      --lion-fill: #f6c46d;
+      --lion-light: #fef3c7;
+      --sheep-fill: #f1f5f9;
+      --sheep-face: #fde2e4;
+      --dino-fill: #86efac;
+      --dino-light: #dcfce7;
+      --cat-fill: #fdba74;
+      --cat-light: #ffedd5;
+      --hair-tint-1: #fef9c3;
+      --hair-tint-2: #e0f2fe;
+      --hair-tint-3: #dcfce7;
+      --hair-tint-4: #ffe4e6;
+      --stop-bg: #fee2e2;
+      --stop-line: #dc2626;
+    }
+
+    body.mode-bw {
+      --lion-fill: #ffffff;
+      --lion-light: #ffffff;
+      --sheep-fill: #ffffff;
+      --sheep-face: #ffffff;
+      --dino-fill: #ffffff;
+      --dino-light: #ffffff;
+      --cat-fill: #ffffff;
+      --cat-light: #ffffff;
+      --hair-tint-1: #ffffff;
+      --hair-tint-2: #ffffff;
+      --hair-tint-3: #ffffff;
+      --hair-tint-4: #ffffff;
+      --stop-bg: #f1f5f9;
+      --stop-line: #0f172a;
+    }
+
+    .barber-header {
+      height: 25mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--fill-sun);
+      padding: 2.2mm 4mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+
+    body.mode-bw .barber-header {
+      background: #ffffff;
+    }
+
+    .barber-header h1 {
+      margin: 0;
+      font-size: 18pt;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .barber-header p {
+      margin: 0.9mm 0 0;
+      font-size: 8.3pt;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9mm 3mm;
+      background: var(--fill-mint);
+      font-size: 8.3pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    body.mode-bw .effort-pill {
+      background: #ffffff;
+    }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+
+    body.mode-bw .effort-dot {
+      background: #111827;
+    }
+
+    /* 2x2 Barber Card Grid with centered cross cut lines */
+    .barber-grid-wrap {
+      position: relative;
+      width: 186mm;
+      height: 217mm;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    .cross-cut-h {
+      position: absolute;
+      left: -2mm;
+      right: -2mm;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 1.8px dashed var(--cut-color);
+      pointer-events: none;
+    }
+
+    .cross-cut-v {
+      position: absolute;
+      top: -2mm;
+      bottom: -2mm;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 1.8px dashed var(--cut-color);
+      pointer-events: none;
+    }
+
+    .barber-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 90.5mm);
+      grid-template-rows: repeat(2, 106mm);
+      gap: 5mm;
+    }
+
+    .barber-card {
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      position: relative;
+    }
+
+    /* Hair cutting zone (top 55mm) */
+    .hair-zone {
+      height: 55mm;
+      position: relative;
+      background: var(--hair-tint-1);
+      flex-shrink: 0;
+    }
+    .barber-card.c2 .hair-zone { background: var(--hair-tint-2); }
+    .barber-card.c3 .hair-zone { background: var(--hair-tint-3); }
+    .barber-card.c4 .hair-zone { background: var(--hair-tint-4); }
+
+    .level-badge {
+      position: absolute;
+      top: 2mm;
+      left: 2.2mm;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4mm 2.4mm;
+      font-size: 7.4pt;
+      font-weight: 900;
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    .hair-top-hint {
+      position: absolute;
+      top: 2mm;
+      right: 2.2mm;
+      background: #ffffff;
+      border: 1.2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3mm 2mm;
+      font-size: 6.8pt;
+      font-weight: 800;
+      color: var(--ink-soft);
+      z-index: 3;
+    }
+
+    /* Montessori Error Control: bold STOP bar */
+    .stop-bar {
+      height: 6.5mm;
+      background: var(--stop-bg);
+      border-top: 2.6px solid var(--stop-line);
+      border-bottom: 1.6px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5mm;
+      font-size: 7.6pt;
+      font-weight: 900;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* Animal face zone (bottom 44.5mm) */
+    .face-zone {
+      flex: 1;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1mm 2mm 1.5mm;
+      position: relative;
+    }
+
+    .animal-name {
+      font-size: 9pt;
+      font-weight: 900;
+      color: var(--ink);
+      margin-top: -0.5mm;
+    }
+
+    .animal-sub {
+      font-size: 7.1pt;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Bottom Tip + Signature Strip */
+    .barber-tip {
+      height: 14mm;
+      margin-top: 3mm;
+      border: 1.8px dashed var(--border);
+      border-radius: 3mm;
+      background: var(--fill-sky);
+      padding: 1.5mm 3.6mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+
+    body.mode-bw .barber-tip {
+      background: #ffffff;
+    }
+
+    .barber-tip-text {
+      font-size: 8pt;
+      line-height: 1.38;
+      color: var(--ink-soft);
+    }
+
+    .barber-tip-text strong {
+      color: var(--ink);
+    }
+
+    .barber-sign {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 2.2mm;
+      padding: 1.2mm 2.8mm;
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sign-blank {
+      display: inline-block;
+      min-width: 22mm;
+      border-bottom: 1.5px solid var(--border);
+      text-align: center;
+      vertical-align: bottom;
+      height: 4.3mm;
+      line-height: 4.3mm;
+    }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #04 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (1页)</button>
+  </div>
+
+  <!-- Original Storybook SVG Symbols (Explicit stroke/fill for PDF <use> compatibility) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ico-scissors" viewBox="0 0 64 48">
+        <circle stroke="var(--ink)" stroke-width="3.4" fill="none" cx="14" cy="14" r="8" />
+        <circle stroke="var(--ink)" stroke-width="3.4" fill="none" cx="14" cy="34" r="8" />
+        <line stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round" x1="21" y1="18" x2="58" y2="38" />
+        <line stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round" x1="21" y1="30" x2="58" y2="10" />
+        <circle fill="var(--ink)" cx="35" cy="24" r="2.6" />
+      </symbol>
+
+      <symbol id="ico-scissors-up" viewBox="0 0 40 40">
+        <circle stroke="var(--ink)" stroke-width="2.6" fill="none" cx="13" cy="30" r="5" />
+        <circle stroke="var(--ink)" stroke-width="2.6" fill="none" cx="27" cy="30" r="5" />
+        <line stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" x1="16" y1="26" x2="27" y2="6" />
+        <line stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" x1="24" y1="26" x2="13" y2="6" />
+      </symbol>
+
+      <symbol id="ico-stop-hand" viewBox="0 0 28 28">
+        <polygon stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" fill="var(--stop-line)" points="9,2 19,2 26,9 26,19 19,26 9,26 2,19 2,9" />
+        <line stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" x1="8" y1="14" x2="20" y2="14" />
+      </symbol>
+
+      <!-- 1. Cute Lion: 毛毛 -->
+      <symbol id="art-lion" viewBox="0 0 180 112">
+        <!-- Fluffy round ears -->
+        <circle stroke="var(--ink)" stroke-width="3.6" fill="var(--lion-fill)" cx="48" cy="34" r="16" />
+        <circle stroke="var(--ink)" stroke-width="2.4" fill="var(--lion-light)" cx="48" cy="34" r="8.5" />
+        <circle stroke="var(--ink)" stroke-width="3.6" fill="var(--lion-fill)" cx="132" cy="34" r="16" />
+        <circle stroke="var(--ink)" stroke-width="2.4" fill="var(--lion-light)" cx="132" cy="34" r="8.5" />
+        <!-- Mane base scallop -->
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--lion-fill)" d="M32 58 Q24 88 54 96 Q90 108 126 96 Q156 88 148 58 Q146 28 90 26 Q34 28 32 58 Z" />
+        <!-- Head face -->
+        <ellipse stroke="var(--ink)" stroke-width="3.4" fill="var(--lion-light)" cx="90" cy="60" rx="44" ry="34" />
+        <!-- Eyes -->
+        <circle fill="var(--ink)" cx="72" cy="54" r="4.6" />
+        <circle fill="var(--ink)" cx="108" cy="54" r="4.6" />
+        <circle fill="#ffffff" cx="73.5" cy="52.5" r="1.5" />
+        <circle fill="#ffffff" cx="109.5" cy="52.5" r="1.5" />
+        <!-- Cheeks -->
+        <ellipse stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="2 2" fill="var(--svg-cheek)" cx="58" cy="67" rx="7" ry="4" />
+        <ellipse stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="2 2" fill="var(--svg-cheek)" cx="122" cy="67" rx="7" ry="4" />
+        <!-- Nose & smile -->
+        <polygon stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" fill="var(--ink)" points="90,68 83,60 97,60" />
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none" d="M78 74 Q84 81 90 73 Q96 81 102 74" />
+        <!-- Whiskers -->
+        <path stroke="var(--ink)" stroke-width="2" stroke-linecap="round" d="M36 62 L56 64 M34 71 L56 70 M144 62 L124 64 M146 71 L124 70" />
+      </symbol>
+
+      <!-- 2. Cute Sheep: 朵朵 -->
+      <symbol id="art-sheep" viewBox="0 0 180 112">
+        <!-- Droopy ears -->
+        <ellipse stroke="var(--ink)" stroke-width="3.6" fill="var(--sheep-face)" cx="36" cy="58" rx="18" ry="11" transform="rotate(-18 36 58)" />
+        <ellipse stroke="var(--ink)" stroke-width="3.6" fill="var(--sheep-face)" cx="144" cy="58" rx="18" ry="11" transform="rotate(18 144 58)" />
+        <!-- Fluffy cloud head outline -->
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--sheep-fill)" d="M44 44 Q42 20 68 24 Q90 12 112 24 Q138 20 136 44 Q150 62 134 84 Q118 102 90 98 Q62 102 46 84 Q30 62 44 44 Z" />
+        <!-- Face -->
+        <ellipse stroke="var(--ink)" stroke-width="3.4" fill="var(--sheep-face)" cx="90" cy="64" rx="38" ry="30" />
+        <!-- Cloud bangs -->
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" fill="var(--sheep-fill)" d="M58 40 Q68 30 78 40 Q90 28 102 40 Q112 30 122 40" />
+        <!-- Eyes -->
+        <circle fill="var(--ink)" cx="74" cy="58" r="4.4" />
+        <circle fill="var(--ink)" cx="106" cy="58" r="4.4" />
+        <circle fill="#ffffff" cx="75.3" cy="56.6" r="1.4" />
+        <circle fill="#ffffff" cx="107.3" cy="56.6" r="1.4" />
+        <!-- Rosy cheeks -->
+        <ellipse stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2" fill="var(--svg-cheek)" cx="62" cy="70" rx="6.5" ry="3.8" />
+        <ellipse stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2" fill="var(--svg-cheek)" cx="118" cy="70" rx="6.5" ry="3.8" />
+        <!-- Smile -->
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none" d="M80 73 Q90 83 100 73" />
+      </symbol>
+
+      <!-- 3. Cute Dino: 酷酷 -->
+      <symbol id="art-dino-face" viewBox="0 0 180 112">
+        <!-- Little crest bumps -->
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--svg-badge-star)" cx="64" cy="28" r="10" />
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--svg-badge-star)" cx="90" cy="22" r="12" />
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--svg-badge-star)" cx="116" cy="28" r="10" />
+        <!-- Dino head -->
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--dino-fill)" d="M42 64 Q42 28 90 28 Q138 28 138 64 Q138 96 90 96 Q42 96 42 64 Z" />
+        <!-- Belly/jaw patch -->
+        <ellipse stroke="var(--ink)" stroke-width="2.2" fill="var(--dino-light)" cx="90" cy="76" rx="34" ry="15" />
+        <!-- Eyes -->
+        <circle fill="var(--ink)" cx="70" cy="54" r="4.6" />
+        <circle fill="var(--ink)" cx="110" cy="54" r="4.6" />
+        <circle fill="#ffffff" cx="71.4" cy="52.6" r="1.5" />
+        <circle fill="#ffffff" cx="111.4" cy="52.6" r="1.5" />
+        <!-- Nostrils -->
+        <circle fill="var(--ink)" cx="83" cy="65" r="2.2" />
+        <circle fill="var(--ink)" cx="97" cy="65" r="2.2" />
+        <!-- Big happy grin -->
+        <path stroke="var(--ink)" stroke-width="3" stroke-linecap="round" fill="none" d="M68 74 Q90 88 112 74" />
+        <!-- Cute tiny tooth -->
+        <polygon stroke="var(--ink)" stroke-width="2" fill="#ffffff" points="78,78 83,84 87,79" />
+      </symbol>
+
+      <!-- 4. Cute Cat: 咪咪 -->
+      <symbol id="art-cat-bow" viewBox="0 0 180 112">
+        <!-- Cat ears -->
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--cat-fill)" d="M46 50 L36 16 L72 34 Z" />
+        <path stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round" fill="var(--cat-fill)" d="M134 50 L144 16 L108 34 Z" />
+        <path stroke="var(--ink)" stroke-width="2.2" fill="var(--svg-cheek)" d="M49 44 L44 25 L64 36 Z" />
+        <path stroke="var(--ink)" stroke-width="2.2" fill="var(--svg-cheek)" d="M131 44 L136 25 L116 36 Z" />
+        <!-- Head -->
+        <ellipse stroke="var(--ink)" stroke-width="3.6" fill="var(--cat-fill)" cx="90" cy="60" rx="46" ry="34" />
+        <ellipse fill="var(--cat-light)" cx="90" cy="70" rx="26" ry="15" />
+        <!-- Forehead stripes -->
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" d="M82 30 V41 M90 28 V42 M98 30 V41" />
+        <!-- Eyes -->
+        <circle fill="var(--ink)" cx="72" cy="56" r="4.5" />
+        <circle fill="var(--ink)" cx="108" cy="56" r="4.5" />
+        <circle fill="#ffffff" cx="73.3" cy="54.5" r="1.4" />
+        <circle fill="#ffffff" cx="109.3" cy="54.5" r="1.4" />
+        <!-- Nose & smile -->
+        <polygon fill="var(--ink)" points="90,67 85.5,61.5 94.5,61.5" />
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" fill="none" d="M80 72 Q85 78 90 71 Q95 78 100 72" />
+        <!-- Whiskers -->
+        <path stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" d="M32 58 L54 61 M30 68 L54 67 M148 58 L126 61 M150 68 L126 67" />
+        <!-- Cute Bow at bottom collar -->
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="round" fill="var(--svg-truck-red)" d="M70 92 L90 98 L110 92 L106 106 L90 100 L74 106 Z" />
+        <circle stroke="var(--ink)" stroke-width="2.4" fill="var(--svg-badge-star)" cx="90" cy="99" r="5" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="pages">
+    <section class="sheet" id="page-1">
+      <!-- Top Header -->
+      <div class="barber-header">
+        <div>
+          <h1 data-child-slot="prefix" data-default="小动物理发店" data-template="{name}的小动物理发店">小动物理发店</h1>
+          <p>家长先沿中间<strong>十字虚线</strong>剪成 4 张卡片；孩子顺着头发虚线剪到「停」字粗实线就停！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>直线剪纸 · 4–6岁</span>
+      </div>
+
+      <!-- 2 x 2 Animal Barber Cards -->
+      <div class="barber-grid-wrap">
+        <div class="cross-cut-h"></div>
+        <div class="cross-cut-v"></div>
+
+        <div class="barber-grid">
+          <!-- Card 1: Lion — Short Straight Lines -->
+          <article class="barber-card c1">
+            <div class="hair-zone">
+              <span class="level-badge">第 1 关 ★ 短直线</span>
+              <span class="hair-top-hint">从上往下剪</span>
+              <svg width="100%" height="100%" viewBox="0 0 340 206">
+                <!-- Solid top half background accent, lower half cut-lines -->
+                <rect x="0" y="0" width="340" height="82" fill="var(--paper)" opacity="0.55" />
+                <text x="170" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">先涂成金色鬃毛，再一刀剪到红线！</text>
+                <!-- 6 Short vertical dashed cut lines (bottom 118px) -->
+                <g stroke="var(--ink)" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round">
+                  <line x1="48" y1="82" x2="48" y2="206" />
+                  <line x1="96" y1="82" x2="96" y2="206" />
+                  <line x1="145" y1="82" x2="145" y2="206" />
+                  <line x1="195" y1="82" x2="195" y2="206" />
+                  <line x1="244" y1="82" x2="244" y2="206" />
+                  <line x1="292" y1="82" x2="292" y2="206" />
+                </g>
+                <!-- Tiny scissors indicators right at cut start -->
+                <use href="#ico-scissors-up" x="34" y="66" width="28" height="28" />
+                <use href="#ico-scissors-up" x="131" y="66" width="28" height="28" />
+                <use href="#ico-scissors-up" x="230" y="66" width="28" height="28" />
+              </svg>
+            </div>
+            <div class="stop-bar">
+              <svg width="16" height="16" viewBox="0 0 28 28"><use href="#ico-stop-hand" /></svg>
+              剪到这里就停！（不要剪到小狮子哦）
+            </div>
+            <div class="face-zone">
+              <svg width="168" height="104" viewBox="0 0 180 112"><use href="#art-lion" /></svg>
+              <div class="animal-name">小狮子 · 毛毛</div>
+              <div class="animal-sub">帮我剪个帅气的寸头吧！</div>
+            </div>
+          </article>
+
+          <!-- Card 2: Sheep — Long Straight Lines -->
+          <article class="barber-card c2">
+            <div class="hair-zone">
+              <span class="level-badge">第 2 关 ★ 长直线</span>
+              <span class="hair-top-hint">连续开合剪刀</span>
+              <svg width="100%" height="100%" viewBox="0 0 340 206">
+                <!-- 6 Full-length vertical dashed lines -->
+                <g stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round">
+                  <line x1="50" y1="42" x2="50" y2="206" />
+                  <line x1="98" y1="42" x2="98" y2="206" />
+                  <line x1="146" y1="42" x2="146" y2="206" />
+                  <line x1="194" y1="42" x2="194" y2="206" />
+                  <line x1="242" y1="42" x2="242" y2="206" />
+                  <line x1="290" y1="42" x2="290" y2="206" />
+                </g>
+                <use href="#ico-scissors-up" x="84" y="26" width="28" height="28" />
+                <use href="#ico-scissors-up" x="180" y="26" width="28" height="28" />
+                <use href="#ico-scissors-up" x="276" y="26" width="28" height="28" />
+              </svg>
+            </div>
+            <div class="stop-bar">
+              <svg width="16" height="16" viewBox="0 0 28 28"><use href="#ico-stop-hand" /></svg>
+              剪到这里就停！（剪完可用铅笔卷起来）
+            </div>
+            <div class="face-zone">
+              <svg width="168" height="104" viewBox="0 0 180 112"><use href="#art-sheep" /></svg>
+              <div class="animal-name">小绵羊 · 朵朵</div>
+              <div class="animal-sub">长长的直发变成蓬蓬卷发！</div>
+            </div>
+          </article>
+
+          <!-- Card 3: Dino — Diagonal Cool Hairstyle -->
+          <article class="barber-card c3">
+            <div class="hair-zone">
+              <span class="level-badge">第 3 关 ★★ 斜线</span>
+              <span class="hair-top-hint">歪着剪酷发型</span>
+              <svg width="100%" height="100%" viewBox="0 0 340 206">
+                <g stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round">
+                  <line x1="28" y1="42" x2="64" y2="206" />
+                  <line x1="82" y1="42" x2="118" y2="206" />
+                  <line x1="136" y1="42" x2="172" y2="206" />
+                  <line x1="190" y1="42" x2="226" y2="206" />
+                  <line x1="244" y1="42" x2="280" y2="206" />
+                  <line x1="298" y1="42" x2="334" y2="206" />
+                </g>
+                <use href="#ico-scissors-up" x="68" y="26" width="28" height="28" />
+                <use href="#ico-scissors-up" x="176" y="26" width="28" height="28" />
+                <use href="#ico-scissors-up" x="284" y="26" width="28" height="28" />
+              </svg>
+            </div>
+            <div class="stop-bar">
+              <svg width="16" height="16" viewBox="0 0 28 28"><use href="#ico-stop-hand" /></svg>
+              剪到这里就停！（斜斜的刺猬头超酷！）
+            </div>
+            <div class="face-zone">
+              <svg width="168" height="104" viewBox="0 0 180 112"><use href="#art-dino-face" /></svg>
+              <div class="animal-name">小恐龙 · 酷酷</div>
+              <div class="animal-sub">试着转动纸片，斜着剪更容易！</div>
+            </div>
+          </article>
+
+          <!-- Card 4: Cat — Big Gentle Waves -->
+          <article class="barber-card c4">
+            <div class="hair-zone">
+              <span class="level-badge">第 4 关 ★★★ 大波浪</span>
+              <span class="hair-top-hint">慢慢转手腕</span>
+              <svg width="100%" height="100%" viewBox="0 0 340 206">
+                <g fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round">
+                  <path d="M58 42 Q32 84 58 124 T58 206" />
+                  <path d="M132 42 Q106 84 132 124 T132 206" />
+                  <path d="M206 42 Q180 84 206 124 T206 206" />
+                  <path d="M280 42 Q254 84 280 124 T280 206" />
+                </g>
+                <use href="#ico-scissors-up" x="44" y="26" width="28" height="28" />
+                <use href="#ico-scissors-up" x="192" y="26" width="28" height="28" />
+              </svg>
+            </div>
+            <div class="stop-bar">
+              <svg width="16" height="16" viewBox="0 0 28 28"><use href="#ico-stop-hand" /></svg>
+              剪到这里就停！（左手轻轻转纸更顺手）
+            </div>
+            <div class="face-zone">
+              <svg width="168" height="104" viewBox="0 0 180 112"><use href="#art-cat-bow" /></svg>
+              <div class="animal-name">小花猫 · 咪咪</div>
+              <div class="animal-sub">5–6 岁小挑战：剪出优雅波浪发！</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Bottom Montessori Tip + Custom Barber Signature -->
+      <div class="barber-tip">
+        <div class="barber-tip-text">
+          <strong>蒙台梭利生活区小秘诀：</strong>不用要求孩子剪得笔直！先从「短直线」找手感，再挑战长直线、斜线和大波浪。
+          剪完可以把长发纸条<strong>绕在铅笔上轻轻一卷</strong>，立刻变成蓬松自然卷！
+        </div>
+        <div class="barber-sign">
+          小小理发师：<span class="sign-blank" data-child-slot="line" data-default=""></span>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #04 小动物理发店</span>
+        <span>蒙台梭利剪纸练习 · 第 1 / 1 页 · 办公室 A4 打印友好</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

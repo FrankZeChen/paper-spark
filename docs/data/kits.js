@@ -130,6 +130,48 @@ window.PAPERSPARK_KITS = [
     iconType: "icecream"
   },
   {
+    id: "04-animal-barber",
+    code: "Kit #04",
+    title: "小动物理发店",
+    subtitle: "1 页 A4 搞定蒙氏渐进剪纸：短直线 → 长直线 → 斜线 → 大波浪，剪到红线就停！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 1,
+    duration: "10–15 分钟",
+    prepMinutes: 2,
+    effort: "straight-cut",
+    effortLabel: "只剪直线",
+    effortEmoji: "🟡",
+    domains: ["art", "pretend"],
+    domainLabels: ["艺术美育", "假装游戏"],
+    moodTags: ["手感练习", "超快开玩"],
+    pedagogy: ["蒙台梭利生活区", "错误控制"],
+    pedagogyNote: "把剪刀练习拆成 4 级递进卡片（短直线 → 长直线 → 斜线 → 大波浪），并在额头上方内置「红线停」提示，孩子自己就能控制节奏！",
+    interestTags: ["涂色与手工", "恐龙与探险", "过家家开小店"],
+    keywords: [
+      "剪纸", "剪刀", "理发", "理发店", "头发", "狮子", "小羊", "绵羊", "恐龙",
+      "小猫", "手工", "蒙氏", "蒙台梭利", "直线", "波浪", "简单", "1页", "涂色",
+      "佩奇", "乔治", "小猪佩奇", "过家家", "卷发"
+    ],
+    homeItems: ["普通 A4 纸 1 张", "儿童安全剪刀 1 把", "彩笔或蜡笔", "铅笔 1 支（可把长发纸条卷成卷发！）"],
+    parentQuestions: [
+      "今天小狮子想剪帅气的短头发，我们顺着虚线剪到红线就停，好不好？",
+      "剪小恐龙斜线发型的时候，试着把左手拿的纸片微微歪一下，是不是更好剪？",
+      "把小绵羊的长头发绕在铅笔上轻轻一卷，哇，变成什么新发型啦？"
+    ],
+    highlights: ["只需打印 1 页，剪两刀十字就变 4 张练习卡", "短直线 → 长直线 → 斜线 → 大波浪，循序渐进", "支持定制孩子小名：标题自动变成「XX的小动物理发店」"],
+    liveUrl: "./kits/04-animal-barber/index.html",
+    pdfs: {
+      bw: "./downloads/04-animal-barber/PaperSpark-Kit04-小动物理发店-黑白涂色版-A4.pdf",
+      color: "./downloads/04-animal-barber/PaperSpark-Kit04-小动物理发店-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "4 级动物剪发练习卡", desc: "小狮子（短直线）、小绵羊（长直线）、小恐龙（斜线酷发型）、小花猫（大波浪），含红线「停」控制与小小理发师署名栏" }
+    ],
+    accent: "mint",
+    iconType: "barber"
+  },
+  {
     id: "01-rescue-bridge",
     code: "Kit #01",
     title: "小小救援队：地图与造桥任务",
@@ -184,7 +226,7 @@ window.PAPERSPARK_BOOKS = [
     principle: "孤立难度 · 错误控制",
     takeaway: "每次只让孩子聚焦 1 个小目标，比如剪纸就只剪大直线；同时让道具本身告诉孩子对错，少说“不对”。",
     pitfall: "避坑：不要在一张纸上同时考孩子精细剪弧线、识字和多步推理，容易产生挫败感。",
-    kitIds: ["03-icecream-shop", "01-rescue-bridge"]
+    kitIds: ["04-animal-barber", "03-icecream-shop", "01-rescue-bridge"]
   },
   {
     id: "reggio",
@@ -202,7 +244,7 @@ window.PAPERSPARK_BOOKS = [
     principle: "最近发展区 · 假装游戏",
     takeaway: "4–6 岁最好的综合课堂就是“过家家”！在开小店和救援剧情里，孩子愿意主动挑战比平时高一点的小任务。",
     pitfall: "避坑：别包办代替，也别突然拔高难度；家长只需要当“温柔的脚手架”，递一个眼神或一句提问。",
-    kitIds: ["03-icecream-shop", "01-rescue-bridge"]
+    kitIds: ["04-animal-barber", "03-icecream-shop", "01-rescue-bridge"]
   },
   {
     id: "piaget",
@@ -229,18 +271,18 @@ window.PAPERSPARK_BOOKS = [
     principle: "一张纸本身就是魔法",
     takeaway: "在纸上挖一个洞、折一道波浪、透一束光，零复杂手工却能释放极高的艺术想象力与参与感。",
     pitfall: "避坑：不要追求“必须剪得像印刷品”，留白越大，孩子涂鸦创造的空间就越大。",
-    kitIds: ["02-flashlight-cave", "03-icecream-shop"]
+    kitIds: ["04-animal-barber", "02-flashlight-cave", "03-icecream-shop"]
   }
 ];
 
 window.PAPERSPARK_UPCOMING = [
   {
-    code: "Kit #04",
-    title: "小动物理发店",
+    code: "Kit #08",
+    title: "下楼寻宝自然画框",
     pages: "1 页 A4",
-    effort: "🟡 只剪直线",
-    desc: "蒙氏生活区经典练习：顺着粗黑直线给长头发的小狮子、小羊和小恐龙剪发型，安全又超有成就感！",
-    tags: ["剪纸练习", "恐龙与探险", "涂色与手工"]
+    effort: "🟢 零剪刀",
+    desc: "瑞吉欧自然美育：带 1 张纸和双面胶下楼散步，按格子寻找尖尖的叶子、软软的花瓣和两种绿色粘成自然标本画！",
+    tags: ["户外观察", "艺术美育", "零剪刀"]
   },
   {
     code: "Kit #05",

@@ -10,6 +10,15 @@
 
   const PLAYED_KEY = "paperspark_played_kits_v1";
   const JOURNAL_KEY = "paperspark_journal_v1";
+  const CHILD_NAME_KEY = "paperspark_child_name_v1";
+
+  function loadText(key) {
+    try {
+      return (localStorage.getItem(key) || "").trim();
+    } catch {
+      return "";
+    }
+  }
 
   const state = {
     query: "",
@@ -21,6 +30,7 @@
     openBookId: BOOKS[0] ? BOOKS[0].id : null,
     played: loadSet(PLAYED_KEY),
     journal: loadArray(JOURNAL_KEY),
+    childName: loadText(CHILD_NAME_KEY),
     bridgeMode: "flat",
     bridgeBlocks: 0,
     torchAutoTimer: null
@@ -91,6 +101,18 @@
           <path stroke="#1e293b" stroke-width="2" fill="none" d="M30 52 L48 42 M35 62 L52 48 M50 52 L32 42" />
           <path stroke="#1e293b" stroke-width="3.2" fill="#fda4af" d="M18 40 Q18 16 40 16 Q62 16 62 40 Q56 46 48 42 Q40 48 32 42 Q24 46 18 40 Z" />
           <circle stroke="#1e293b" stroke-width="2.4" fill="#f43f5e" cx="40" cy="14" r="7" />
+        </svg>`;
+    }
+    if (type === "barber") {
+      return `
+        <svg width="44" height="44" viewBox="0 0 80 80" aria-hidden="true">
+          <circle stroke="#1e293b" stroke-width="3.2" fill="#fde68a" cx="22" cy="58" r="11" />
+          <circle stroke="#1e293b" stroke-width="3.2" fill="#fde68a" cx="58" cy="58" r="11" />
+          <circle fill="#ffffff" stroke="#1e293b" stroke-width="2" cx="22" cy="58" r="5" />
+          <circle fill="#ffffff" stroke="#1e293b" stroke-width="2" cx="58" cy="58" r="5" />
+          <line stroke="#1e293b" stroke-width="4.6" stroke-linecap="round" x1="28" y1="48" x2="56" y2="12" />
+          <line stroke="#1e293b" stroke-width="4.6" stroke-linecap="round" x1="52" y1="48" x2="24" y2="12" />
+          <circle fill="#f43f5e" stroke="#1e293b" stroke-width="2" cx="40" cy="33" r="4" />
         </svg>`;
     }
     return `
@@ -174,7 +196,7 @@
 
       if (!hasFilter) {
         if (state.spotlightId === kit.id) score = 99;
-        else score = kit.pages === 2 ? (kit.effort === "zero-cut" ? 10 : 8) : 5;
+        else score = kit.pages === 1 ? 11 : kit.pages === 2 ? (kit.effort === "zero-cut" ? 10 : 8) : 5;
       }
 
       return { kit, score, reasons: [...new Set(reasons)].slice(0, 2) };
@@ -216,7 +238,7 @@
       ? `今晚最推荐 · ${reasons.join(" · ") || "符合全部筛选"}`
       : state.spotlightId === kit.id
         ? "摇签结果 · 今晚就玩这套！"
-        : "今晚首选处方 · 最快 1 分钟开玩";
+        : `今晚首选处方 · ${kit.pages} 页极简开玩`;
 
     slot.innerHTML = `
       <div class="prescription ${kit.accent}">
@@ -231,7 +253,7 @@
             <span class="meta-badge">${kit.moodTags.join(" · ")}</span>
           </div>
           <div class="pres-btns">
-            <button type="button" class="btn btn-sm btn-ink" data-pres-preview="${kit.id}">在线预览 A4 原图</button>
+            <button type="button" class="btn btn-sm btn-ink" data-pres-preview="${kit.id}">${state.childName ? `定制打印「${state.childName}」版` : "在线预览 A4 原图"}</button>
             <a class="btn btn-sm btn-sun" href="${kit.pdfs.bw}" target="_blank" rel="noopener">黑白涂色版 PDF</a>
             <a class="btn btn-sm" href="${kit.pdfs.color}" target="_blank" rel="noopener">彩色打印版 PDF</a>
           </div>
@@ -469,12 +491,32 @@
     });
   }
 
+  function buildLiveUrl(kit) {
+    if (!state.childName) return kit.liveUrl;
+    const sep = kit.liveUrl.includes("?") ? "&" : "?";
+    return `${kit.liveUrl}${sep}child=${encodeURIComponent(state.childName)}`;
+  }
+
+  function updateChildNameHint() {
+    const hint = document.getElementById("child-name-hint");
+    if (!hint) return;
+    if (state.childName) {
+      hint.textContent = `已定制为「${state.childName}」的专属图纸，点「在线预览」后直接打印即生效！`;
+    } else {
+      hint.textContent = "填上小名后，点「在线预览」自动印到招牌、徽章与签名栏！";
+    }
+  }
+
   function openPreview(kitId) {
     const kit = KITS.find((k) => k.id === kitId);
     if (!kit) return;
-    document.getElementById("preview-title").textContent = `${kit.code}《${kit.title}》— 在线 A4 原图（可切换黑白/彩色）`;
-    document.getElementById("preview-iframe").src = kit.liveUrl;
-    document.getElementById("preview-open-tab").href = kit.liveUrl;
+    const liveUrl = buildLiveUrl(kit);
+    document.getElementById("preview-title").textContent =
+      state.childName
+        ? `${kit.code}《${kit.title}》—「${state.childName}」专属预览（可切黑白/彩色并直接打印）`
+        : `${kit.code}《${kit.title}》— 在线 A4 原图（可切换黑白/彩色）`;
+    document.getElementById("preview-iframe").src = liveUrl;
+    document.getElementById("preview-open-tab").href = liveUrl;
     document.getElementById("preview-dl-bw").href = kit.pdfs.bw;
     document.getElementById("preview-dl-color").href = kit.pdfs.color;
     document.getElementById("preview-backdrop").classList.add("open");
@@ -760,6 +802,22 @@
     renderBooks();
     renderJournal();
     renderUpcoming();
+    const nameInput = document.getElementById("child-name-input");
+    if (nameInput) {
+      nameInput.value = state.childName;
+      updateChildNameHint();
+      nameInput.addEventListener("input", () => {
+        state.childName = nameInput.value.trim().slice(0, 12);
+        try {
+          if (state.childName) localStorage.setItem(CHILD_NAME_KEY, state.childName);
+          else localStorage.removeItem(CHILD_NAME_KEY);
+        } catch {
+          // ignore
+        }
+        updateChildNameHint();
+        renderResults();
+      });
+    }
     render();
     initFlashlight();
     initBridgeLab();

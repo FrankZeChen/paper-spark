@@ -22,7 +22,7 @@
 本项目内置零后端、免登录的静态网站 [docs/index.html](docs/index.html)，可直接双击在浏览器打开，也可以开启 **GitHub Pages** 免费上线：
 
 - 输入孩子最近着迷的关键词（如 `恐龙`、`手电筒`、`冰淇淋`、`过家家`、`佩奇`、`汪汪队`、`冰雪`、`萌可`）即可智能匹配，并自动说明如何将商业 IP 兴趣转化为原创主题；
-- 按 **年龄段 / 手工难度 / 启蒙方向** 筛选，点击 **“摇一个今晚游戏”** 解决选择困难；
+- 按 **年龄段 / 手工难度 / 启蒙方向** 筛选，支持 **输入宝贝小名定制专属招牌/徽章/签名栏** 后直接打印，并点击 **“摇一个今晚灵感”** 解决选择困难；
 - 本地浏览器打卡记录（不收集任何个人或儿童隐私数据）。
 
 ### 3 步开启 GitHub Pages 免费网站
@@ -36,6 +36,7 @@
 
 | 编号 | 主题名称 | 页数 & 难度 | 核心启蒙 | 下载链接 |
 | :---: | --- | --- | --- | --- |
+| **Kit #04** | **小动物理发店** | 1 页 A4 · 🟡 渐进剪纸 | 蒙台梭利生活区 · 短直线→长直线→斜线→大波浪 | [黑白涂色版](kits/04-animal-barber/dist/PaperSpark-Kit04-小动物理发店-黑白涂色版-A4.pdf) · [彩色打印版](kits/04-animal-barber/dist/PaperSpark-Kit04-小动物理发店-彩色打印版-A4.pdf) |
 | **Kit #02** | **手电筒魔法洞穴** | 2 页 A4 · 🟢 零剪刀 | 瑞吉欧光影 · 光学透射 & 恐龙探险 | [黑白涂色版](kits/02-flashlight-cave/dist/PaperSpark-Kit02-手电筒魔法洞穴-黑白涂色版-A4.pdf) · [彩色打印版](kits/02-flashlight-cave/dist/PaperSpark-Kit02-手电筒魔法洞穴-彩色打印版-A4.pdf) |
 | **Kit #03** | **魔法冰淇淋小店** | 2 页 A4 · 🟡 只剪直线 | 维果茨基假装游戏 · 1–5 点数 & 分类 | [黑白涂色版](kits/03-icecream-shop/dist/PaperSpark-Kit03-魔法冰淇淋小店-黑白涂色版-A4.pdf) · [彩色打印版](kits/03-icecream-shop/dist/PaperSpark-Kit03-魔法冰淇淋小店-彩色打印版-A4.pdf) |
 | **Kit #01** | **小小救援队：地图与造桥任务** | 6 页 A4 · 🟠 简单折剪 | 编程思维 & 结构力学（建议 4 岁拆开玩） | [黑白涂色版](kits/01-rescue-bridge/dist/PaperSpark-Kit01-小小救援队-黑白涂色版-A4.pdf) · [彩色打印版](kits/01-rescue-bridge/dist/PaperSpark-Kit01-小小救援队-彩色打印版-A4.pdf) |
@@ -63,7 +64,8 @@ paper-spark/
 └── kits/
     ├── 01-rescue-bridge/      # Kit #01 小小救援队（6 页）
     ├── 02-flashlight-cave/    # Kit #02 手电筒魔法洞穴（2 页·零剪刀）
-    └── 03-icecream-shop/      # Kit #03 魔法冰淇淋小店（2 页·直线剪纸）
+    ├── 03-icecream-shop/      # Kit #03 魔法冰淇淋小店（2 页·直线剪纸）
+    └── 04-animal-barber/      # Kit #04 小动物理发店（1 页·渐进剪纸）
 ```
 
 ---

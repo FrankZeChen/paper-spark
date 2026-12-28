@@ -499,6 +499,51 @@ section {
 
 .prescription.coral { background: var(--coral); }
 .prescription.sun { background: var(--sun); }
+.prescription.mint { background: var(--mint); }
+
+.name-custom-bar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1.8px dashed var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.name-custom-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.8px;
+  font-weight: 800;
+}
+
+.name-custom-label input {
+  width: 118px;
+  padding: 6px 11px;
+  border: 1.8px solid var(--border);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  background: #ffffff;
+  color: var(--ink);
+  outline: none;
+}
+
+.name-custom-label input:focus {
+  box-shadow: 0 0 0 3px var(--sun-deep);
+}
+
+.name-custom-hint {
+  font-size: 12.2px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
 
 .pres-tag {
   display: inline-flex;
@@ -761,7 +806,7 @@ section {
 /* ---- Kits Grid ---- */
 .kits-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   margin-bottom: 38px;
 }
@@ -795,6 +840,7 @@ section {
 .kit-banner.sky { background: var(--sky); }
 .kit-banner.coral { background: var(--coral); }
 .kit-banner.sun { background: var(--sun); }
+.kit-banner.mint { background: var(--mint); }
 
 .kit-code {
   display: inline-block;

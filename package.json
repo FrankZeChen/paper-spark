@@ -8,7 +8,8 @@
     "build": "node scripts/build-pdf.mjs",
     "build:kit01": "node scripts/build-pdf.mjs 01-rescue-bridge",
     "build:kit02": "node scripts/build-pdf.mjs 02-flashlight-cave",
-    "build:kit03": "node scripts/build-pdf.mjs 03-icecream-shop"
+    "build:kit03": "node scripts/build-pdf.mjs 03-icecream-shop",
+    "build:kit04": "node scripts/build-pdf.mjs 04-animal-barber"
   },
   "license": "MIT AND CC-BY-SA-4.0"
 }

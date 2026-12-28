@@ -15,6 +15,7 @@ const KIT_LABELS = {
   "01-rescue-bridge": "PaperSpark-Kit01-小小救援队",
   "02-flashlight-cave": "PaperSpark-Kit02-手电筒魔法洞穴",
   "03-icecream-shop": "PaperSpark-Kit03-魔法冰淇淋小店",
+  "04-animal-barber": "PaperSpark-Kit04-小动物理发店",
 };
 
 function findBrowser() {
@@ -179,13 +180,15 @@ function main() {
     throw new Error("未在 kits/ 目录下找到任何活动包。");
   }
 
-  // Sync shared/print-base.css into docs/shared/print-base.css so relative paths work offline & on GitHub Pages
-  const sharedSrc = path.join(ROOT, "shared", "print-base.css");
-  if (fs.existsSync(sharedSrc)) {
-    fs.mkdirSync(DOCS_SHARED_DIR, { recursive: true });
-    const sharedDst = path.join(DOCS_SHARED_DIR, "print-base.css");
-    fs.copyFileSync(sharedSrc, sharedDst);
-    console.log(`已同步公共样式：${path.relative(ROOT, sharedDst)}`);
+  // Sync shared/print-base.css & shared/kit-runtime.js into docs/shared/
+  fs.mkdirSync(DOCS_SHARED_DIR, { recursive: true });
+  for (const filename of ["print-base.css", "kit-runtime.js"]) {
+    const sharedSrc = path.join(ROOT, "shared", filename);
+    if (fs.existsSync(sharedSrc)) {
+      const sharedDst = path.join(DOCS_SHARED_DIR, filename);
+      fs.copyFileSync(sharedSrc, sharedDst);
+      console.log(`已同步公共资源：${path.relative(ROOT, sharedDst)}`);
+    }
   }
 
   for (const kit of kitNames) {

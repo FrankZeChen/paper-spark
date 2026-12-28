@@ -5,6 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PaperSpark 纸间火花 — 4–6 岁开源无屏幕 A4 启蒙工坊</title>
   <meta name="description" content="AI 在幕后备课，孩子在台前动手。面向 4–6 岁儿童的开源无屏幕 A4 可打印启蒙活动包、互动原理实验与兴趣推荐工坊。" />
+  <link rel="canonical" href="https://frankzechen.github.io/paper-spark/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23fef9c3' stroke='%231e293b' stroke-width='5'/%3E%3Cpath stroke='%231e293b' stroke-width='5' fill='%23f4b860' d='M22 44 L16 18 Q28 18 38 32 Z M78 44 L84 18 Q72 18 62 32 Z'/%3E%3Cellipse stroke='%231e293b' stroke-width='5' fill='%23f4b860' cx='50' cy='56' rx='32' ry='26'/%3E%3Cellipse fill='%23fff3d6' cx='50' cy='65' rx='17' ry='11'/%3E%3Ccircle fill='%231e293b' cx='38' cy='52' r='4.5'/%3E%3Ccircle fill='%231e293b' cx='62' cy='52' r='4.5'/%3E%3Cellipse fill='%231e293b' cx='50' cy='60' rx='4.5' ry='3'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / WeChat / Social Share Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://frankzechen.github.io/paper-spark/" />
+  <meta property="og:title" content="PaperSpark 纸间火花 — 4–6 岁开源无屏幕 A4 启蒙工坊" />
+  <meta property="og:description" content="AI 在幕后备课，孩子在台前动手。办公室打印 1–2 页黑白线稿，带回家陪娃探险、剪贴、做实验，支持定制孩子小名！" />
+  <meta property="og:image" content="https://frankzechen.github.io/paper-spark/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PaperSpark 纸间火花 — 4–6 岁开源无屏幕 A4 启蒙工坊" />
+  <meta name="twitter:description" content="AI 在幕后备课，孩子在台前动手。4 套可打印 A4 活动包 + 2 个网页互动小实验，100% 原创开源。" />
+  <meta name="twitter:image" content="https://frankzechen.github.io/paper-spark/assets/og-cover.png" />
+  <meta itemprop="name" content="PaperSpark 纸间火花 — 4–6 岁开源无屏幕 A4 启蒙工坊" />
+  <meta itemprop="description" content="AI 在幕后备课，孩子在台前动手。4–6 岁开源无屏幕 A4 可打印启蒙活动包与兴趣推荐工坊。" />
+  <meta itemprop="image" content="https://frankzechen.github.io/paper-spark/assets/og-cover.png" />
+
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -65,9 +84,9 @@
             <a href="#playground" class="btn btn-sky">先玩 2 个互动小实验</a>
           </div>
           <div class="hero-stats">
-            <span class="stat-pill">3 套可打印活动包</span>
+            <span class="stat-pill">4 套可打印活动包</span>
             <span class="stat-pill">主打 1–2 页极简款</span>
-            <span class="stat-pill">支持在线 A4 预览</span>
+            <span class="stat-pill">支持定制孩子小名</span>
             <span class="stat-pill">CC BY-SA 4.0 开源</span>
           </div>
         </div>
@@ -158,6 +177,14 @@
               <option value="pretend">假装游戏 / 过家家</option>
             </select>
           </label>
+        </div>
+
+        <div class="name-custom-bar">
+          <label class="name-custom-label" for="child-name-input">
+            <span>定制宝贝小名（可选）</span>
+            <input type="text" id="child-name-input" maxlength="12" placeholder="如：朵朵" autocomplete="off" />
+          </label>
+          <span class="name-custom-hint" id="child-name-hint">填上小名后，点「在线预览」自动印到招牌、徽章与签名栏！</span>
         </div>
 
         <!-- Live Top Match Prescription Card -->
@@ -352,10 +379,10 @@
       <button type="button" class="modal-close" id="preview-close" aria-label="关闭预览">×</button>
       <div class="preview-frame-bar">
         <strong id="preview-title" style="font-size:16px;">在线 A4 原图预览</strong>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <a id="preview-open-tab" class="btn btn-sm btn-sky" href="#" target="_blank" rel="noopener">新窗口打开</a>
-          <a id="preview-dl-bw" class="btn btn-sm btn-ink" href="#" target="_blank" rel="noopener">黑白 PDF</a>
-          <a id="preview-dl-color" class="btn btn-sm btn-sun" href="#" target="_blank" rel="noopener">彩色 PDF</a>
+          <a id="preview-dl-bw" class="btn btn-sm btn-ink" href="#" target="_blank" rel="noopener">通用黑白 PDF</a>
+          <a id="preview-dl-color" class="btn btn-sm btn-sun" href="#" target="_blank" rel="noopener">通用彩色 PDF</a>
         </div>
       </div>
       <iframe id="preview-iframe" class="preview-iframe" title="A4 活动包在线预览"></iframe>
