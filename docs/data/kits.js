@@ -45,6 +45,51 @@ window.PAPERSPARK_INTEREST_CHIPS = [
 
 window.PAPERSPARK_KITS = [
   {
+    id: "01-rescue-bridge",
+    code: "Kit #01",
+    title: "小小救援队：地图与造桥任务",
+    subtitle: "用方向指令卡规划救援路线，再把一张 A4 纸折成波浪桥比比谁更能撑！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁（4 岁可拆分玩）",
+    pages: 6,
+    duration: "25–40 分钟",
+    prepMinutes: 8,
+    effort: "fold-craft",
+    effortLabel: "简单折剪",
+    effortEmoji: "🟠",
+    domains: ["science", "math", "pretend", "art"],
+    domainLabels: ["科学探索", "数理逻辑", "假装游戏", "艺术美育"],
+    moodTags: ["动脑挑战", "周末深度"],
+    pedagogy: ["蒙台梭利错误控制", "皮亚杰动手建构"],
+    pedagogyNote: "把编程思维（拆解步骤与试错调试）与结构力学（波浪褶皱增强承重）变成可触摸的游戏，建议 4 岁孩子分成两次轻松玩。",
+    interestTags: ["救援与小车", "数数与分类", "涂色与手工"],
+    keywords: [
+      "救援", "小车", "汽车", "地图", "迷宫", "桥", "造桥", "力学", "科学",
+      "实验", "编程", "箭头", "方向", "小狗", "柴犬", "小猫", "小鸭", "小熊",
+      "汪汪队", "徽章", "折纸", "硬币", "积木", "挑战", "进阶"
+    ],
+    homeItems: ["A4 纸 6 张（建议单面）", "2 本一样厚的书（当桥墩）", "10–15 枚硬币或小积木", "剪刀、胶棒、彩笔"],
+    parentQuestions: [
+      "前面有大泥坑过不去了，你觉得小车应该往哪边转弯？",
+      "两张桥纸一模一样重，为什么折成波浪以后突然变这么强壮？",
+      "如果让你给小动物建一座全世界最棒的大桥，你会加上什么？"
+    ],
+    highlights: ["原创动物救援队：豆豆、团团、嘎嘎、抱抱", "严格正确的力学方向：横向平行折出波浪桥", "附 1 页家长极简指南与 5 句启发提问卡"],
+    liveUrl: "./kits/01-rescue-bridge/index.html",
+    pdfs: {
+      bw: "./downloads/01-rescue-bridge/PaperSpark-Kit01-小小救援队-黑白涂色版-A4.pdf",
+      color: "./downloads/01-rescue-bridge/PaperSpark-Kit01-小小救援队-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "家长极简指南", desc: "准备清单、三关玩法、5 句启发提问与分龄调节" },
+      { page: "第 2–3 页", name: "救援大地图 & 指令卡", desc: "4×5 大格地图 + 8 格指令槽 + 20 张方向/搭桥卡 + 4 张图形任务卡" },
+      { page: "第 4 页", name: "荣誉徽章 & 立体纸偶", desc: "2 枚可涂色荣誉徽章 + 4 个三角帐篷式立体小棋子" },
+      { page: "第 5–6 页", name: "造桥实验模板 & 画板", desc: "1 号平纸桥 vs 2 号波浪桥 + 涂星星记录单 + 梦幻大桥自由画板" }
+    ],
+    accent: "sun",
+    iconType: "rescue"
+  },
+  {
     id: "02-flashlight-cave",
     code: "Kit #02",
     title: "手电筒魔法洞穴",
@@ -214,47 +259,6 @@ window.PAPERSPARK_KITS = [
     iconType: "camera"
   },
   {
-    id: "08-nature-frame",
-    code: "Kit #08",
-    title: "下楼寻宝自然画框",
-    subtitle: "零剪刀带出门！捡掉落的叶子、花瓣与小树枝贴成画，还能做树皮拓印！",
-    ages: ["4", "5", "6"],
-    ageLabel: "4–6 岁",
-    pages: 1,
-    duration: "20–40 分钟",
-    prepMinutes: 1,
-    effort: "zero-cut",
-    effortLabel: "零剪刀",
-    effortEmoji: "🟢",
-    domains: ["art", "science"],
-    domainLabels: ["艺术美育", "科学探索"],
-    moodTags: ["户外散步", "零准备"],
-    pedagogy: ["瑞吉欧自然美育", "蒙氏感官分类"],
-    pedagogyNote: "把下楼散步变成一场感官采集之旅：对比深绿与浅绿、区分软硬触觉、用蜡笔躺平拓印树皮纹路，孩子自然爱上季节变化。",
-    interestTags: ["户外与自然", "涂色与手工", "数数与分类"],
-    keywords: [
-      "户外", "自然", "树叶", "叶子", "花瓣", "寻宝", "散步", "公园", "树枝",
-      "拓印", "树皮", "标本", "零剪刀", "简单", "1页", "植物", "收集", "佩奇"
-    ],
-    homeItems: ["普通 A4 纸 1 张", "透明胶带或双面胶", "蜡笔 1 支（第 6 格树皮拓印用）"],
-    parentQuestions: [
-      "我们来找两片不一样绿色的叶子，哪一片更像嫩嫩的新芽？",
-      "这根小树枝长得像不像什么小动物或魔法棒？",
-      "把纸贴在树干上用蜡笔轻轻涂，哇，纸上长出了什么花纹？"
-    ],
-    highlights: ["完全零剪刀、拿上胶带蜡笔就出门", "含 6 格分类画框 + 专属「树皮拓印魔法窗」", "倡导爱护草木：只捡地上自然掉落的小礼物"],
-    liveUrl: "./kits/08-nature-frame/index.html",
-    pdfs: {
-      bw: "./downloads/08-nature-frame/PaperSpark-Kit08-下楼寻宝自然画框-黑白涂色版-A4.pdf",
-      color: "./downloads/08-nature-frame/PaperSpark-Kit08-下楼寻宝自然画框-彩色打印版-A4.pdf"
-    },
-    previewPages: [
-      { page: "第 1 页", name: "6 格自然标本画框", desc: "尖叶、圆叶/花瓣、深浅绿对比、软软触觉、小树枝/种子、树皮拓印魔法窗 + 地点日期留念栏" }
-    ],
-    accent: "mint",
-    iconType: "leaf"
-  },
-  {
     id: "06-snow-symmetry",
     code: "Kit #06",
     title: "冰雪实验室：六角雪花",
@@ -337,6 +341,47 @@ window.PAPERSPARK_KITS = [
     ],
     accent: "sun",
     iconType: "shapes"
+  },
+  {
+    id: "08-nature-frame",
+    code: "Kit #08",
+    title: "下楼寻宝自然画框",
+    subtitle: "零剪刀带出门！捡掉落的叶子、花瓣与小树枝贴成画，还能做树皮拓印！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 1,
+    duration: "20–40 分钟",
+    prepMinutes: 1,
+    effort: "zero-cut",
+    effortLabel: "零剪刀",
+    effortEmoji: "🟢",
+    domains: ["art", "science"],
+    domainLabels: ["艺术美育", "科学探索"],
+    moodTags: ["户外散步", "零准备"],
+    pedagogy: ["瑞吉欧自然美育", "蒙氏感官分类"],
+    pedagogyNote: "把下楼散步变成一场感官采集之旅：对比深绿与浅绿、区分软硬触觉、用蜡笔躺平拓印树皮纹路，孩子自然爱上季节变化。",
+    interestTags: ["户外与自然", "涂色与手工", "数数与分类"],
+    keywords: [
+      "户外", "自然", "树叶", "叶子", "花瓣", "寻宝", "散步", "公园", "树枝",
+      "拓印", "树皮", "标本", "零剪刀", "简单", "1页", "植物", "收集", "佩奇"
+    ],
+    homeItems: ["普通 A4 纸 1 张", "透明胶带或双面胶", "蜡笔 1 支（第 6 格树皮拓印用）"],
+    parentQuestions: [
+      "我们来找两片不一样绿色的叶子，哪一片更像嫩嫩的新芽？",
+      "这根小树枝长得像不像什么小动物或魔法棒？",
+      "把纸贴在树干上用蜡笔轻轻涂，哇，纸上长出了什么花纹？"
+    ],
+    highlights: ["完全零剪刀、拿上胶带蜡笔就出门", "含 6 格分类画框 + 专属「树皮拓印魔法窗」", "倡导爱护草木：只捡地上自然掉落的小礼物"],
+    liveUrl: "./kits/08-nature-frame/index.html",
+    pdfs: {
+      bw: "./downloads/08-nature-frame/PaperSpark-Kit08-下楼寻宝自然画框-黑白涂色版-A4.pdf",
+      color: "./downloads/08-nature-frame/PaperSpark-Kit08-下楼寻宝自然画框-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "6 格自然标本画框", desc: "尖叶、圆叶/花瓣、深浅绿对比、软软触觉、小树枝/种子、树皮拓印魔法窗 + 地点日期留念栏" }
+    ],
+    accent: "mint",
+    iconType: "leaf"
   },
   {
     id: "09-emotion-sprites",
@@ -505,51 +550,6 @@ window.PAPERSPARK_KITS = [
     ],
     accent: "sky",
     iconType: "shadow"
-  },
-  {
-    id: "01-rescue-bridge",
-    code: "Kit #01",
-    title: "小小救援队：地图与造桥任务",
-    subtitle: "用方向指令卡规划救援路线，再把一张 A4 纸折成波浪桥比比谁更能撑！",
-    ages: ["4", "5", "6"],
-    ageLabel: "4–6 岁（4 岁可拆分玩）",
-    pages: 6,
-    duration: "25–40 分钟",
-    prepMinutes: 8,
-    effort: "fold-craft",
-    effortLabel: "简单折剪",
-    effortEmoji: "🟠",
-    domains: ["science", "math", "pretend", "art"],
-    domainLabels: ["科学探索", "数理逻辑", "假装游戏", "艺术美育"],
-    moodTags: ["动脑挑战", "周末深度"],
-    pedagogy: ["蒙台梭利错误控制", "皮亚杰动手建构"],
-    pedagogyNote: "把编程思维（拆解步骤与试错调试）与结构力学（波浪褶皱增强承重）变成可触摸的游戏，建议 4 岁孩子分成两次轻松玩。",
-    interestTags: ["救援与小车", "数数与分类", "涂色与手工"],
-    keywords: [
-      "救援", "小车", "汽车", "地图", "迷宫", "桥", "造桥", "力学", "科学",
-      "实验", "编程", "箭头", "方向", "小狗", "柴犬", "小猫", "小鸭", "小熊",
-      "汪汪队", "徽章", "折纸", "硬币", "积木", "挑战", "进阶"
-    ],
-    homeItems: ["A4 纸 6 张（建议单面）", "2 本一样厚的书（当桥墩）", "10–15 枚硬币或小积木", "剪刀、胶棒、彩笔"],
-    parentQuestions: [
-      "前面有大泥坑过不去了，你觉得小车应该往哪边转弯？",
-      "两张桥纸一模一样重，为什么折成波浪以后突然变这么强壮？",
-      "如果让你给小动物建一座全世界最棒的大桥，你会加上什么？"
-    ],
-    highlights: ["原创动物救援队：豆豆、团团、嘎嘎、抱抱", "严格正确的力学方向：横向平行折出波浪桥", "附 1 页家长极简指南与 5 句启发提问卡"],
-    liveUrl: "./kits/01-rescue-bridge/index.html",
-    pdfs: {
-      bw: "./downloads/01-rescue-bridge/PaperSpark-Kit01-小小救援队-黑白涂色版-A4.pdf",
-      color: "./downloads/01-rescue-bridge/PaperSpark-Kit01-小小救援队-彩色打印版-A4.pdf"
-    },
-    previewPages: [
-      { page: "第 1 页", name: "家长极简指南", desc: "准备清单、三关玩法、5 句启发提问与分龄调节" },
-      { page: "第 2–3 页", name: "救援大地图 & 指令卡", desc: "4×5 大格地图 + 8 格指令槽 + 20 张方向/搭桥卡 + 4 张图形任务卡" },
-      { page: "第 4 页", name: "荣誉徽章 & 立体纸偶", desc: "2 枚可涂色荣誉徽章 + 4 个三角帐篷式立体小棋子" },
-      { page: "第 5–6 页", name: "造桥实验模板 & 画板", desc: "1 号平纸桥 vs 2 号波浪桥 + 涂星星记录单 + 梦幻大桥自由画板" }
-    ],
-    accent: "sun",
-    iconType: "rescue"
   }
 ];
 

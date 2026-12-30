@@ -336,10 +336,10 @@ section {
 /* ---- Section Headings ---- */
 .section-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px 14px;
   margin: 0 0 14px;
 }
 
@@ -353,10 +353,14 @@ section {
 }
 
 .section-head p {
-  margin: 0;
+  margin: 2px 0 0;
   font-size: 13.2px;
   color: var(--muted);
   font-weight: 600;
+}
+
+.sort-toggle {
+  flex-shrink: 0;
 }
 
 /* ---- Recommender Workshop ---- */
@@ -1425,7 +1429,9 @@ section {
   .name-custom-bar { flex-direction: column; align-items: stretch; gap: 6px; }
   .name-custom-label { justify-content: space-between; }
   .name-custom-label input { flex: 1; max-width: 180px; }
-  .chip, .btn, .mini-filter select, .dl-btn, .util-btn { min-height: 40px; }
+  .chip, .btn, .mini-filter select, .dl-btn, .util-btn, .sort-toggle button { min-height: 40px; }
+  .sort-toggle { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .sort-toggle button { text-align: center; }
   .chip { padding: 7px 12px; }
   .flashlight-stage, .bridge-stage { height: 204px; }
   .kits-grid, .books-grid, .roadmap-grid { grid-template-columns: minmax(0, 1fr); }

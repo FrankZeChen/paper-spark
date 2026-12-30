@@ -26,6 +26,7 @@
     age: "all",
     effort: "all",
     domain: "all",
+    sortMode: "code",
     spotlightId: null,
     openBookId: BOOKS[0] ? BOOKS[0].id : null,
     played: loadSet(PLAYED_KEY),
@@ -206,6 +207,24 @@
     return null;
   }
 
+  function kitOrder(kit) {
+    const n = parseInt(kit.id, 10);
+    return Number.isNaN(n) ? 999 : n;
+  }
+
+  function effortRank(kit) {
+    if (kit.effort === "zero-cut") return 0;
+    if (kit.effort === "straight-cut") return 1;
+    return 2;
+  }
+
+  function compareLightness(a, b) {
+    if (a.kit.pages !== b.kit.pages) return a.kit.pages - b.kit.pages;
+    if (effortRank(a.kit) !== effortRank(b.kit)) return effortRank(a.kit) - effortRank(b.kit);
+    if (a.kit.prepMinutes !== b.kit.prepMinutes) return a.kit.prepMinutes - b.kit.prepMinutes;
+    return kitOrder(a.kit) - kitOrder(b.kit);
+  }
+
   function scoreAndFilter() {
     const q = state.query.trim().toLowerCase();
     const tokens = q ? q.split(/[\s,，、/]+/).filter(Boolean) : [];
@@ -217,7 +236,7 @@
       state.effort !== "all" ||
       state.domain !== "all";
 
-    const scored = KITS.map((kit) => {
+    const matched = KITS.map((kit) => {
       let score = 0;
       const reasons = [];
 
@@ -264,17 +283,37 @@
         return null;
       }
 
-      if (!hasFilter) {
-        if (state.spotlightId === kit.id) score = 99;
-        else score = kit.pages === 1 ? 11 : kit.pages === 2 ? (kit.effort === "zero-cut" ? 10 : 8) : 5;
-      }
-
       return { kit, score, reasons: [...new Set(reasons)].slice(0, 2) };
-    })
-      .filter(Boolean)
-      .sort((a, b) => b.score - a.score);
+    }).filter(Boolean);
 
-    return { items: scored, ipRule, hasFilter };
+    // Smart pick for Tonight's Prescription card:
+    // spotlight > top match when filtered > lightest starter kit when unfiltered
+    let bestItem = null;
+    if (matched.length > 0) {
+      if (state.spotlightId) {
+        bestItem = matched.find((x) => x.kit.id === state.spotlightId) || null;
+      }
+      if (!bestItem) {
+        bestItem = hasFilter
+          ? matched.slice().sort((a, b) => b.score - a.score || kitOrder(a.kit) - kitOrder(b.kit))[0]
+          : matched.slice().sort(compareLightness)[0];
+      }
+    }
+
+    // Shelf display order:
+    // filtered -> relevance desc (tie-break by kit number asc)
+    // unfiltered -> user's selected sort mode (default: sequential Kit #01 -> #12)
+    const items = matched.slice().sort((a, b) => {
+      if (hasFilter) {
+        return b.score - a.score || kitOrder(a.kit) - kitOrder(b.kit);
+      }
+      if (state.sortMode === "easy") {
+        return compareLightness(a, b);
+      }
+      return kitOrder(a.kit) - kitOrder(b.kit);
+    });
+
+    return { items, bestItem, ipRule, hasFilter };
   }
 
   function renderChips() {
@@ -342,12 +381,24 @@
     slot.querySelector("[data-pres-preview]").addEventListener("click", () => openPreview(kit.id));
   }
 
+  function updateSortButtons() {
+    const codeBtn = document.getElementById("btn-sort-code");
+    const easyBtn = document.getElementById("btn-sort-easy");
+    if (!codeBtn || !easyBtn) return;
+    const isCode = state.sortMode === "code";
+    codeBtn.classList.toggle("active", isCode);
+    codeBtn.setAttribute("aria-pressed", String(isCode));
+    easyBtn.classList.toggle("active", !isCode);
+    easyBtn.setAttribute("aria-pressed", String(!isCode));
+  }
+
   function renderResults() {
-    const { items, ipRule, hasFilter } = scoreAndFilter();
+    const { items, bestItem, ipRule, hasFilter } = scoreAndFilter();
     const notice = document.getElementById("ip-notice");
     const grid = document.getElementById("kits-grid");
     const summary = document.getElementById("results-summary");
     document.getElementById("played-count").textContent = `${state.played.size}/${KITS.length}`;
+    updateSortButtons();
 
     if (ipRule) {
       notice.textContent = `版权安全转化：已将「${ipRule.matched}」映射到 100% 原创主题「${ipRule.label}」——${ipRule.hint}。`;
@@ -356,11 +407,13 @@
       notice.classList.remove("show");
     }
 
-    renderPrescription(items[0] || null, hasFilter);
+    renderPrescription(bestItem, hasFilter);
 
     summary.textContent = hasFilter
-      ? `匹配到 ${items.length} 套活动包（按契合度排序）`
-      : `共 ${KITS.length} 套可打印活动包，支持在线预览 A4 原图与一键下载 PDF`;
+      ? `匹配到 ${items.length} 套活动包（当前按契合度排序）`
+      : state.sortMode === "easy"
+        ? `共 ${KITS.length} 套可打印活动包（当前按轻松度优先排序）`
+        : `共 ${KITS.length} 套可打印活动包（当前按编号 01→${String(KITS.length).padStart(2, "0")} 排序）`;
 
     if (items.length === 0) {
       grid.innerHTML = `
@@ -814,6 +867,15 @@
 
     document.getElementById("btn-reset").addEventListener("click", resetAll);
     document.getElementById("btn-random").addEventListener("click", randomPick);
+
+    document.getElementById("btn-sort-code").addEventListener("click", () => {
+      state.sortMode = "code";
+      renderResults();
+    });
+    document.getElementById("btn-sort-easy").addEventListener("click", () => {
+      state.sortMode = "easy";
+      renderResults();
+    });
 
     document.getElementById("modal-close").addEventListener("click", closeModals);
     document.getElementById("preview-close").addEventListener("click", closeModals);

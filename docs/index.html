@@ -310,8 +310,14 @@
     <!-- 3. All Printable Kits Shelf -->
     <section id="kits">
       <div class="section-head">
-        <h2>全部可打印活动包书架</h2>
-        <p id="results-summary"></p>
+        <div>
+          <h2>全部可打印活动包书架</h2>
+          <p id="results-summary"></p>
+        </div>
+        <div class="mode-toggle sort-toggle" role="group" aria-label="活动包排序方式">
+          <button type="button" id="btn-sort-code" class="active" aria-pressed="true">按编号 01→12</button>
+          <button type="button" id="btn-sort-easy" aria-pressed="false">按轻松度优先</button>
+        </div>
       </div>
       <div class="kits-grid" id="kits-grid"></div>
     </section>
