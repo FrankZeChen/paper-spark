@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #11 — 声音从哪里来？传声筒与节奏卡</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <script src="../../shared/kit-runtime.js" defer></script>
+  <style>
+    :root {
+      --snd-sun: #fef9c3;
+      --snd-sky: #e0f2fe;
+      --snd-mint: #dcfce7;
+      --snd-coral: #ffe4e6;
+      --snd-lav: #ede9fe;
+    }
+
+    body.mode-bw {
+      --snd-sun: #ffffff;
+      --snd-sky: #ffffff;
+      --snd-mint: #ffffff;
+      --snd-coral: #ffffff;
+      --snd-lav: #ffffff;
+    }
+
+    .snd-header {
+      height: 23mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--snd-sun);
+      padding: 2mm 4mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+    body.mode-bw .snd-header { background: #ffffff; }
+
+    .snd-header h1 { margin: 0; font-size: 16.5pt; font-weight: 900; line-height: 1.15; }
+    .snd-header p { margin: 0.8mm 0 0; font-size: 8.1pt; color: var(--ink-soft); font-weight: 600; }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9mm 3mm;
+      background: var(--snd-mint);
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.mode-bw .effort-pill { background: #ffffff; }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #10b981;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+    body.mode-bw .effort-dot { background: #111827; }
+
+    /* Page 1 Top: Cup Telephone Experiment */
+    .phone-box {
+      border: 2.2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--snd-sky);
+      padding: 3mm 3.6mm;
+      margin-bottom: 3.5mm;
+      height: 102mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    body.mode-bw .phone-box { background: #ffffff; }
+
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .box-head h3 { margin: 0; font-size: 10.8pt; font-weight: 900; }
+    .box-head span { font-size: 7.8pt; font-weight: 700; color: var(--ink-soft); }
+
+    .step-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5mm;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1.8px solid var(--border);
+      border-radius: 2.6mm;
+      padding: 2mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.2mm;
+      font-size: 7.7pt;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    .science-note {
+      background: #ffffff;
+      border: 1.6px dashed var(--border);
+      border-radius: 2.4mm;
+      padding: 1.8mm 3mm;
+      font-size: 8pt;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+    .science-note strong { color: var(--ink); }
+
+    /* Page 1 Bottom: Sound Detective Checklist */
+    .detective-box {
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: #ffffff;
+      padding: 2.8mm 3.6mm;
+      height: 128mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 21.5mm);
+      gap: 2.4mm 3.5mm;
+      margin-top: 2mm;
+    }
+
+    .sound-item {
+      border: 1.6px solid var(--border);
+      border-radius: 2.5mm;
+      background: var(--snd-sun);
+      padding: 1.6mm 2.8mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.6pt;
+      font-weight: 800;
+    }
+    .sound-item:nth-child(even) { background: var(--snd-coral); }
+    body.mode-bw .sound-item,
+    body.mode-bw .sound-item:nth-child(even) { background: #ffffff; }
+
+    .choice-pair {
+      display: flex;
+      gap: 1.8mm;
+    }
+
+    .bubble-opt {
+      width: 8mm;
+      height: 8mm;
+      border-radius: 50%;
+      border: 1.6px solid var(--border);
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8pt;
+      font-weight: 900;
+    }
+
+    /* Page 2: Body Percussion Rhythm Strips */
+    .legend-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5mm;
+      margin-bottom: 3.5mm;
+      flex-shrink: 0;
+    }
+
+    .leg-card {
+      border: 1.8px solid var(--border);
+      border-radius: 2.8mm;
+      background: var(--snd-lav);
+      padding: 2mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1mm;
+      font-size: 8.4pt;
+      font-weight: 900;
+    }
+    .leg-card.l2 { background: var(--snd-sun); }
+    .leg-card.l3 { background: var(--snd-mint); }
+    .leg-card.l4 { background: var(--snd-coral); }
+    body.mode-bw .leg-card { background: #ffffff; }
+
+    .rhythm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+
+    .rhythm-strip {
+      border: 2px solid var(--border);
+      border-radius: 3mm;
+      background: #ffffff;
+      padding: 2.2mm 3.4mm;
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      height: 29mm;
+    }
+
+    .r-badge {
+      min-width: 24mm;
+      border: 1.6px solid var(--border);
+      border-radius: 2.2mm;
+      background: var(--snd-sky);
+      padding: 1.6mm 2mm;
+      text-align: center;
+      font-size: 8.4pt;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    body.mode-bw .r-badge { background: #f8fafc; }
+
+    .beats {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5mm;
+    }
+
+    .beat-cell {
+      border: 1.8px dashed var(--border);
+      border-radius: 2.4mm;
+      height: 23mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6mm;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .beat-num {
+      position: absolute;
+      top: 0.8mm;
+      left: 1.4mm;
+      font-size: 7pt;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .beat-word {
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .musician-foot {
+      height: 13mm;
+      margin-top: 3.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 2.8mm;
+      background: var(--snd-sun);
+      padding: 1.4mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    body.mode-bw .musician-foot { background: #ffffff; }
+
+    .sign-blank {
+      display: inline-block;
+      min-width: 26mm;
+      border-bottom: 1.5px solid var(--border);
+      text-align: center;
+      height: 4.3mm;
+      line-height: 4.3mm;
+      vertical-align: bottom;
+    }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #11 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (2页)</button>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Clap Icon -->
+      <symbol id="ico-clap" viewBox="0 0 60 54">
+        <path stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" fill="var(--snd-sun)" d="M18 44 Q10 34 14 20 L20 26 L22 10 L28 24 L32 8 L36 24 L42 12 L42 36 Q38 48 26 48 Z" />
+        <line stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" x1="10" y1="8" x2="16" y2="14" />
+        <line stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" x1="50" y1="8" x2="44" y2="14" />
+        <line stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" x1="6" y1="22" x2="12" y2="22" />
+        <line stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" x1="54" y1="22" x2="48" y2="22" />
+      </symbol>
+      <!-- Stomp Icon -->
+      <symbol id="ico-stomp" viewBox="0 0 60 54">
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="round" fill="var(--snd-mint)" d="M18 8 H32 V30 Q48 30 50 42 H14 Q14 34 18 30 Z" />
+        <line stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" x1="8" y1="48" x2="54" y2="48" />
+        <path stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round" d="M44 18 Q52 24 52 32" />
+      </symbol>
+      <!-- Tap Table Icon -->
+      <symbol id="ico-tap" viewBox="0 0 60 54">
+        <line stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" x1="6" y1="36" x2="54" y2="36" />
+        <line stroke="var(--ink)" stroke-width="2.6" x1="14" y1="36" x2="14" y2="50" />
+        <line stroke="var(--ink)" stroke-width="2.6" x1="46" y1="36" x2="46" y2="50" />
+        <circle stroke="var(--ink)" stroke-width="2.6" fill="var(--snd-sky)" cx="30" cy="22" r="10" />
+        <path stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round" d="M14 20 Q20 14 20 8 M46 20 Q40 14 40 8" />
+      </symbol>
+      <!-- Shh Rest Icon -->
+      <symbol id="ico-rest" viewBox="0 0 60 54">
+        <circle stroke="var(--ink)" stroke-width="2.8" fill="var(--snd-coral)" cx="30" cy="27" r="18" />
+        <circle fill="var(--ink)" cx="23" cy="22" r="2.6" />
+        <circle fill="var(--ink)" cx="37" cy="22" r="2.6" />
+        <rect stroke="var(--ink)" stroke-width="2.2" fill="#ffffff" x="27.5" y="25" width="5" height="17" rx="2.5" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="pages">
+    <!-- ============================================================
+         PAGE 1 — 纸杯棉线电话 + 声音大侦探
+         ============================================================ -->
+    <section class="sheet" id="page-1">
+      <div class="snd-header">
+        <div>
+          <h1 data-child-slot="prefix" data-default="声音从哪里来？" data-template="{name}的声音实验室">声音从哪里来？</h1>
+          <p>零剪刀直接玩！用 2 个纸杯做一台悄悄话电话，再当家里的小小声音侦探。</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>零剪刀 · 4–6岁</span>
+      </div>
+
+      <!-- Top: Cup Telephone -->
+      <div class="phone-box">
+        <div class="box-head">
+          <h3>① 厨房声学实验：纸杯棉线悄悄话电话！</h3>
+          <span>家里找道具：2 个纸杯 + 1 根长棉线（2–3 米）+ 牙签 2 根</span>
+        </div>
+
+        <div class="step-grid-4">
+          <div class="step-card">
+            <svg width="92" height="58" viewBox="0 0 110 70">
+              <polygon stroke="var(--ink)" stroke-width="2.8" fill="#ffffff" points="30,18 80,18 70,58 40,58" />
+              <line stroke="var(--ink)" stroke-width="2.6" x1="55" y1="48" x2="55" y2="66" />
+              <circle fill="var(--ink)" cx="55" cy="58" r="3.2" />
+            </svg>
+            <span>① 家长在杯底<br />戳一个小圆洞</span>
+          </div>
+          <div class="step-card">
+            <svg width="92" height="58" viewBox="0 0 110 70">
+              <polygon stroke="var(--ink)" stroke-width="2.8" fill="#ffffff" points="30,18 80,18 70,58 40,58" />
+              <line stroke="var(--ink)" stroke-width="3" stroke-linecap="round" x1="42" y1="46" x2="68" y2="46" />
+              <line stroke="var(--ink)" stroke-width="2.2" x1="55" y1="46" x2="55" y2="68" />
+            </svg>
+            <span>② 穿进棉线<br />系住半截小牙签</span>
+          </div>
+          <div class="step-card">
+            <svg width="92" height="58" viewBox="0 0 110 70">
+              <polygon stroke="var(--ink)" stroke-width="2.6" fill="#ffffff" points="10,20 34,24 30,52 14,48" />
+              <polygon stroke="var(--ink)" stroke-width="2.6" fill="#ffffff" points="100,20 76,24 80,52 96,48" />
+              <line stroke="var(--ink)" stroke-width="2.6" x1="32" y1="36" x2="78" y2="36" />
+            </svg>
+            <span>③ 两人拉开走远<br />把棉线拉直拉紧</span>
+          </div>
+          <div class="step-card">
+            <svg width="92" height="58" viewBox="0 0 110 70">
+              <polygon stroke="var(--ink)" stroke-width="2.6" fill="#fde047" points="10,20 34,24 30,52 14,48" />
+              <polygon stroke="var(--ink)" stroke-width="2.6" fill="#bae6fd" points="100,20 76,24 80,52 96,48" />
+              <path stroke="var(--ink)" stroke-width="2.6" fill="none" d="M32 36 Q42 28 52 36 T72 36 T78 36" />
+            </svg>
+            <span>④ 一个对着小声说<br />另一个放耳朵听！</span>
+          </div>
+        </div>
+
+        <div class="science-note">
+          <strong>小科学秘密：</strong>声音其实是小小的<strong>振动（抖动）</strong>！你说话时纸杯底跟着微微抖动，振动顺着拉紧的棉线传到对面。试试把棉线放松——声音还能传过去吗？
+        </div>
+      </div>
+
+      <!-- Bottom: Sound Detective -->
+      <div class="detective-box">
+        <div class="box-head">
+          <h3>② 家里声音大侦探：听一听，圈出「轻」还是「响」！</h3>
+          <span>先让孩子闭上眼睛猜猜是什么发出的声音</span>
+        </div>
+
+        <div class="sound-grid">
+          <div class="sound-item"><span>1. 拍拍软抱枕</span><span class="choice-pair"><span class="bubble-opt">轻</span><span class="bubble-opt">响</span></span></div>
+          <div class="sound-item"><span>2. 大力跺跺脚</span><span class="choice-pair"><span class="bubble-opt">轻</span><span class="bubble-opt">响</span></span></div>
+          <div class="sound-item"><span>3. 轻轻搓塑料袋</span><span class="choice-pair"><span class="bubble-opt">轻</span><span class="bubble-opt">响</span></span></div>
+          <div class="sound-item"><span>4. 勺子敲瓷碗</span><span class="choice-pair"><span class="bubble-opt">轻</span><span class="bubble-opt">响</span></span></div>
+          <div class="sound-item"><span>5. 水龙头滴水声</span><span class="choice-pair"><span class="bubble-opt">轻</span><span class="bubble-opt">响</span></span></div>
+          <div class="sound-item"><span>6. 摇摇装米的瓶子</span><span class="choice-pair"><span class="bubble-opt">轻</span><span class="bubble-opt">响</span></span></div>
+          <div class="sound-item"><span>7. 摸喉咙说悄悄话</span><span class="choice-pair"><span class="bubble-opt">轻</span><span class="bubble-opt">响</span></span></div>
+          <div class="sound-item"><span>8. 喊一声“哇——”</span><span class="choice-pair"><span class="bubble-opt">轻</span><span class="bubble-opt">响</span></span></div>
+        </div>
+
+        <div style="font-size:8pt;color:var(--ink-soft);border-top:1.4px dashed var(--border-light);padding-top:2mm;margin-top:2mm;">
+          <strong>神奇体验：</strong>做第 7 题时，把手放在喉咙上——是不是感觉手指麻麻的在抖动？那就是你的声带在唱歌！
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #11 声音从哪里来？</span>
+        <span>传声筒 &amp; 声音侦探 · 第 1 / 2 页 · 办公室 A4 打印友好</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — 身体打击乐：4 拍子音乐节奏图谱
+         ============================================================ -->
+    <section class="sheet" id="page-2">
+      <div class="snd-header" style="height:20mm;background:var(--snd-lav);">
+        <div>
+          <h1 style="font-size:15.5pt;">身体打击乐：跟着图谱拍出 4 拍子节奏！</h1>
+          <p>看图就能演奏，不需要认识音符！家长喊“1、2、3、4”，一起合奏吧。</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>第 2 页 · 节奏游戏</span>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend-row">
+        <div class="leg-card"><svg width="46" height="42" viewBox="0 0 60 54"><use href="#ico-clap" /></svg><span>拍手（啪！）</span></div>
+        <div class="leg-card l2"><svg width="46" height="42" viewBox="0 0 60 54"><use href="#ico-stomp" /></svg><span>跺脚（咚！）</span></div>
+        <div class="leg-card l3"><svg width="46" height="42" viewBox="0 0 60 54"><use href="#ico-tap" /></svg><span>拍桌（哒！）</span></div>
+        <div class="leg-card l4"><svg width="46" height="42" viewBox="0 0 60 54"><use href="#ico-rest" /></svg><span>休息（嘘~）</span></div>
+      </div>
+
+      <div class="rhythm-list">
+        <!-- Level 1 -->
+        <div class="rhythm-strip">
+          <div class="r-badge">第 1 关 ★<br />小火车开动</div>
+          <div class="beats">
+            <div class="beat-cell"><span class="beat-num">1</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-clap" /></svg><span class="beat-word">拍手</span></div>
+            <div class="beat-cell"><span class="beat-num">2</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-clap" /></svg><span class="beat-word">拍手</span></div>
+            <div class="beat-cell"><span class="beat-num">3</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-stomp" /></svg><span class="beat-word">跺脚</span></div>
+            <div class="beat-cell"><span class="beat-num">4</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-rest" /></svg><span class="beat-word">嘘~</span></div>
+          </div>
+        </div>
+
+        <!-- Level 2 -->
+        <div class="rhythm-strip">
+          <div class="r-badge" style="background:var(--snd-sun);">第 2 关 ★<br />快乐雨点</div>
+          <div class="beats">
+            <div class="beat-cell"><span class="beat-num">1</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-tap" /></svg><span class="beat-word">拍桌</span></div>
+            <div class="beat-cell"><span class="beat-num">2</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-clap" /></svg><span class="beat-word">拍手</span></div>
+            <div class="beat-cell"><span class="beat-num">3</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-tap" /></svg><span class="beat-word">拍桌</span></div>
+            <div class="beat-cell"><span class="beat-num">4</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-clap" /></svg><span class="beat-word">拍手</span></div>
+          </div>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="rhythm-strip">
+          <div class="r-badge" style="background:var(--snd-mint);">第 3 关 ★★<br />大恐龙散步</div>
+          <div class="beats">
+            <div class="beat-cell"><span class="beat-num">1</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-stomp" /></svg><span class="beat-word">跺脚</span></div>
+            <div class="beat-cell"><span class="beat-num">2</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-rest" /></svg><span class="beat-word">嘘~</span></div>
+            <div class="beat-cell"><span class="beat-num">3</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-stomp" /></svg><span class="beat-word">跺脚</span></div>
+            <div class="beat-cell"><span class="beat-num">4</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-clap" /></svg><span class="beat-word">拍手</span></div>
+          </div>
+        </div>
+
+        <!-- Level 4 -->
+        <div class="rhythm-strip">
+          <div class="r-badge" style="background:var(--snd-coral);">第 4 关 ★★★<br />魔法大合奏</div>
+          <div class="beats">
+            <div class="beat-cell"><span class="beat-num">1</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-stomp" /></svg><span class="beat-word">跺脚</span></div>
+            <div class="beat-cell"><span class="beat-num">2</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-tap" /></svg><span class="beat-word">拍桌</span></div>
+            <div class="beat-cell"><span class="beat-num">3</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-clap" /></svg><span class="beat-word">拍手</span></div>
+            <div class="beat-cell"><span class="beat-num">4</span><svg width="42" height="38" viewBox="0 0 60 54"><use href="#ico-rest" /></svg><span class="beat-word">嘘~</span></div>
+          </div>
+        </div>
+
+        <!-- Blank Composer Strip -->
+        <div class="rhythm-strip" style="border-style:dashed;background:var(--snd-sun);">
+          <div class="r-badge" style="background:#ffffff;">小小作曲家<br />你来编！</div>
+          <div class="beats">
+            <div class="beat-cell"><span class="beat-num">1</span><span class="beat-word" style="color:var(--border-light);">画个动作</span></div>
+            <div class="beat-cell"><span class="beat-num">2</span><span class="beat-word" style="color:var(--border-light);">画个动作</span></div>
+            <div class="beat-cell"><span class="beat-num">3</span><span class="beat-word" style="color:var(--border-light);">画个动作</span></div>
+            <div class="beat-cell"><span class="beat-num">4</span><span class="beat-word" style="color:var(--border-light);">画个动作</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="musician-foot">
+        <span>进阶玩法：试试先用“慢乌龟速度”拍一遍，再用“快兔子速度”拍一遍！</span>
+        <span>小小音乐家：<span class="sign-blank" data-child-slot="line" data-default=""></span></span>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #11 声音从哪里来？</span>
+        <span>4 拍子节奏图谱 · 第 2 / 2 页 · CC BY-SA 4.0 开源免费</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

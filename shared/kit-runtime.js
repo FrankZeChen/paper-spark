@@ -83,6 +83,21 @@
     });
   }
 
+  function isTmpRender() {
+    return /_render_(?:bw|color)\.tmp\.html$/i.test(window.location.pathname);
+  }
+
+  function fitMobilePreview() {
+    const pages = document.querySelector(".pages");
+    if (!pages || isTmpRender()) return;
+    if (window.innerWidth < 820) {
+      const scale = Math.min(1, Math.max(0.32, (window.innerWidth - 16) / 794));
+      pages.style.zoom = String(scale.toFixed(4));
+    } else {
+      pages.style.zoom = "";
+    }
+  }
+
   function init() {
     // Only run interactive preview-bar injection in browser viewing mode
     injectChildInput();
@@ -94,8 +109,17 @@
     }
     const effective = paramName !== null ? initial : getSavedName();
     // Keep prebuilt PDFs cleanly blank if rendered from tmp HTML without ?child
-    const isTmpRender = /_render_(?:bw|color)\.tmp\.html$/i.test(window.location.pathname);
-    window.applyChildName(isTmpRender ? "" : effective);
+    window.applyChildName(isTmpRender() ? "" : effective);
+
+    if (!isTmpRender()) {
+      fitMobilePreview();
+      window.addEventListener("resize", fitMobilePreview);
+      window.addEventListener("beforeprint", () => {
+        const pages = document.querySelector(".pages");
+        if (pages) pages.style.zoom = "";
+      });
+      window.addEventListener("afterprint", fitMobilePreview);
+    }
   }
 
   if (document.readyState === "loading") {

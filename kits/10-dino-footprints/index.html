@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #10 — 恐龙足迹大侦探</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <script src="../../shared/kit-runtime.js" defer></script>
+  <style>
+    :root {
+      --dn-mint: #dcfce7;
+      --dn-sun: #fef9c3;
+      --dn-sky: #e0f2fe;
+      --dn-coral: #ffe4e6;
+      --dn-mud: #ede0d4;
+      --dn-green: #4ade80;
+      --dn-teal: #2dd4bf;
+      --dn-amber: #fbbf24;
+      --dn-blue: #60a5fa;
+    }
+
+    body.mode-bw {
+      --dn-mint: #ffffff;
+      --dn-sun: #ffffff;
+      --dn-sky: #ffffff;
+      --dn-coral: #ffffff;
+      --dn-mud: #f1f5f9;
+      --dn-green: #ffffff;
+      --dn-teal: #ffffff;
+      --dn-amber: #ffffff;
+      --dn-blue: #ffffff;
+    }
+
+    .dn-header {
+      height: 23mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--dn-mint);
+      padding: 2mm 4mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+    body.mode-bw .dn-header { background: #ffffff; }
+
+    .dn-header h1 { margin: 0; font-size: 17.5pt; font-weight: 900; line-height: 1.15; }
+    .dn-header p { margin: 0.8mm 0 0; font-size: 8.2pt; color: var(--ink-soft); font-weight: 600; }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9mm 3mm;
+      background: var(--dn-sun);
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.mode-bw .effort-pill { background: #ffffff; }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #10b981;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+    body.mode-bw .effort-dot { background: #111827; }
+
+    /* Page 1: Footprint Matching */
+    .match-box {
+      border: 2.2px solid var(--border);
+      border-radius: 3.5mm;
+      background: #ffffff;
+      padding: 3mm 4mm;
+      height: 158mm;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 3.5mm;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.2pt;
+      font-weight: 900;
+      border-bottom: 1.5px dashed var(--border-light);
+      padding-bottom: 1.5mm;
+      margin-bottom: 2mm;
+    }
+
+    .track-match-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 50mm 1fr 56mm;
+      align-items: center;
+    }
+
+    .track-col {
+      display: grid;
+      grid-template-rows: repeat(4, 34mm);
+      gap: 1.5mm;
+      align-items: center;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2mm;
+      border: 1.6px solid var(--border);
+      border-radius: 2.8mm;
+      background: var(--dn-mud);
+      padding: 1.5mm 2.2mm;
+      height: 31mm;
+    }
+    .track-item.dino-side {
+      background: var(--dn-sun);
+    }
+    body.mode-bw .track-item,
+    body.mode-bw .track-item.dino-side { background: #ffffff; }
+
+    .t-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4mm;
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .t-meta strong { font-size: 8.6pt; color: var(--ink); }
+
+    .m-dot {
+      width: 4mm;
+      height: 4mm;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    /* Logic sequence strip */
+    .seq-box {
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--dn-sky);
+      padding: 2.6mm 3.6mm;
+      height: 55mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 3mm;
+      flex-shrink: 0;
+    }
+    body.mode-bw .seq-box { background: #ffffff; }
+
+    .seq-row {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 2.4mm;
+      padding: 1.6mm 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.2pt;
+      font-weight: 800;
+    }
+
+    .seq-slots {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+    }
+
+    .seq-blank {
+      width: 11mm;
+      height: 11mm;
+      border: 2px dashed var(--border);
+      border-radius: 2mm;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12pt;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .dn-sign {
+      height: 12.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 2.8mm;
+      background: var(--dn-sun);
+      padding: 1.2mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.4pt;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    body.mode-bw .dn-sign { background: #ffffff; }
+
+    .sign-blank {
+      display: inline-block;
+      min-width: 26mm;
+      border-bottom: 1.5px solid var(--border);
+      text-align: center;
+      height: 4.3mm;
+      line-height: 4.3mm;
+      vertical-align: bottom;
+    }
+
+    /* Page 2: Story Dice Prompts + Forest Map */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 39mm);
+      gap: 3mm;
+      margin-bottom: 3.5mm;
+      flex-shrink: 0;
+    }
+
+    .story-card {
+      border: 2px solid var(--border);
+      border-radius: 3mm;
+      background: #ffffff;
+      padding: 2mm 2.5mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      text-align: center;
+    }
+    .story-card.s1 { background: var(--dn-coral); }
+    .story-card.s2 { background: var(--dn-sky); }
+    .story-card.s3 { background: var(--dn-mint); }
+    .story-card.s4 { background: var(--dn-sun); }
+    .story-card.s5 { background: #ede9fe; }
+    .story-card.s6 { background: var(--dn-mud); }
+    body.mode-bw .story-card { background: #ffffff; }
+
+    .die-num {
+      position: absolute;
+      top: 1.6mm;
+      left: 1.8mm;
+      width: 6mm;
+      height: 6mm;
+      border-radius: 1.6mm;
+      border: 1.6px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9pt;
+      font-weight: 900;
+    }
+
+    .story-label { font-size: 8.8pt; font-weight: 900; }
+    .story-hint { font-size: 7pt; font-weight: 600; color: var(--ink-soft); }
+
+    .forest-box {
+      border: 2.2px solid var(--border);
+      border-radius: 3.8mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 146mm;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .forest-head {
+      background: var(--dn-mint);
+      border-bottom: 1.8px solid var(--border);
+      padding: 2mm 4mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    body.mode-bw .forest-head { background: #ffffff; }
+    .forest-head h3 { margin: 0; font-size: 10.8pt; font-weight: 900; }
+    .forest-head span { font-size: 7.8pt; font-weight: 600; color: var(--ink-soft); }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #10 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (2页)</button>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Footprint 1: 3 sharp claws (T-Rex) -->
+      <symbol id="fp-rex" viewBox="0 0 64 64">
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="round" fill="var(--dn-amber)" d="M22 44 L10 20 Q16 14 24 28 L32 8 Q38 14 38 28 L52 18 Q56 26 42 44 Q32 56 22 44 Z" />
+      </symbol>
+      <!-- Footprint 2: Big round elephant-like foot (Brachiosaurus) -->
+      <symbol id="fp-brachi" viewBox="0 0 64 64">
+        <circle stroke="var(--ink)" stroke-width="3" fill="var(--dn-green)" cx="32" cy="36" r="18" />
+        <ellipse stroke="var(--ink)" stroke-width="2.4" fill="var(--dn-green)" cx="18" cy="18" rx="5" ry="6" />
+        <ellipse stroke="var(--ink)" stroke-width="2.4" fill="var(--dn-green)" cx="32" cy="14" rx="5.5" ry="6" />
+        <ellipse stroke="var(--ink)" stroke-width="2.4" fill="var(--dn-green)" cx="46" cy="18" rx="5" ry="6" />
+      </symbol>
+      <!-- Footprint 3: Wide chunky 3 toes (Triceratops) -->
+      <symbol id="fp-tri" viewBox="0 0 64 64">
+        <ellipse stroke="var(--ink)" stroke-width="2.8" fill="var(--dn-teal)" cx="32" cy="40" rx="17" ry="13" />
+        <ellipse stroke="var(--ink)" stroke-width="2.6" fill="var(--dn-teal)" cx="15" cy="24" rx="7" ry="9" transform="rotate(-24 15 24)" />
+        <ellipse stroke="var(--ink)" stroke-width="2.6" fill="var(--dn-teal)" cx="32" cy="19" rx="7" ry="9" />
+        <ellipse stroke="var(--ink)" stroke-width="2.6" fill="var(--dn-teal)" cx="49" cy="24" rx="7" ry="9" transform="rotate(24 49 24)" />
+      </symbol>
+      <!-- Footprint 4: Tiny dainty bird-like claw (Pteranodon) -->
+      <symbol id="fp-wing" viewBox="0 0 64 64">
+        <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none">
+          <line x1="32" y1="50" x2="14" y2="24" />
+          <line x1="32" y1="50" x2="32" y2="16" />
+          <line x1="32" y1="50" x2="50" y2="24" />
+          <line x1="32" y1="50" x2="32" y2="58" />
+        </g>
+        <circle stroke="var(--ink)" stroke-width="2.2" fill="var(--dn-blue)" cx="32" cy="48" r="5" />
+      </symbol>
+
+      <!-- Cute Dinos -->
+      <symbol id="dino-rex" viewBox="0 0 80 64">
+        <path stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--dn-amber)" d="M12 46 Q20 42 26 26 Q34 10 56 12 Q68 14 68 26 Q68 34 52 34 L46 40 V54 H34 V44 H22 V54 H12 Z" />
+        <circle fill="var(--ink)" cx="52" cy="21" r="2.6" />
+        <path stroke="var(--ink)" stroke-width="2" stroke-linecap="round" fill="none" d="M52 29 Q59 31 64 28" />
+      </symbol>
+      <symbol id="dino-brachi" viewBox="0 0 80 64">
+        <path stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--dn-green)" d="M10 50 Q20 46 28 36 Q38 30 48 34 L50 14 Q52 6 62 6 Q70 6 70 14 Q70 20 62 20 L60 54 H48 V46 H34 V54 H22 Z" />
+        <circle fill="var(--ink)" cx="62" cy="12" r="2.3" />
+      </symbol>
+      <symbol id="dino-tri" viewBox="0 0 80 64">
+        <path stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--dn-teal)" d="M14 48 Q16 26 36 24 L42 12 L52 24 Q64 22 68 34 L72 30 L70 40 Q68 48 58 48 H52 V56 H40 V48 H28 V56 H18 Z" />
+        <circle fill="var(--ink)" cx="56" cy="34" r="2.5" />
+      </symbol>
+      <symbol id="dino-wing" viewBox="0 0 80 64">
+        <path stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="round" fill="var(--dn-blue)" d="M6 26 Q24 14 38 30 Q52 14 74 26 Q56 38 40 38 Q24 38 6 26 Z" />
+        <polygon stroke="var(--ink)" stroke-width="2.4" fill="var(--dn-amber)" points="34,30 46,30 40,54" />
+        <circle fill="var(--ink)" cx="40" cy="35" r="2.2" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="pages">
+    <!-- ============================================================
+         PAGE 1 — 足迹连线推理 + 规律排排看
+         ============================================================ -->
+    <section class="sheet" id="page-1">
+      <div class="dn-header">
+        <div>
+          <h1 data-child-slot="prefix" data-default="恐龙足迹大侦探" data-template="{name}的恐龙足迹大侦探">恐龙足迹大侦探</h1>
+          <p>零剪刀直接玩！看看泥地里的脚印形状，连线猜猜是谁刚刚走过去啦？</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>零剪刀 · 4–6岁</span>
+      </div>
+
+      <div class="match-box">
+        <div class="sec-title">
+          <span>① 脚印找主人（观察形状与爪子数量连线！）</span>
+          <span style="font-size:7.8pt;color:var(--muted);font-weight:700;">提示：先看有几个脚趾，再看圆还是尖</span>
+        </div>
+
+        <div class="track-match-grid">
+          <!-- Left: 4 Footprints -->
+          <div class="track-col">
+            <div class="track-item">
+              <svg width="46" height="46" viewBox="0 0 64 64"><use href="#fp-brachi" /></svg>
+              <div class="t-meta"><strong>大圆脚印</strong><span>圆圆敦敦像柱子</span></div>
+              <span class="m-dot"></span>
+            </div>
+            <div class="track-item">
+              <svg width="46" height="46" viewBox="0 0 64 64"><use href="#fp-wing" /></svg>
+              <div class="t-meta"><strong>小小细爪</strong><span>轻轻停在石头上</span></div>
+              <span class="m-dot"></span>
+            </div>
+            <div class="track-item">
+              <svg width="46" height="46" viewBox="0 0 64 64"><use href="#fp-rex" /></svg>
+              <div class="t-meta"><strong>尖尖三趾</strong><span>大步跑过留深印</span></div>
+              <span class="m-dot"></span>
+            </div>
+            <div class="track-item">
+              <svg width="46" height="46" viewBox="0 0 64 64"><use href="#fp-tri" /></svg>
+              <div class="t-meta"><strong>宽宽三趾</strong><span>又稳又重的三趾</span></div>
+              <span class="m-dot"></span>
+            </div>
+          </div>
+
+          <div style="text-align:center;font-size:8.6pt;font-weight:700;color:var(--border-light);">
+            用彩笔<br />连线破案<br />↙ &nbsp; ↘
+          </div>
+
+          <!-- Right: 4 Shuffled Dinos -->
+          <div class="track-col">
+            <div class="track-item dino-side">
+              <span class="m-dot"></span>
+              <div class="t-meta" style="text-align:right;"><strong>小暴龙</strong><span>跑得飞快的肉食龙</span></div>
+              <svg width="56" height="46" viewBox="0 0 80 64"><use href="#dino-rex" /></svg>
+            </div>
+            <div class="track-item dino-side">
+              <span class="m-dot"></span>
+              <div class="t-meta" style="text-align:right;"><strong>三角龙</strong><span>头上有三只小角</span></div>
+              <svg width="56" height="46" viewBox="0 0 80 64"><use href="#dino-tri" /></svg>
+            </div>
+            <div class="track-item dino-side">
+              <span class="m-dot"></span>
+              <div class="t-meta" style="text-align:right;"><strong>小长颈龙</strong><span>身体重重的爱吃树叶</span></div>
+              <svg width="56" height="46" viewBox="0 0 80 64"><use href="#dino-brachi" /></svg>
+            </div>
+            <div class="track-item dino-side">
+              <span class="m-dot"></span>
+              <div class="t-meta" style="text-align:right;"><strong>小翼龙</strong><span>张开大翅膀飞高高</span></div>
+              <svg width="56" height="46" viewBox="0 0 80 64"><use href="#dino-wing" /></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pattern Sequence Mini Challenge -->
+      <div class="seq-box">
+        <div style="font-size:9.6pt;font-weight:900;">② 足迹规律推理：下一个脚印会是谁？（圈出来或简单画在框里）</div>
+        <div class="seq-row">
+          <span>挑战 A</span>
+          <div class="seq-slots">
+            <svg width="32" height="32" viewBox="0 0 64 64"><use href="#fp-brachi" /></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64"><use href="#fp-rex" /></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64"><use href="#fp-brachi" /></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64"><use href="#fp-rex" /></svg>
+            <span class="seq-blank">?</span>
+          </div>
+        </div>
+        <div class="seq-row">
+          <span>挑战 B</span>
+          <div class="seq-slots">
+            <svg width="32" height="32" viewBox="0 0 64 64"><use href="#fp-wing" /></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64"><use href="#fp-wing" /></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64"><use href="#fp-tri" /></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64"><use href="#fp-wing" /></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64"><use href="#fp-wing" /></svg>
+            <span class="seq-blank">?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dn-sign">
+        <span>提问：“为什么大象和长颈龙的脚印都是圆圆胖胖的？”（因为身体很重，需要大柱子撑住！）</span>
+        <span>小侦探：<span class="sign-blank" data-child-slot="line" data-default=""></span></span>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #10 恐龙足迹大侦探</span>
+        <span>观察连线 &amp; 规律推理 · 第 1 / 2 页 · 办公室 A4 打印友好</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — 恐龙故事骰子卡 + 脚印森林画板
+         ============================================================ -->
+    <section class="sheet" id="page-2">
+      <div class="dn-header" style="height:20mm;background:var(--dn-sun);">
+        <div>
+          <h1 style="font-size:15.5pt;">恐龙故事骰子卡：扔骰子或盲指 3 张编冒险！</h1>
+          <p>家里有骰子就扔一扔，没骰子就闭上眼睛点一点，每次都能编出全新的恐龙故事！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>第 2 页 · 故事与涂画</span>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-card s1">
+          <span class="die-num">1</span>
+          <svg width="58" height="52" viewBox="0 0 80 64"><polygon stroke="var(--ink)" stroke-width="3" fill="#fdba74" points="14,56 32,16 48,16 66,56" /><path stroke="var(--ink)" stroke-width="2.6" fill="none" d="M28 16 Q40 2 52 16" /></svg>
+          <div class="story-label">火山山谷</div>
+          <div class="story-hint">地面暖暖的，冒起白烟！</div>
+        </div>
+        <div class="story-card s2">
+          <span class="die-num">2</span>
+          <svg width="58" height="52" viewBox="0 0 80 64"><ellipse stroke="var(--ink)" stroke-width="3" fill="#bae6fd" cx="40" cy="40" rx="28" ry="14" /><circle stroke="var(--ink)" stroke-width="2" fill="#ffffff" cx="30" cy="36" r="4" /><line stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" x1="28" y1="10" x2="24" y2="20" /><line stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" x1="48" y1="10" x2="44" y2="20" /></svg>
+          <div class="story-label">下雨泥坑</div>
+          <div class="story-hint">踩上去“吧唧”留下大脚印！</div>
+        </div>
+        <div class="story-card s3">
+          <span class="die-num">3</span>
+          <svg width="58" height="52" viewBox="0 0 80 64"><rect stroke="var(--ink)" stroke-width="2.6" fill="#d6b49c" x="35" y="34" width="10" height="24" /><circle stroke="var(--ink)" stroke-width="3" fill="#86efac" cx="40" cy="24" r="18" /><circle stroke="var(--ink)" stroke-width="2" fill="#fb7185" cx="32" cy="22" r="4" /><circle stroke="var(--ink)" stroke-width="2" fill="#fb7185" cx="48" cy="28" r="4" /></svg>
+          <div class="story-label">大树果子</div>
+          <div class="story-hint">长颈龙最爱的甜果子！</div>
+        </div>
+        <div class="story-card s4">
+          <span class="die-num">4</span>
+          <svg width="58" height="52" viewBox="0 0 80 64"><ellipse stroke="var(--ink)" stroke-width="3" fill="#ffffff" cx="40" cy="34" rx="18" ry="23" /><circle stroke="var(--ink)" stroke-width="2" fill="#fde047" cx="33" cy="28" r="4" /><circle stroke="var(--ink)" stroke-width="2" fill="#fde047" cx="47" cy="40" r="5" /></svg>
+          <div class="story-label">神秘恐龙蛋</div>
+          <div class="story-hint">咔嚓咔嚓！谁要出来了？</div>
+        </div>
+        <div class="story-card s5">
+          <span class="die-num">5</span>
+          <svg width="58" height="52" viewBox="0 0 80 64"><path stroke="var(--ink)" stroke-width="4" fill="none" d="M12 46 Q40 4 68 46" /><path stroke="var(--ink)" stroke-width="2.4" fill="none" d="M10 52 Q25 46 40 52 T70 52" /></svg>
+          <div class="story-label">彩虹小河</div>
+          <div class="story-hint">小恐龙怎么过河找朋友？</div>
+        </div>
+        <div class="story-card s6">
+          <span class="die-num">6</span>
+          <svg width="58" height="52" viewBox="0 0 80 64"><path stroke="var(--ink)" stroke-width="3" fill="#e2e8f0" d="M10 54 Q16 14 40 12 Q64 14 70 54 Z" /><path stroke="var(--ink)" stroke-width="2.6" fill="#334155" d="M24 54 Q26 28 40 28 Q54 28 56 54 Z" /></svg>
+          <div class="story-label">藏宝山洞</div>
+          <div class="story-hint">洞里闪闪发光的是什么？</div>
+        </div>
+      </div>
+
+      <div class="forest-box">
+        <div class="forest-head">
+          <h3>恐龙森林探险画板：画出你的足迹路线！</h3>
+          <span>把上面挑到的 3 个秘密地点连起来，画出恐龙的脚印吧</span>
+        </div>
+        <svg width="100%" height="100%" viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice">
+          <circle stroke="var(--ink)" stroke-width="2.4" fill="var(--dn-sun)" cx="618" cy="58" r="24" />
+          <path stroke="var(--ink)" stroke-width="2.4" fill="var(--dn-sky)" d="M40 68 Q40 48 64 48 Q74 28 102 36 Q126 32 128 54 Q148 54 146 70 Z" />
+          <text x="350" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="var(--border-light)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">在这里画上小脚印、火山、大树和你的恐龙朋友！</text>
+          <!-- Ground hill -->
+          <path stroke="var(--ink)" stroke-width="3" fill="var(--dn-mint)" d="M-2 362 Q160 326 350 364 Q540 320 702 358 V442 H-2 Z" />
+          <!-- Tiny egg hiding in grass -->
+          <ellipse stroke="var(--ink)" stroke-width="2.8" fill="#ffffff" cx="566" cy="356" rx="16" ry="22" />
+          <path stroke="var(--ink)" stroke-width="2.2" fill="none" d="M554 352 L560 358 L566 350 L574 358 L580 352" />
+          <!-- Small fern leaves left -->
+          <path stroke="var(--ink)" stroke-width="2.4" fill="var(--dn-green)" d="M74 356 Q62 320 82 308 Q96 326 74 356 Z" />
+          <path stroke="var(--ink)" stroke-width="2.4" fill="var(--dn-green)" d="M78 356 Q104 334 120 342 Q108 362 78 356 Z" />
+        </svg>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #10 恐龙足迹大侦探</span>
+        <span>故事骰子 &amp; 探险画板 · 第 2 / 2 页 · CC BY-SA 4.0 开源免费</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

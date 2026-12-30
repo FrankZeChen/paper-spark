@@ -20,6 +20,10 @@ const KIT_LABELS = {
   "06-snow-symmetry": "PaperSpark-Kit06-冰雪实验室六角雪花",
   "07-shape-magic": "PaperSpark-Kit07-几何变变变",
   "08-nature-frame": "PaperSpark-Kit08-下楼寻宝自然画框",
+  "09-emotion-sprites": "PaperSpark-Kit09-情绪小精灵色彩魔法图鉴",
+  "10-dino-footprints": "PaperSpark-Kit10-恐龙足迹大侦探",
+  "11-sound-rhythm": "PaperSpark-Kit11-声音从哪里来传声筒与节奏卡",
+  "12-shadow-theater": "PaperSpark-Kit12-睡前影子剧场手影与故事舞台",
 };
 
 function findBrowser() {

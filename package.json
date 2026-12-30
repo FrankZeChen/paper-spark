@@ -13,7 +13,11 @@
     "build:kit05": "node scripts/build-pdf.mjs 05-color-camera",
     "build:kit06": "node scripts/build-pdf.mjs 06-snow-symmetry",
     "build:kit07": "node scripts/build-pdf.mjs 07-shape-magic",
-    "build:kit08": "node scripts/build-pdf.mjs 08-nature-frame"
+    "build:kit08": "node scripts/build-pdf.mjs 08-nature-frame",
+    "build:kit09": "node scripts/build-pdf.mjs 09-emotion-sprites",
+    "build:kit10": "node scripts/build-pdf.mjs 10-dino-footprints",
+    "build:kit11": "node scripts/build-pdf.mjs 11-sound-rhythm",
+    "build:kit12": "node scripts/build-pdf.mjs 12-shadow-theater"
   },
   "license": "MIT AND CC-BY-SA-4.0"
 }

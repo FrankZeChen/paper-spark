@@ -339,6 +339,174 @@ window.PAPERSPARK_KITS = [
     iconType: "shapes"
   },
   {
+    id: "09-emotion-sprites",
+    code: "Kit #09",
+    title: "情绪小精灵：色彩魔法图鉴",
+    subtitle: "6 对眼睛 + 6 张嘴巴自由拼出 36 种表情，再用红黄蓝三支蜡笔玩出混色魔法！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 2,
+    duration: "15–25 分钟",
+    prepMinutes: 3,
+    effort: "straight-cut",
+    effortLabel: "只剪直线",
+    effortEmoji: "🟡",
+    domains: ["art", "pretend"],
+    domainLabels: ["艺术美育", "假装游戏"],
+    moodTags: ["情绪启蒙", "色彩魔法"],
+    pedagogy: ["维果茨基情绪语言", "三原色艺术启蒙"],
+    pedagogyNote: "把抽象的“开心、生气、平静、惊喜”变成可触摸的小精灵换脸零件和颜色魔法，帮孩子自然说出自己的感受。",
+    interestTags: ["过家家开小店", "涂色与手工", "数数与分类"],
+    keywords: [
+      "情绪", "心情", "表情", "精灵", "颜色", "三原色", "混色", "萌可",
+      "爱心萌可", "口袋书", "图鉴", "收集", "开心", "生气", "涂色", "简单"
+    ],
+    homeItems: ["普通 A4 纸 2 张", "儿童安全剪刀（全是大直线）", "红黄蓝三色蜡笔或彩笔", "小信封 1 个（装好 12 个表情零件）"],
+    parentQuestions: [
+      "今天你的心情像哪一个小精灵？帮它摆上合适的眼睛和嘴巴吧！",
+      "如果把红色和黄色轻轻叠在一起涂，猜猜会变成什么颜色？",
+      "小精灵生气的时候，我们可以陪它深呼吸几下？"
+    ],
+    highlights: ["6 对眼睛 + 6 张嘴巴组合出 36 种表情", "直观三原色混色公式（红+黄=橙、黄+蓝=绿、蓝+红=紫）", "含 4 张口袋情绪精灵收集图鉴卡"],
+    liveUrl: "./kits/09-emotion-sprites/index.html",
+    pdfs: {
+      bw: "./downloads/09-emotion-sprites/PaperSpark-Kit09-情绪小精灵色彩魔法图鉴-黑白涂色版-A4.pdf",
+      color: "./downloads/09-emotion-sprites/PaperSpark-Kit09-情绪小精灵色彩魔法图鉴-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "心情换脸舞台 & 三原色混色", desc: "大号小精灵脸盘 + 4 种情绪色彩卡 + 红黄蓝叠涂混色公式" },
+      { page: "第 2 页", name: "12 块表情零件 & 口袋图鉴", desc: "6 对眼睛 + 6 张嘴巴直线卡 + 4 张情绪小精灵收集卡" }
+    ],
+    accent: "lavender",
+    iconType: "emotion"
+  },
+  {
+    id: "10-dino-footprints",
+    code: "Kit #10",
+    title: "恐龙足迹大侦探",
+    subtitle: "零剪刀！观察脚印连线找恐龙主人、玩规律推理，再盲指 3 张故事卡编冒险！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 2,
+    duration: "15–20 分钟",
+    prepMinutes: 1,
+    effort: "zero-cut",
+    effortLabel: "零剪刀",
+    effortEmoji: "🟢",
+    domains: ["science", "math", "art"],
+    domainLabels: ["科学探索", "数理逻辑", "艺术美育"],
+    moodTags: ["推理破案", "编故事"],
+    pedagogy: ["蒙氏观察分类", "皮亚杰序列推理"],
+    pedagogyNote: "从足迹的脚趾数量、圆尖形态出发推理动物体型，再通过故事骰子卡激发表达与想象力，完全零剪刀即可开玩。",
+    interestTags: ["恐龙与探险", "数数与分类", "涂色与手工"],
+    keywords: [
+      "恐龙", "脚印", "足迹", "侦探", "暴龙", "长颈龙", "三角龙", "翼龙",
+      "推理", "连线", "规律", "骰子", "编故事", "零剪刀", "简单", "佩奇", "乔治"
+    ],
+    homeItems: ["普通 A4 纸 2 张", "彩笔或铅笔", "1 颗普通骰子（没有也能闭眼指着玩！）"],
+    parentQuestions: [
+      "数一数这个脚印有几个脚趾，它是尖尖的还是圆圆胖胖的？",
+      "挑战 A 的规律是“圆、尖、圆、尖”，猜猜下一个是谁？",
+      "扔出 3 个神秘地点，把它们串成一个好玩的小恐龙故事吧！"
+    ],
+    highlights: ["完全零剪刀，打出来配一支笔就能玩", "含脚印配对推理 + 2 道 AB/AAB 规律挑战", "附 6 张恐龙故事骰子卡与森林探险画板"],
+    liveUrl: "./kits/10-dino-footprints/index.html",
+    pdfs: {
+      bw: "./downloads/10-dino-footprints/PaperSpark-Kit10-恐龙足迹大侦探-黑白涂色版-A4.pdf",
+      color: "./downloads/10-dino-footprints/PaperSpark-Kit10-恐龙足迹大侦探-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "足迹找主人 & 规律推理", desc: "4 组恐龙脚印连线 + AB/AAB 序列找规律挑战" },
+      { page: "第 2 页", name: "故事骰子卡 & 森林画板", desc: "6 张编号冒险地点卡（火山/泥坑/果子/恐龙蛋/彩虹河/山洞）+ 探险画板" }
+    ],
+    accent: "mint",
+    iconType: "footprint"
+  },
+  {
+    id: "11-sound-rhythm",
+    code: "Kit #11",
+    title: "声音从哪里来？传声筒与节奏卡",
+    subtitle: "零剪刀！2 个纸杯做悄悄话电话，再跟着 4 拍子身体打击乐图谱全家合奏！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 2,
+    duration: "15–25 分钟",
+    prepMinutes: 2,
+    effort: "zero-cut",
+    effortLabel: "零剪刀",
+    effortEmoji: "🟢",
+    domains: ["science", "art", "math"],
+    domainLabels: ["科学探索", "艺术美育", "数理逻辑"],
+    moodTags: ["全家合奏", "科学实验"],
+    pedagogy: ["瑞吉欧多感官", "奥尔夫节奏启蒙"],
+    pedagogyNote: "把看不见的“声音振动”变成手摸得到的纸杯电话抖动，再借助 4 拍子图形乐谱培养节奏感与数拍能力。",
+    interestTags: ["数数与分类", "涂色与手工", "过家家开小店"],
+    keywords: [
+      "声音", "音乐", "节奏", "拍手", "纸杯", "电话", "传声筒", "实验",
+      "科学", "振动", "悄悄话", "零剪刀", "简单", "打击乐", "亲子", "合奏"
+    ],
+    homeItems: ["普通 A4 纸 2 张", "2 个纸杯 + 2–3 米长棉线 + 牙签 2 根", "彩笔（给声音轻/响画圈）"],
+    parentQuestions: [
+      "把手轻轻放在自己喉咙上说话，是不是感觉麻麻的在抖动？",
+      "把纸杯电话的棉线放松，对面的悄悄话还能传过来吗？",
+      "我们来用“慢乌龟”和“快兔子”两种速度拍同一段节奏！"
+    ],
+    highlights: ["完全零剪刀，4 步图解做好纸杯悄悄话电话", "含 8 项家里「轻/响」声音大侦探打卡单", "4 关渐进身体打击乐节奏谱 + 小小作曲家空白条"],
+    liveUrl: "./kits/11-sound-rhythm/index.html",
+    pdfs: {
+      bw: "./downloads/11-sound-rhythm/PaperSpark-Kit11-声音从哪里来传声筒与节奏卡-黑白涂色版-A4.pdf",
+      color: "./downloads/11-sound-rhythm/PaperSpark-Kit11-声音从哪里来传声筒与节奏卡-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "纸杯电话 & 声音大侦探", desc: "4 步声学实验图解 + 8 项「轻/响」声音辨别清单" },
+      { page: "第 2 页", name: "4 拍子身体打击乐图谱", desc: "拍手/跺脚/拍桌/休息 4 关合奏图谱 + 自由创作条" }
+    ],
+    accent: "sun",
+    iconType: "music"
+  },
+  {
+    id: "12-shadow-theater",
+    code: "Kit #12",
+    title: "睡前影子剧场：手影与故事舞台",
+    subtitle: "关灯把手机手电筒照向白墙：学 4 个经典手影，再用 6 个剪影木偶演皮影戏！",
+    ages: ["4", "5", "6"],
+    ageLabel: "4–6 岁",
+    pages: 2,
+    duration: "10–20 分钟",
+    prepMinutes: 3,
+    effort: "straight-cut",
+    effortLabel: "剪大轮廓",
+    effortEmoji: "🟡",
+    domains: ["science", "art", "pretend"],
+    domainLabels: ["科学探索", "艺术美育", "假装游戏"],
+    moodTags: ["睡前惊喜", "光影故事"],
+    pedagogy: ["瑞吉欧光影叙事", "皮亚杰因果探索"],
+    pedagogyNote: "关灯后只需要一束手机光和一面墙，让孩子亲眼发现“距离改变影子大小”，同时在讲故事中锻炼语言表达。",
+    interestTags: ["光影与魔法", "恐龙与探险", "救援与小车"],
+    keywords: [
+      "影子", "手影", "剧场", "皮影", "睡前", "手电筒", "光影", "故事",
+      "小兔", "小狗", "小鸟", "蜗牛", "恐龙", "城堡", "月亮", "魔法", "冰雪"
+    ],
+    homeItems: ["A4 纸 2 张", "手机手电筒 + 一面白墙", "剪刀、透明胶带、吸管或筷子（第 2 页木偶用）"],
+    parentQuestions: [
+      "把手慢慢靠近手电筒，墙上的小兔变成了什么样？",
+      "想让影子变小变清晰，小手应该往哪边移动？",
+      "今晚小恐龙、弯弯月亮和小汽车之间发生了什么睡前故事？"
+    ],
+    highlights: ["附 4 个零门槛经典手影教学（小鸟/小狗/小兔/蜗牛）", "6 个大轮廓透光剪影木偶（恐龙/城堡/小猫/月亮/小车/云朵）", "支持定制小名：「XX的睡前影子剧场」"],
+    liveUrl: "./kits/12-shadow-theater/index.html",
+    pdfs: {
+      bw: "./downloads/12-shadow-theater/PaperSpark-Kit12-睡前影子剧场手影与故事舞台-黑白涂色版-A4.pdf",
+      color: "./downloads/12-shadow-theater/PaperSpark-Kit12-睡前影子剧场手影与故事舞台-彩色打印版-A4.pdf"
+    },
+    previewPages: [
+      { page: "第 1 页", name: "4 个经典睡前手影教学", desc: "飞翔小鸟、汪汪小狗、蹦跳小兔、慢吞吞蜗牛 + 光影距离小实验" },
+      { page: "第 2 页", name: "6 个剪影故事木偶", desc: "长颈小恐龙、魔法城堡、圆滚滚小猫、弯弯月亮船、小小救援车、微笑软云朵" }
+    ],
+    accent: "sky",
+    iconType: "shadow"
+  },
+  {
     id: "01-rescue-bridge",
     code: "Kit #01",
     title: "小小救援队：地图与造桥任务",
@@ -402,7 +570,7 @@ window.PAPERSPARK_BOOKS = [
     principle: "光影 · 自然 · 多感官表达",
     takeaway: "孩子不只是用语言学习，也用光影、声音、触摸和涂鸦思考。手机手电筒 + 两张白纸就能开启科学魔术。",
     pitfall: "避坑：别急着给孩子背诵“光的透射”名词，先陪她猜一猜、惊呼一次，好奇心比名词珍贵十倍。",
-    kitIds: ["02-flashlight-cave", "08-nature-frame", "05-color-camera"]
+    kitIds: ["02-flashlight-cave", "12-shadow-theater", "11-sound-rhythm", "08-nature-frame"]
   },
   {
     id: "vygotsky",
@@ -411,7 +579,7 @@ window.PAPERSPARK_BOOKS = [
     principle: "最近发展区 · 假装游戏",
     takeaway: "4–6 岁最好的综合课堂就是“过家家”！在开小店和救援剧情里，孩子愿意主动挑战比平时高一点的小任务。",
     pitfall: "避坑：别包办代替，也别突然拔高难度；家长只需要当“温柔的脚手架”，递一个眼神或一句提问。",
-    kitIds: ["04-animal-barber", "03-icecream-shop", "01-rescue-bridge"]
+    kitIds: ["09-emotion-sprites", "03-icecream-shop", "01-rescue-bridge"]
   },
   {
     id: "piaget",
@@ -420,7 +588,7 @@ window.PAPERSPARK_BOOKS = [
     principle: "前运算阶段 · 具象操作",
     takeaway: "2–7 岁孩子靠眼睛看、双手摸来理解世界，且充满“万物有灵”的童心（小动物需要被拯救、会睡觉做梦）。",
     pitfall: "避坑：避免抽象纯文字规则，多用拟人故事和可以直接摆弄、折压的实体卡片。",
-    kitIds: ["02-flashlight-cave", "01-rescue-bridge"]
+    kitIds: ["10-dino-footprints", "02-flashlight-cave", "12-shadow-theater"]
   },
   {
     id: "froebel",
@@ -444,35 +612,35 @@ window.PAPERSPARK_BOOKS = [
 
 window.PAPERSPARK_UPCOMING = [
   {
-    code: "Kit #09",
-    title: "情绪小精灵：色彩魔法图鉴",
-    pages: "2 页 A4",
-    effort: "🟡 只剪直线",
-    desc: "把开心、生气、害羞、惊喜变成可爱小精灵，自由拼换表情 + 三原色混色小游戏，折成口袋收集图鉴！",
-    tags: ["过家家开小店", "涂色与手工", "情绪表达"]
-  },
-  {
-    code: "Kit #10",
-    title: "恐龙足迹大侦探",
+    code: "Kit #13",
+    title: "纸飞机空气动力学实验室",
     pages: "2 页 A4",
     effort: "🟢 零剪刀",
-    desc: "观察三趾脚印、大圆脚印和小爪印，连线推理找到隐藏的主人，再摇自制“故事骰子”一起编恐龙冒险！",
-    tags: ["恐龙与探险", "数数与分类", "观察推理"]
+    desc: "两种精确印好编号折痕的纸飞机（滑翔款 vs 飞镖款），搭配起飞线与客厅/走廊飞行距离比拼表！",
+    tags: ["救援与小车", "科学探索", "零剪刀"]
   },
   {
-    code: "Kit #11",
-    title: "声音从哪里来？传声筒与节奏卡",
+    code: "Kit #14",
+    title: "小小地图师：画一张我家寻宝图",
     pages: "2 页 A4",
     effort: "🟢 零剪刀",
-    desc: "2 个纸杯 + 1 根棉线体验“声音振动传声”，搭配 4 拍子图形身体打击乐卡片（拍手/跺脚/轻轻敲桌）。",
-    tags: ["科学探索", "艺术美育", "音乐节奏"]
+    desc: "从俯视角度画出床、沙发、桌子，贴上「宝藏小旗子」让爸爸妈妈照着地图在家里找隐藏小贴纸！",
+    tags: ["数数与分类", "恐龙与探险", "空间启蒙"]
   },
   {
-    code: "Kit #12",
-    title: "睡前影子剧场：手影与故事舞台",
+    code: "Kit #15",
+    title: "魔法睡莲：水里自动开花的纸花",
     pages: "2 页 A4",
     effort: "🟡 剪大轮廓",
-    desc: "瑞吉欧光影叙事：关灯对着白墙照出小狗、飞鸟、兔子手影和原创剪影小角色，把睡前 10 分钟变成魔法剧场！",
-    tags: ["光影与魔法", "睡前惊喜", "角色扮演"]
+    desc: "涂好色剪下纸花把花瓣向内折拢，放进浅水盘里——花瓣竟会自己一瓣一瓣缓缓绽放（毛细现象）！",
+    tags: ["光影与魔法", "科学探索", "涂色与手工"]
+  },
+  {
+    code: "Kit #16",
+    title: "对称画一半：蝴蝶与瓢虫美术馆",
+    pages: "1 页 A4",
+    effort: "🟢 零剪刀",
+    desc: "左边已经画好一半蝴蝶、瓢虫和魔法盾牌，邀请孩子对照中轴线在右边补完另一半并自由对称涂色！",
+    tags: ["涂色与手工", "数数与分类", "艺术美育"]
   }
 ];

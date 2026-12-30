@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #12 — 睡前影子剧场：手影与故事舞台</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <script src="../../shared/kit-runtime.js" defer></script>
+  <style>
+    :root {
+      --sh-bg: #dbeafe;
+      --sh-sun: #fef9c3;
+      --sh-card: #f8fafc;
+      --puppet-fill: #1e293b;
+    }
+
+    body.mode-bw {
+      --sh-bg: #ffffff;
+      --sh-sun: #ffffff;
+      --sh-card: #ffffff;
+      --puppet-fill: #111827;
+    }
+
+    .sh-header {
+      height: 23mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--sh-bg);
+      padding: 2mm 4mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+    body.mode-bw .sh-header { background: #ffffff; }
+
+    .sh-header h1 { margin: 0; font-size: 16.5pt; font-weight: 900; line-height: 1.15; }
+    .sh-header p { margin: 0.8mm 0 0; font-size: 8.1pt; color: var(--ink-soft); font-weight: 600; }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9mm 3mm;
+      background: var(--sh-sun);
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.mode-bw .effort-pill { background: #ffffff; }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+    body.mode-bw .effort-dot { background: #111827; }
+
+    .sh-guide {
+      border: 1.6px dashed var(--border);
+      border-radius: 2.8mm;
+      background: var(--sh-sun);
+      padding: 1.8mm 3.4mm;
+      margin-bottom: 3.5mm;
+      font-size: 8.2pt;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+    body.mode-bw .sh-guide { background: #ffffff; }
+    .sh-guide strong { color: var(--ink); }
+
+    /* Page 1: 2x2 Hand Shadow Tutorials */
+    .hand-grid {
+      width: 186mm;
+      margin: 0 auto 3.5mm;
+      display: grid;
+      grid-template-columns: repeat(2, 90.5mm);
+      grid-template-rows: repeat(2, 92mm);
+      gap: 5mm;
+      flex-shrink: 0;
+    }
+
+    .hand-card {
+      border: 2.2px solid var(--border);
+      border-radius: 3.5mm;
+      background: #ffffff;
+      padding: 2.5mm 3mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.4px dashed var(--border-light);
+      padding-bottom: 1.2mm;
+      font-size: 9.8pt;
+      font-weight: 900;
+    }
+
+    .hc-stage {
+      flex: 1;
+      margin: 2mm 0;
+      border-radius: 2.6mm;
+      background: var(--sh-bg);
+      border: 1.6px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.mode-bw .hc-stage { background: #f8fafc; }
+
+    .hc-desc {
+      font-size: 7.9pt;
+      color: var(--ink-soft);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .sh-science {
+      height: 22mm;
+      border: 2px solid var(--border);
+      border-radius: 3mm;
+      background: #ede9fe;
+      padding: 2.2mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+      font-size: 8.2pt;
+      line-height: 1.42;
+      flex-shrink: 0;
+    }
+    body.mode-bw .sh-science { background: #ffffff; }
+
+    .sign-blank {
+      display: inline-block;
+      min-width: 22mm;
+      border-bottom: 1.5px solid var(--border);
+      text-align: center;
+      height: 4.3mm;
+      line-height: 4.3mm;
+      vertical-align: bottom;
+    }
+
+    /* Page 2: 6 Bold Shadow Puppets (3x2 grid) */
+    .puppet-grid {
+      width: 186mm;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 90.5mm);
+      grid-template-rows: repeat(3, 71mm);
+      gap: 4mm 5mm;
+      flex-shrink: 0;
+    }
+
+    .puppet-card {
+      border: 2px dashed var(--cut-color);
+      border-radius: 3.5mm;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2mm 2.5mm 1.5mm;
+      position: relative;
+    }
+
+    .p-label {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.4pt;
+      font-weight: 900;
+    }
+
+    .p-stick {
+      font-size: 7pt;
+      font-weight: 700;
+      color: var(--muted);
+      border-top: 1.4px dotted var(--border-light);
+      width: 100%;
+      text-align: center;
+      padding-top: 1mm;
+    }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #12 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (2页)</button>
+  </div>
+
+  <main class="pages">
+    <!-- ============================================================
+         PAGE 1 — 4 个经典睡前手影教学卡
+         ============================================================ -->
+    <section class="sheet" id="page-1">
+      <div class="sh-header">
+        <div>
+          <h1 data-child-slot="prefix" data-default="睡前影子剧场：手影与舞台" data-template="{name}的睡前影子剧场">睡前影子剧场：手影与舞台</h1>
+          <p>关掉大灯，把手机手电筒照向白墙——把睡前 10 分钟变成温暖的魔法剧场！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>剪大轮廓 · 4–6岁</span>
+      </div>
+
+      <div class="sh-guide">
+        <strong>瑞吉欧光影叙事玩法：</strong>手放在<strong>手机手电筒和白墙中间</strong>，先学下面 4 个可爱手影；第 2 页还有 6 个现成剪影小角色，剪下背面贴根吸管或筷子就能演故事啦！
+      </div>
+
+      <div class="hand-grid">
+        <!-- Hand 1: Flying Bird -->
+        <div class="hand-card">
+          <div class="hc-head"><span>1. 飞翔小鸟</span><span>入门 ★</span></div>
+          <div class="hc-stage">
+            <svg width="210" height="150" viewBox="0 0 210 150">
+              <path fill="var(--puppet-fill)" d="M105 90 Q74 44 20 50 Q42 74 74 92 Q50 112 72 118 Q94 114 105 104 Q116 114 138 118 Q160 112 136 92 Q168 74 190 50 Q136 44 105 90 Z" />
+              <circle fill="#ffffff" cx="95" cy="92" r="3" />
+              <circle fill="#ffffff" cx="115" cy="92" r="3" />
+            </svg>
+          </div>
+          <div class="hc-desc">双手掌心朝自己，两个大拇指勾在一起当小身子，其余四指上下扇动就是翅膀！</div>
+        </div>
+
+        <!-- Hand 2: Dog -->
+        <div class="hand-card">
+          <div class="hc-head"><span>2. 汪汪小狗</span><span>入门 ★</span></div>
+          <div class="hc-stage">
+            <svg width="210" height="150" viewBox="0 0 210 150">
+              <path fill="var(--puppet-fill)" d="M52 136 V84 Q56 64 90 56 L108 32 Q122 30 120 52 Q156 54 166 76 Q170 86 154 90 L132 92 L152 104 Q158 116 138 116 L96 108 V136 Z" />
+              <circle fill="#ffffff" cx="122" cy="68" r="5" />
+            </svg>
+          </div>
+          <div class="hc-desc">一只手五指并拢侧放，大拇指竖起来当耳朵，小拇指一开一合就会“汪汪叫”！</div>
+        </div>
+
+        <!-- Hand 3: Bunny -->
+        <div class="hand-card">
+          <div class="hc-head"><span>3. 蹦跳小兔</span><span>进阶 ★★</span></div>
+          <div class="hc-stage">
+            <svg width="210" height="150" viewBox="0 0 210 150">
+              <path fill="var(--puppet-fill)" d="M68 138 Q62 96 86 82 L76 22 Q86 14 98 28 L104 72 L118 22 Q132 16 134 32 L120 78 Q154 84 152 106 Q148 124 114 124 V138 Z" />
+              <circle fill="#ffffff" cx="122" cy="94" r="4.5" />
+            </svg>
+          </div>
+          <div class="hc-desc">伸出剪刀手（食指和中指）当长耳朵，无名指和小拇指弯拢和大拇指捏出圆圆小脸。</div>
+        </div>
+
+        <!-- Hand 4: Snail -->
+        <div class="hand-card">
+          <div class="hc-head"><span>4. 慢吞吞蜗牛</span><span>进阶 ★★</span></div>
+          <div class="hc-stage">
+            <svg width="210" height="150" viewBox="0 0 210 150">
+              <path fill="var(--puppet-fill)" d="M36 122 Q36 60 88 60 Q124 60 130 96 L154 96 L160 66 Q168 62 168 74 L164 96 L176 70 Q186 68 182 80 L172 108 Q166 124 134 124 H36 Z" />
+              <circle fill="#ffffff" cx="84" cy="92" r="14" opacity="0.25" />
+            </svg>
+          </div>
+          <div class="hc-desc">左手握拳当圆圆壳，右手伸出食指与中指当小触角，放在下面慢慢向前滑行！</div>
+        </div>
+      </div>
+
+      <div class="sh-science">
+        <div>
+          <strong>光影小发现：</strong>把手慢慢<strong>靠近手电筒</strong>，墙上的小兔会变超级大；慢慢<strong>靠近墙壁</strong>，小兔又会变小变清晰！今晚试试让大恐龙和小兔子演一段睡前故事吧。
+        </div>
+        <div style="white-space:nowrap;font-weight:800;">
+          小导演：<span class="sign-blank" data-child-slot="line" data-default=""></span>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #12 睡前影子剧场</span>
+        <span>经典手影教学 · 第 1 / 2 页 · 办公室 A4 打印友好</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — 6 个剪影故事木偶（剪大轮廓贴筷子/吸管）
+         ============================================================ -->
+    <section class="sheet" id="page-2">
+      <div class="sh-header" style="height:20mm;background:var(--sh-sun);">
+        <div>
+          <h1 style="font-size:15.5pt;">剪大轮廓影子木偶（6 个）</h1>
+          <p>不用抠小细节！沿虚线方框或大外框剪下来，背面贴根吸管/筷子就能对着墙演皮影戏！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>第 2 页 · 影子木偶</span>
+      </div>
+
+      <div class="puppet-grid">
+        <!-- Puppet 1: Dino -->
+        <div class="puppet-card">
+          <div class="p-label"><span>1. 长颈小恐龙</span><span>沿外圈剪</span></div>
+          <svg width="160" height="114" viewBox="0 0 180 120">
+            <path fill="var(--puppet-fill)" d="M18 96 Q38 92 52 72 Q70 50 100 58 Q112 62 118 72 L120 30 Q120 14 136 14 Q156 14 156 30 Q156 42 142 42 Q137 42 135 45 L134 94 Q134 102 124 102 H112 V88 Q96 92 78 88 V102 H62 V88 Q42 98 20 100 Z" />
+            <circle fill="#ffffff" cx="141" cy="24" r="5" />
+            <circle fill="#ffffff" cx="90" cy="70" r="6" />
+          </svg>
+          <div class="p-stick">背面这里贴吸管 / 筷子</div>
+        </div>
+
+        <!-- Puppet 2: Castle -->
+        <div class="puppet-card">
+          <div class="p-label"><span>2. 魔法小城堡</span><span>透光窗户</span></div>
+          <svg width="150" height="114" viewBox="0 0 160 120">
+            <path fill="var(--puppet-fill)" d="M22 108 V48 H38 V58 H50 V48 H66 V36 L80 14 L94 36 V48 H110 V58 H122 V48 H138 V108 Z" />
+            <rect fill="#ffffff" x="66" y="72" width="28" height="36" rx="14" />
+            <rect fill="#ffffff" x="34" y="68" width="14" height="16" rx="3" />
+            <rect fill="#ffffff" x="112" y="68" width="14" height="16" rx="3" />
+            <polygon fill="#ffffff" points="80,28 84,36 92,37 86,43 87,51 80,47 73,51 74,43 68,37 76,36" />
+          </svg>
+          <div class="p-stick">背面这里贴吸管 / 筷子</div>
+        </div>
+
+        <!-- Puppet 3: Kitten -->
+        <div class="puppet-card">
+          <div class="p-label"><span>3. 圆滚滚小猫</span><span>沿外圈剪</span></div>
+          <svg width="150" height="114" viewBox="0 0 160 120">
+            <path fill="var(--puppet-fill)" d="M46 54 L40 20 L66 36 Q80 32 94 36 L120 20 L114 54 Q124 72 118 92 Q108 108 80 108 Q52 108 42 92 Q36 72 46 54 Z" />
+            <path fill="var(--puppet-fill)" d="M114 96 Q142 94 140 66" stroke="var(--puppet-fill)" stroke-width="10" stroke-linecap="round" fill-opacity="0" />
+            <circle fill="#ffffff" cx="66" cy="60" r="6" />
+            <circle fill="#ffffff" cx="94" cy="60" r="6" />
+            <polygon fill="#ffffff" points="80,74 74,66 86,66" />
+          </svg>
+          <div class="p-stick">背面这里贴吸管 / 筷子</div>
+        </div>
+
+        <!-- Puppet 4: Moon -->
+        <div class="puppet-card">
+          <div class="p-label"><span>4. 弯弯月亮船</span><span>透光小星</span></div>
+          <svg width="150" height="114" viewBox="0 0 160 120">
+            <path fill="var(--puppet-fill)" d="M98 14 A48 48 0 1 0 116 98 A36 36 0 1 1 98 14 Z" />
+            <polygon fill="#ffffff" points="64,54 68,64 78,65 70,72 72,82 64,77 56,82 58,72 50,65 60,64" />
+          </svg>
+          <div class="p-stick">背面这里贴吸管 / 筷子</div>
+        </div>
+
+        <!-- Puppet 5: Little Car -->
+        <div class="puppet-card">
+          <div class="p-label"><span>5. 小小救援车</span><span>透光车窗</span></div>
+          <svg width="160" height="114" viewBox="0 0 160 110">
+            <path fill="var(--puppet-fill)" d="M14 78 V44 Q14 34 26 34 H88 L104 54 H132 Q144 54 144 66 V78 Z" />
+            <rect fill="#ffffff" x="62" y="42" width="32" height="20" rx="4" />
+            <circle fill="var(--puppet-fill)" cx="44" cy="80" r="16" />
+            <circle fill="#ffffff" cx="44" cy="80" r="7" />
+            <circle fill="var(--puppet-fill)" cx="116" cy="80" r="16" />
+            <circle fill="#ffffff" cx="116" cy="80" r="7" />
+          </svg>
+          <div class="p-stick">背面这里贴吸管 / 筷子</div>
+        </div>
+
+        <!-- Puppet 6: Cloud -->
+        <div class="puppet-card">
+          <div class="p-label"><span>6. 微笑软云朵</span><span>沿外圈剪</span></div>
+          <svg width="160" height="114" viewBox="0 0 160 110">
+            <path fill="var(--puppet-fill)" d="M36 86 Q12 86 14 62 Q14 44 38 40 Q48 16 78 20 Q106 16 116 40 Q144 42 144 64 Q144 86 118 86 Z" />
+            <circle fill="#ffffff" cx="62" cy="56" r="5" />
+            <circle fill="#ffffff" cx="98" cy="56" r="5" />
+            <path stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none" d="M64 70 Q80 82 96 70" />
+          </svg>
+          <div class="p-stick">背面这里贴吸管 / 筷子</div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #12 睡前影子剧场</span>
+        <span>剪影木偶 · 第 2 / 2 页 · CC BY-SA 4.0 开源免费</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

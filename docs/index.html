@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PaperSpark 纸间火花 — 4–6 岁开源无屏幕 A4 启蒙工坊" />
-  <meta name="twitter:description" content="AI 在幕后备课，孩子在台前动手。8 套可打印 A4 活动包 + 2 个网页互动小实验，100% 原创开源。" />
+  <meta name="twitter:description" content="AI 在幕后备课，孩子在台前动手。12 套可打印 A4 活动包 + 2 个网页互动小实验，100% 原创开源。" />
   <meta name="twitter:image" content="https://frankzechen.github.io/paper-spark/assets/og-cover.png" />
   <meta itemprop="name" content="PaperSpark 纸间火花 — 4–6 岁开源无屏幕 A4 启蒙工坊" />
   <meta itemprop="description" content="AI 在幕后备课，孩子在台前动手。4–6 岁开源无屏幕 A4 可打印启蒙活动包与兴趣推荐工坊。" />
@@ -59,13 +59,21 @@
 
       <div class="top-actions">
         <a href="#journal" class="played-counter" title="仅保存在浏览器本地，不收集任何个人数据">
-          打卡 <span id="played-count">0/3</span>
+          打卡 <span id="played-count">0/12</span>
         </a>
         <a class="gh-pill" href="https://github.com/FrankZeChen/paper-spark" target="_blank" rel="noopener">
           GitHub
         </a>
       </div>
     </div>
+    <nav class="mobile-subnav" aria-label="移动端快捷导航">
+      <a href="#recommender">今晚处方</a>
+      <a href="#playground">互动实验</a>
+      <a href="#kits">12套活动包</a>
+      <a href="#pedagogy">早教书单</a>
+      <a href="#journal">游玩手账</a>
+      <a href="#roadmap">备选许愿</a>
+    </nav>
   </header>
 
   <main class="container" id="top">
@@ -84,7 +92,7 @@
             <a href="#playground" class="btn btn-sky">先玩 2 个互动小实验</a>
           </div>
           <div class="hero-stats">
-            <span class="stat-pill">8 套可打印活动包</span>
+            <span class="stat-pill">12 套可打印活动包</span>
             <span class="stat-pill">主打 1–2 页极简款</span>
             <span class="stat-pill">支持定制孩子小名</span>
             <span class="stat-pill">CC BY-SA 4.0 开源</span>
@@ -378,13 +386,14 @@
     <div class="modal modal-wide">
       <button type="button" class="modal-close" id="preview-close" aria-label="关闭预览">×</button>
       <div class="preview-frame-bar">
-        <strong id="preview-title" style="font-size:16px;">在线 A4 原图预览</strong>
+        <strong id="preview-title" style="font-size:15px;">在线 A4 原图预览</strong>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <a id="preview-open-tab" class="btn btn-sm btn-sky" href="#" target="_blank" rel="noopener">新窗口打开</a>
           <a id="preview-dl-bw" class="btn btn-sm btn-ink" href="#" target="_blank" rel="noopener">通用黑白 PDF</a>
           <a id="preview-dl-color" class="btn btn-sm btn-sun" href="#" target="_blank" rel="noopener">通用彩色 PDF</a>
         </div>
       </div>
+      <div class="wechat-tip">手机/微信提示：双指可缩放查看；若微信内无法下载 PDF，请点右上角「⋯ → 在浏览器中打开」。</div>
       <iframe id="preview-iframe" class="preview-iframe" title="A4 活动包在线预览"></iframe>
     </div>
   </div>

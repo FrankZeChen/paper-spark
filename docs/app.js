@@ -153,6 +153,38 @@
           <path stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none" d="M16 64 L50 30 M28 52 L28 38 M38 42 L52 42" />
         </svg>`;
     }
+    if (type === "emotion") {
+      return `
+        <svg width="44" height="44" viewBox="0 0 80 80" aria-hidden="true">
+          <circle stroke="#1e293b" stroke-width="3.4" fill="#fde047" cx="40" cy="42" r="24" />
+          <path stroke="#1e293b" stroke-width="3.2" stroke-linecap="round" fill="none" d="M28 36 Q32 28 36 36 M44 36 Q48 28 52 36 M28 48 Q40 60 52 48" />
+          <polygon stroke="#1e293b" stroke-width="2" fill="#fb7185" points="40,6 43,13 50,14 44,19 46,26 40,22 34,26 36,19 30,14 37,13" />
+        </svg>`;
+    }
+    if (type === "footprint") {
+      return `
+        <svg width="44" height="44" viewBox="0 0 80 80" aria-hidden="true">
+          <circle stroke="#1e293b" stroke-width="3.4" fill="#86efac" cx="40" cy="46" r="20" />
+          <ellipse stroke="#1e293b" stroke-width="2.8" fill="#86efac" cx="22" cy="24" rx="6" ry="7.5" />
+          <ellipse stroke="#1e293b" stroke-width="2.8" fill="#86efac" cx="40" cy="18" rx="6.5" ry="7.5" />
+          <ellipse stroke="#1e293b" stroke-width="2.8" fill="#86efac" cx="58" cy="24" rx="6" ry="7.5" />
+        </svg>`;
+    }
+    if (type === "music") {
+      return `
+        <svg width="44" height="44" viewBox="0 0 80 80" aria-hidden="true">
+          <path stroke="#1e293b" stroke-width="3.4" stroke-linejoin="round" fill="#c084fc" d="M30 56 V20 L62 12 V48" />
+          <circle stroke="#1e293b" stroke-width="3.4" fill="#fde047" cx="22" cy="56" r="10" />
+          <circle stroke="#1e293b" stroke-width="3.4" fill="#38bdf8" cx="54" cy="48" r="10" />
+        </svg>`;
+    }
+    if (type === "shadow") {
+      return `
+        <svg width="44" height="44" viewBox="0 0 80 80" aria-hidden="true">
+          <path fill="#1e293b" d="M48 12 A28 28 0 1 0 60 60 A22 22 0 1 1 48 12 Z" />
+          <polygon fill="#fde047" stroke="#1e293b" stroke-width="2" points="30,36 33,43 40,44 34,48 36,55 30,51 24,55 26,48 20,44 27,43" />
+        </svg>`;
+    }
     return `
       <svg width="44" height="44" viewBox="0 0 100 80" aria-hidden="true">
         <path stroke="#1e293b" stroke-width="3.6" fill="#f43f5e" d="M12 56 V28 Q12 20 22 20 H60 L70 36 H82 Q89 36 89 44 V56 Q89 60 83 60 H18 Q12 60 12 56 Z" />

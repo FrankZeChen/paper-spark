@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperSpark Kit #09 — 情绪小精灵：色彩魔法图鉴</title>
+  <link rel="stylesheet" href="../../shared/print-base.css" />
+  <script src="../../shared/kit-runtime.js" defer></script>
+  <style>
+    :root {
+      --em-sky: #e0f2fe;
+      --em-sun: #fef9c3;
+      --em-coral: #ffe4e6;
+      --em-mint: #dcfce7;
+      --em-lav: #ede9fe;
+      --col-red: #fb7185;
+      --col-yellow: #fde047;
+      --col-blue: #60a5fa;
+      --col-orange: #fdba74;
+      --col-green: #4ade80;
+      --col-purple: #c084fc;
+    }
+
+    body.mode-bw {
+      --em-sky: #ffffff;
+      --em-sun: #ffffff;
+      --em-coral: #ffffff;
+      --em-mint: #ffffff;
+      --em-lav: #ffffff;
+      --col-red: #ffffff;
+      --col-yellow: #ffffff;
+      --col-blue: #ffffff;
+      --col-orange: #ffffff;
+      --col-green: #ffffff;
+      --col-purple: #ffffff;
+    }
+
+    .em-header {
+      height: 23mm;
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: var(--em-lav);
+      padding: 2mm 4mm;
+      margin-bottom: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+    body.mode-bw .em-header { background: #ffffff; }
+
+    .em-header h1 { margin: 0; font-size: 17.5pt; font-weight: 900; line-height: 1.15; }
+    .em-header p { margin: 0.8mm 0 0; font-size: 8.2pt; color: var(--ink-soft); font-weight: 600; }
+
+    .effort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9mm 3mm;
+      background: var(--em-sun);
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.mode-bw .effort-pill { background: #ffffff; }
+
+    .effort-dot {
+      width: 2.8mm;
+      height: 2.8mm;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 1.2px solid var(--ink);
+      display: inline-block;
+    }
+    body.mode-bw .effort-dot { background: #111827; }
+
+    /* Page 1 Top: Big Blank Sprite Face Stage */
+    .face-stage {
+      border: 2.2px solid var(--border);
+      border-radius: 4mm;
+      background: var(--em-sun);
+      padding: 3mm 4mm;
+      margin-bottom: 3.5mm;
+      height: 130mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    body.mode-bw .face-stage { background: #ffffff; }
+
+    .face-stage-title {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.2pt;
+      font-weight: 900;
+    }
+
+    .mood-pills {
+      display: flex;
+      gap: 2.5mm;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .mood-pill {
+      border: 1.6px solid var(--border);
+      border-radius: 999px;
+      padding: 0.8mm 4mm;
+      background: #ffffff;
+      font-size: 8.6pt;
+      font-weight: 800;
+    }
+
+    /* Page 1 Bottom: Primary Color Mixing Magic */
+    .mix-box {
+      border: 2px solid var(--border);
+      border-radius: 3.5mm;
+      background: #ffffff;
+      padding: 3mm 4mm;
+      height: 88mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .mix-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.2pt;
+      font-weight: 900;
+      border-bottom: 1.4px dashed var(--border-light);
+      padding-bottom: 1.4mm;
+    }
+
+    .mix-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3mm;
+      flex: 1;
+      align-items: center;
+      padding-top: 1.5mm;
+    }
+
+    .mix-card {
+      border: 1.8px dashed var(--border);
+      border-radius: 3mm;
+      padding: 2.5mm 2mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5mm;
+      background: var(--em-sky);
+    }
+    body.mode-bw .mix-card { background: #ffffff; }
+
+    .mix-formula {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4mm;
+      font-size: 11pt;
+      font-weight: 900;
+    }
+
+    .dot-swatch {
+      width: 11.5mm;
+      height: 11.5mm;
+      border-radius: 50%;
+      border: 2.2px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7.5pt;
+      font-weight: 900;
+    }
+
+    .mix-tip {
+      font-size: 7.6pt;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .em-sign {
+      height: 12mm;
+      margin-top: 3mm;
+      border: 1.8px solid var(--border);
+      border-radius: 2.8mm;
+      background: var(--em-mint);
+      padding: 1.2mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    body.mode-bw .em-sign { background: #ffffff; }
+
+    .sign-blank {
+      display: inline-block;
+      min-width: 26mm;
+      border-bottom: 1.5px solid var(--border);
+      text-align: center;
+      height: 4.3mm;
+      line-height: 4.3mm;
+      vertical-align: bottom;
+    }
+
+    /* Page 2: 12 Expression Tiles + 4 Pocket Collectible Cards */
+    .p2-bar {
+      border: 1.6px solid var(--border);
+      border-radius: 2.2mm;
+      background: var(--em-sun);
+      padding: 1.2mm 3mm;
+      margin: 2.2mm 0 1.8mm;
+      font-size: 9pt;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    body.mode-bw .p2-bar { background: #f8fafc; }
+
+    .expr-grid {
+      width: 186mm;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 36mm);
+      border: 1.8px dashed var(--cut-color);
+      flex-shrink: 0;
+    }
+
+    .expr-tile {
+      border: 1.5px dashed var(--cut-color);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2mm;
+    }
+
+    .expr-tile span {
+      font-size: 7.8pt;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .pocket-grid {
+      width: 186mm;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 46mm);
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+
+    .pocket-card {
+      border: 2px dashed var(--cut-color);
+      border-radius: 3mm;
+      background: #ffffff;
+      padding: 2mm 3mm;
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+    }
+    .pocket-card.p1 { background: var(--em-sun); }
+    .pocket-card.p2 { background: var(--em-coral); }
+    .pocket-card.p3 { background: var(--em-sky); }
+    .pocket-card.p4 { background: var(--em-mint); }
+    body.mode-bw .pocket-card { background: #ffffff; }
+
+    .pocket-info h4 { margin: 0 0 1mm; font-size: 10pt; font-weight: 900; }
+    .pocket-info p { margin: 0; font-size: 7.7pt; color: var(--ink-soft); line-height: 1.4; }
+  </style>
+</head>
+<body class="mode-bw">
+  <div class="preview-bar">
+    <span class="brand">PaperSpark 纸间火花 · Kit #09 预览</span>
+    <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
+    <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (2页)</button>
+  </div>
+
+  <main class="pages">
+    <!-- ============================================================
+         PAGE 1 — 大号心情精灵换脸舞台 + 三原色混色魔法
+         ============================================================ -->
+    <section class="sheet" id="page-1">
+      <div class="em-header">
+        <div>
+          <h1 data-child-slot="prefix" data-default="情绪小精灵：色彩魔法图鉴" data-template="{name}的情绪魔法图鉴">情绪小精灵：色彩魔法图鉴</h1>
+          <p>剪下第 2 页的眼睛和嘴巴自由拼表情，再用红黄蓝三支彩笔玩出神奇混色！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>只剪直线 · 4–6岁</span>
+      </div>
+
+      <!-- Big Sprite Face Canvas -->
+      <div class="face-stage">
+        <div class="face-stage-title">
+          <span>① 今天小精灵的心情是什么？（把第 2 页的眼睛和嘴巴放上来！）</span>
+          <span style="font-size:8pt;color:var(--muted);font-weight:700;">也可以直接画上去</span>
+        </div>
+
+        <svg width="390" height="310" viewBox="0 0 390 310" aria-label="空白情绪小精灵大脸盘">
+          <!-- Cute little star antenna -->
+          <line stroke="var(--ink)" stroke-width="4" stroke-linecap="round" x1="195" y1="54" x2="195" y2="26" />
+          <polygon stroke="var(--ink)" stroke-width="3.2" stroke-linejoin="round" fill="var(--col-yellow)" points="195,8 201,20 214,22 204,31 207,44 195,37 183,44 186,31 176,22 189,20" />
+          <!-- Fluffy side ears / wings -->
+          <ellipse stroke="var(--ink)" stroke-width="4" fill="var(--em-coral)" cx="68" cy="170" rx="34" ry="48" transform="rotate(-14 68 170)" />
+          <ellipse stroke="var(--ink)" stroke-width="4" fill="var(--em-coral)" cx="322" cy="170" rx="34" ry="48" transform="rotate(14 322 170)" />
+          <!-- Main big sprite face -->
+          <ellipse stroke="var(--ink)" stroke-width="4.5" fill="#ffffff" cx="195" cy="176" rx="128" ry="114" />
+          <!-- Subtle placement guide boxes for eyes and mouth -->
+          <rect stroke="var(--border-light)" stroke-width="2" stroke-dasharray="6 5" fill="none" x="108" y="122" width="174" height="50" rx="14" />
+          <text x="195" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="var(--border-light)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">摆一对眼睛</text>
+          <rect stroke="var(--border-light)" stroke-width="2" stroke-dasharray="6 5" fill="none" x="132" y="196" width="126" height="54" rx="14" />
+          <text x="195" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="var(--border-light)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">摆一张嘴巴</text>
+        </svg>
+
+        <div class="mood-pills">
+          <span class="mood-pill">开心（阳光黄）</span>
+          <span class="mood-pill">生气（火焰红）</span>
+          <span class="mood-pill">平静（海洋蓝）</span>
+          <span class="mood-pill">惊喜（魔法紫）</span>
+        </div>
+      </div>
+
+      <!-- Primary Color Mixing Magic -->
+      <div class="mix-box">
+        <div class="mix-title">
+          <span>② 三原色混色魔法（用蜡笔叠涂试试看！）</span>
+          <span style="font-size:7.8pt;color:var(--muted);font-weight:700;">先涂第一种颜色，再轻轻叠上第二种</span>
+        </div>
+
+        <div class="mix-row">
+          <div class="mix-card">
+            <div class="mix-formula">
+              <span class="dot-swatch" style="background:var(--col-red);">红</span>
+              <span>+</span>
+              <span class="dot-swatch" style="background:var(--col-yellow);">黄</span>
+              <span>=</span>
+              <span class="dot-swatch" style="background:var(--col-orange);">橙</span>
+            </div>
+            <div class="mix-tip">温暖像橘子和夕阳！<br />（情绪：充满活力）</div>
+          </div>
+
+          <div class="mix-card">
+            <div class="mix-formula">
+              <span class="dot-swatch" style="background:var(--col-yellow);">黄</span>
+              <span>+</span>
+              <span class="dot-swatch" style="background:var(--col-blue);">蓝</span>
+              <span>=</span>
+              <span class="dot-swatch" style="background:var(--col-green);">绿</span>
+            </div>
+            <div class="mix-tip">清新像草地和小树！<br />（情绪：放松安心）</div>
+          </div>
+
+          <div class="mix-card">
+            <div class="mix-formula">
+              <span class="dot-swatch" style="background:var(--col-blue);">蓝</span>
+              <span>+</span>
+              <span class="dot-swatch" style="background:var(--col-red);">红</span>
+              <span>=</span>
+              <span class="dot-swatch" style="background:var(--col-purple);">紫</span>
+            </div>
+            <div class="mix-tip">神秘像星空和葡萄！<br />（情绪：奇思妙想）</div>
+          </div>
+        </div>
+
+        <div style="font-size:7.9pt;color:var(--ink-soft);text-align:center;">
+          <strong>家长引导话术：</strong>“每一种情绪都是好朋友！生气的时候像小火龙一样呼一口气，就会慢慢变成温柔的蓝绿色。”
+        </div>
+      </div>
+
+      <div class="em-sign">
+        <span>今天我的心情是：____________</span>
+        <span>小小情绪魔法师：<span class="sign-blank" data-child-slot="line" data-default=""></span></span>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #09 情绪小精灵：色彩魔法图鉴</span>
+        <span>情绪换脸 &amp; 混色实验 · 第 1 / 2 页 · 办公室 A4 打印友好</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — 12 块大直线表情零件 + 4 张口袋小精灵收集卡
+         ============================================================ -->
+    <section class="sheet" id="page-2">
+      <div class="em-header" style="height:20mm;background:var(--em-sky);">
+        <div>
+          <h1 style="font-size:15.5pt;">沿大直线虚线剪开：表情零件 &amp; 口袋图鉴卡</h1>
+          <p>6 对眼睛 + 6 张嘴巴，能组合出 36 种完全不一样的小精灵表情！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>第 2 页 · 剪纸卡</span>
+      </div>
+
+      <div class="p2-bar">
+        <span>① 表情拼拼乐零件（12 块 · 纯直线好剪）</span>
+        <span style="font-size:7.6pt;color:var(--muted);font-weight:600;">玩完装小信封，随时换心情！</span>
+      </div>
+
+      <div class="expr-grid">
+        <!-- Row 1: Eyes 1-4 -->
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <path stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none" d="M12 26 Q24 8 36 26 M54 26 Q66 8 78 26" />
+          </svg>
+          <span>弯弯笑眼</span>
+        </div>
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <circle fill="var(--ink)" cx="24" cy="20" r="8" />
+            <circle fill="#ffffff" cx="27" cy="17" r="2.6" />
+            <circle fill="var(--ink)" cx="66" cy="20" r="8" />
+            <circle fill="#ffffff" cx="69" cy="17" r="2.6" />
+          </svg>
+          <span>圆圆亮眼</span>
+        </div>
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <line stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round" x1="12" y1="10" x2="36" y2="18" />
+            <line stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round" x1="78" y1="10" x2="54" y2="18" />
+            <circle fill="var(--ink)" cx="24" cy="26" r="6" />
+            <circle fill="var(--ink)" cx="66" cy="26" r="6" />
+          </svg>
+          <span>生气皱眉</span>
+        </div>
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <path stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round" fill="none" d="M12 20 Q24 32 36 20 M54 20 Q66 32 78 20" />
+          </svg>
+          <span>困困睡眼</span>
+        </div>
+
+        <!-- Row 2: Eyes 5-6 + Mouths 1-2 -->
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <polygon stroke="var(--ink)" stroke-width="2.6" fill="var(--col-yellow)" points="24,6 28,16 38,17 30,24 33,34 24,28 15,34 18,24 10,17 20,16" />
+            <polygon stroke="var(--ink)" stroke-width="2.6" fill="var(--col-yellow)" points="66,6 70,16 80,17 72,24 75,34 66,28 57,34 60,24 52,17 62,16" />
+          </svg>
+          <span>星星惊喜眼</span>
+        </div>
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <path stroke="var(--ink)" stroke-width="2.6" fill="var(--col-red)" d="M24 33 C12 25 10 15 16 10 C21 7 24 12 24 14 C24 12 27 7 32 10 C38 15 36 25 24 33 Z" />
+            <path stroke="var(--ink)" stroke-width="2.6" fill="var(--col-red)" d="M66 33 C54 25 52 15 58 10 C63 7 66 12 66 14 C66 12 69 7 74 10 C80 15 78 25 66 33 Z" />
+          </svg>
+          <span>爱心喜欢眼</span>
+        </div>
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <path stroke="var(--ink)" stroke-width="3.6" fill="var(--col-red)" d="M20 12 Q45 40 70 12 Z" />
+          </svg>
+          <span>哈哈大笑</span>
+        </div>
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <path stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none" d="M20 16 Q45 34 70 16" />
+          </svg>
+          <span>温柔微笑</span>
+        </div>
+
+        <!-- Row 3: Mouths 3-6 -->
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <circle stroke="var(--ink)" stroke-width="3.8" fill="var(--em-coral)" cx="45" cy="20" r="12" />
+          </svg>
+          <span>哇！惊喜</span>
+        </div>
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <path stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none" d="M22 28 Q45 10 68 28" />
+          </svg>
+          <span>委屈撇嘴</span>
+        </div>
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <path stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none" d="M18 22 Q28 12 38 22 T58 22 T74 22" />
+          </svg>
+          <span>紧张波浪嘴</span>
+        </div>
+        <div class="expr-tile">
+          <svg width="86" height="38" viewBox="0 0 90 40">
+            <path stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round" fill="none" d="M22 18 Q34 28 45 18 Q56 28 68 18" />
+          </svg>
+          <span>小猫偷笑</span>
+        </div>
+      </div>
+
+      <div class="p2-bar">
+        <span>② 口袋小精灵收集图鉴（剪下 4 张，当情绪小卡片！）</span>
+        <span style="font-size:7.6pt;color:var(--muted);font-weight:600;">背面可打孔穿绳做成小挂卡</span>
+      </div>
+
+      <div class="pocket-grid">
+        <div class="pocket-card p1">
+          <svg width="64" height="64" viewBox="0 0 70 70" style="flex-shrink:0;">
+            <circle stroke="var(--ink)" stroke-width="3" fill="#ffffff" cx="35" cy="37" r="24" />
+            <path stroke="var(--ink)" stroke-width="2.8" fill="none" stroke-linecap="round" d="M24 32 Q28 24 32 32 M38 32 Q42 24 46 32 M25 43 Q35 53 45 43" />
+          </svg>
+          <div class="pocket-info">
+            <h4>开心小精灵 · 暖暖</h4>
+            <p>颜色：阳光黄<br />魔法：笑声会让房间亮起来！</p>
+          </div>
+        </div>
+
+        <div class="pocket-card p2">
+          <svg width="64" height="64" viewBox="0 0 70 70" style="flex-shrink:0;">
+            <circle stroke="var(--ink)" stroke-width="3" fill="#ffffff" cx="35" cy="37" r="24" />
+            <path stroke="var(--ink)" stroke-width="2.8" fill="none" stroke-linecap="round" d="M22 26 L32 30 M48 26 L38 30 M26 48 Q35 40 44 48" />
+            <circle fill="var(--ink)" cx="27" cy="34" r="2.8" />
+            <circle fill="var(--ink)" cx="43" cy="34" r="2.8" />
+          </svg>
+          <div class="pocket-info">
+            <h4>勇敢小精灵 · 呼呼</h4>
+            <p>颜色：火焰红<br />魔法：深呼吸三下，火气变勇气！</p>
+          </div>
+        </div>
+
+        <div class="pocket-card p3">
+          <svg width="64" height="64" viewBox="0 0 70 70" style="flex-shrink:0;">
+            <circle stroke="var(--ink)" stroke-width="3" fill="#ffffff" cx="35" cy="37" r="24" />
+            <path stroke="var(--ink)" stroke-width="2.8" fill="none" stroke-linecap="round" d="M23 34 Q28 38 33 34 M37 34 Q42 38 47 34 M27 46 Q35 50 43 46" />
+          </svg>
+          <div class="pocket-info">
+            <h4>平静小精灵 · 泡泡</h4>
+            <p>颜色：海洋蓝<br />魔法：闭上眼睛听 5 秒钟呼吸。</p>
+          </div>
+        </div>
+
+        <div class="pocket-card p4">
+          <svg width="64" height="64" viewBox="0 0 70 70" style="flex-shrink:0;">
+            <circle stroke="var(--ink)" stroke-width="3" stroke-dasharray="5 4" fill="#ffffff" cx="35" cy="37" r="24" />
+            <text x="35" y="43" text-anchor="middle" font-size="18" font-weight="900" fill="var(--muted)">?</text>
+          </svg>
+          <div class="pocket-info">
+            <h4>我的专属小精灵</h4>
+            <p>名字：__________<br />画上你的颜色和超能力吧！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #09 情绪小精灵：色彩魔法图鉴</span>
+        <span>表情零件 &amp; 口袋图鉴 · 第 2 / 2 页 · CC BY-SA 4.0 开源免费</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
