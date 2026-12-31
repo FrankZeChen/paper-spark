@@ -15,20 +15,24 @@
       --sh-stri: #ddd6fe;
       --sh-circ: #fed7aa;
       --sh-scirc: #fef08a;
+      --pz-fill: #f1f5f9;
+      --pz-inner: #ffffff;
     }
 
     body.mode-bw {
-      --sh-sq: #ffffff;
+      --sh-sq: #f8fafc;
       --sh-rect: #ffffff;
-      --sh-srect: #ffffff;
-      --sh-tri: #ffffff;
-      --sh-stri: #ffffff;
+      --sh-srect: #f1f5f9;
+      --sh-tri: #f8fafc;
+      --sh-stri: #f1f5f9;
       --sh-circ: #ffffff;
-      --sh-scirc: #ffffff;
+      --sh-scirc: #f8fafc;
+      --pz-fill: #f8fafc;
+      --pz-inner: #ffffff;
     }
 
     .geo-header {
-      height: 23mm;
+      height: 21mm;
       border: 2px solid var(--border);
       border-radius: 3.5mm;
       background: var(--fill-sun);
@@ -42,8 +46,8 @@
     }
     body.mode-bw .geo-header { background: #ffffff; }
 
-    .geo-header h1 { margin: 0; font-size: 17.5pt; font-weight: 900; line-height: 1.15; }
-    .geo-header p { margin: 0.8mm 0 0; font-size: 8.2pt; color: var(--ink-soft); font-weight: 600; }
+    .geo-header h1 { margin: 0; font-size: 16.5pt; font-weight: 900; line-height: 1.15; }
+    .geo-header p { margin: 0.8mm 0 0; font-size: 8pt; color: var(--ink-soft); font-weight: 600; }
 
     .effort-pill {
       display: inline-flex;
@@ -53,7 +57,7 @@
       border-radius: 999px;
       padding: 0.9mm 3mm;
       background: var(--fill-sky);
-      font-size: 8.2pt;
+      font-size: 8pt;
       font-weight: 800;
       white-space: nowrap;
       flex-shrink: 0;
@@ -70,14 +74,14 @@
     }
     body.mode-bw .effort-dot { background: #111827; }
 
-    /* Page 1: 2x2 Silhouette Puzzle Cards */
+    /* Page 1: 2x2 1:1 Silhouette Puzzle Cards */
     .puzzle-grid {
       width: 186mm;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(2, 90.5mm);
-      grid-template-rows: repeat(2, 108mm);
-      gap: 5mm;
+      grid-template-columns: repeat(2, 91mm);
+      grid-template-rows: repeat(2, 109mm);
+      gap: 4mm;
       flex-shrink: 0;
     }
 
@@ -85,7 +89,7 @@
       border: 2.2px solid var(--border);
       border-radius: 3.5mm;
       background: #ffffff;
-      padding: 2.4mm 3mm;
+      padding: 2mm 2.5mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -96,9 +100,10 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1.4px dashed var(--border-light);
-      padding-bottom: 1.2mm;
-      font-size: 9.6pt;
+      padding-bottom: 1mm;
+      font-size: 9.2pt;
       font-weight: 900;
+      flex-shrink: 0;
     }
 
     .pz-body {
@@ -106,17 +111,26 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 0;
+    }
+
+    .pz-body svg {
+      width: 84mm;
+      height: 90mm;
+      display: block;
     }
 
     .pz-foot {
       text-align: center;
-      font-size: 7.4pt;
+      font-size: 7pt;
       font-weight: 700;
       color: var(--muted);
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .geo-foot {
-      height: 13mm;
+      height: 12.5mm;
       margin-top: 3mm;
       border: 1.8px dashed var(--border);
       border-radius: 2.8mm;
@@ -125,7 +139,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 8.3pt;
+      font-size: 8pt;
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -141,7 +155,7 @@
       vertical-align: bottom;
     }
 
-    /* Page 2: Cut-out Shapes Sheet */
+    /* Page 2: 1:1 Cut-out Shapes Sheet */
     .shapes-board {
       width: 186mm;
       height: 214mm;
@@ -151,6 +165,15 @@
       background: #ffffff;
       position: relative;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shapes-board svg {
+      width: 186mm;
+      height: 214mm;
+      display: block;
     }
 
     .creative-box {
@@ -164,11 +187,77 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 8.8pt;
+      font-size: 8.6pt;
       font-weight: 800;
       flex-shrink: 0;
     }
     body.mode-bw .creative-box { background: #ffffff; }
+
+    /* Page 3: 2x3 Creative Reference Examples */
+    .examples-grid {
+      width: 186mm;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 91mm);
+      grid-template-rows: repeat(3, 73mm);
+      gap: 4mm;
+      flex-shrink: 0;
+    }
+
+    .example-card {
+      border: 2.2px solid var(--border);
+      border-radius: 3.5mm;
+      background: #ffffff;
+      padding: 1.8mm 2.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.3px dashed var(--border-light);
+      padding-bottom: 1mm;
+      font-size: 9pt;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .ex-tag {
+      font-size: 6.8pt;
+      font-weight: 800;
+      color: var(--ink-soft);
+      background: var(--fill-sun);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3mm 2mm;
+    }
+    body.mode-bw .ex-tag { background: #ffffff; }
+
+    .ex-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .ex-body svg {
+      width: 84mm;
+      height: 54.6mm;
+      display: block;
+    }
+
+    .ex-foot {
+      text-align: center;
+      font-size: 6.8pt;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body class="mode-bw">
@@ -176,96 +265,121 @@
     <span class="brand">PaperSpark 纸间火花 · Kit #07 预览</span>
     <button id="btn-bw" class="active" onclick="setMode('bw')">黑白涂色版</button>
     <button id="btn-color" onclick="setMode('color')">彩色打印版</button>
-    <button class="print-btn" onclick="window.print()">直接打印 A4 (2页)</button>
+    <button class="print-btn" onclick="window.print()">直接打印 A4 (3页)</button>
   </div>
 
   <main class="pages">
     <!-- ============================================================
-         PAGE 1 — 4 张影子轮廓拼图底板
+         PAGE 1 — 4 张 1:1 原大影子轮廓拼图底板（1 SVG 单位 = 1.000 mm）
          ============================================================ -->
     <section class="sheet" id="page-1">
       <div class="geo-header">
         <div>
           <h1 data-child-slot="prefix" data-default="几何变变变" data-template="{name}的几何魔法板">几何变变变</h1>
-          <p>剪下第 2 页的 9 个基础几何块，按影子轮廓拼出城堡、火箭、小猫和小船，再自由发明新图形！</p>
+          <p>严格 1:1 等比！剪下第 2 页的 9 个几何块直接放上去严丝合缝，打印时请选「实际大小 100%」。</p>
         </div>
         <span class="effort-pill"><span class="effort-dot"></span>直线剪纸 · 4–6岁</span>
       </div>
 
       <div class="puzzle-grid">
-        <!-- Puzzle 1: Castle -->
+        <!-- Puzzle 1: Castle (LTRI-1 + SQ + SRECT) -->
         <div class="puzzle-card">
           <div class="pz-head"><span>1. 小城堡</span><span>入门 ★</span></div>
           <div class="pz-body">
-            <svg width="240" height="240" viewBox="0 0 240 240">
-              <!-- Outer silhouette fill -->
-              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" points="120,30 198,108 42,108" />
-              <rect fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" x="58" y="108" width="124" height="106" />
-              <rect fill="#ffffff" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="5 4" x="98" y="156" width="44" height="58" />
-              <text x="120" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
-              <text x="120" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大正方形</text>
-              <text x="120" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小长方</text>
+            <svg width="84mm" height="90mm" viewBox="0 0 84 90" data-puzzle="castle">
+              <!-- LTRI-1: 27x27x38.18, h=19.09, flush on top of SQ (y=36) -->
+              <polygon data-piece="LTRI" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" points="42,16.91 61.09,36 22.91,36" />
+              <!-- SQ: 38x38 -->
+              <rect data-piece="SQ" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" x="23" y="36" width="38" height="38" />
+              <!-- SRECT: 14x22 upright door -->
+              <rect data-piece="SRECT" fill="var(--pz-inner)" stroke="var(--ink)" stroke-width="0.65" stroke-dasharray="1.6 1.2" x="35" y="52" width="14" height="22" />
+              <text x="42" y="31.5" text-anchor="middle" font-size="3.6" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
+              <text x="42" y="46" text-anchor="middle" font-size="3.8" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大正方形</text>
+              <text x="42" y="64.5" text-anchor="middle" font-size="3.2" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小长方</text>
+              <!-- Decorative ground line -->
+              <line stroke="var(--ink)" stroke-width="0.55" stroke-linecap="round" x1="12" y1="74" x2="72" y2="74" />
             </svg>
           </div>
-          <div class="pz-foot">用到：1 个大三角 + 1 个大正方形 + 1 个小长方形</div>
+          <div class="pz-foot">用到：大三角 + 大正方形 + 小长方形</div>
         </div>
 
-        <!-- Puzzle 2: Rocket -->
+        <!-- Puzzle 2: Rocket (LTRI-1 + SQ + SCIRC + STRI-1 + STRI-2 + SRECT) -->
         <div class="puzzle-card">
           <div class="pz-head"><span>2. 小火箭</span><span>入门 ★</span></div>
           <div class="pz-body">
-            <svg width="240" height="240" viewBox="0 0 240 240">
-              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" points="120,18 162,76 78,76" />
-              <rect fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" x="78" y="76" width="84" height="122" />
-              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="6 4" points="78,150 40,198 78,198" />
-              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="6 4" points="162,150 200,198 162,198" />
-              <circle fill="#ffffff" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="5 4" cx="120" cy="118" r="20" />
-              <text x="120" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
-              <text x="120" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方形</text>
-              <text x="120" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆</text>
+            <svg width="84mm" height="90mm" viewBox="0 0 84 90" data-puzzle="rocket">
+              <!-- LTRI-1 nose cone -->
+              <polygon data-piece="LTRI" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" points="42,7.91 61.09,27 22.91,27" />
+              <!-- SQ body: 38x38 -->
+              <rect data-piece="SQ" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" x="23" y="27" width="38" height="38" />
+              <!-- SCIRC porthole window: r=14 -->
+              <circle data-piece="SCIRC" fill="var(--pz-inner)" stroke="var(--ink)" stroke-width="0.65" stroke-dasharray="1.6 1.2" cx="42" cy="46" r="14" />
+              <!-- STRI-1 left fin: 14x14 -->
+              <polygon data-piece="STRI" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" points="23,51 23,65 9,65" />
+              <!-- STRI-2 right fin: 14x14 -->
+              <polygon data-piece="STRI" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" points="61,51 61,65 75,65" />
+              <!-- SRECT thruster: 22x14 -->
+              <rect data-piece="SRECT" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" x="31" y="65" width="22" height="14" />
+              <!-- Labels -->
+              <text x="42" y="22.5" text-anchor="middle" font-size="3.4" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
+              <text x="42" y="47.2" text-anchor="middle" font-size="3.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆形</text>
+              <text x="42" y="73.2" text-anchor="middle" font-size="3.2" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小长方</text>
+              <!-- Exhaust lines (decorative) -->
+              <g stroke="var(--muted)" stroke-width="0.6" stroke-dasharray="1.4 1.2" stroke-linecap="round">
+                <line x1="36" y1="81" x2="34" y2="87" />
+                <line x1="42" y1="81.5" x2="42" y2="88" />
+                <line x1="48" y1="81" x2="50" y2="87" />
+              </g>
             </svg>
           </div>
-          <div class="pz-foot">用到：大长方 + 大三角 + 2 小三角 + 1 小圆</div>
+          <div class="pz-foot">用到：大三角 + 大正方形 + 小圆形 + 2 小三角 + 小长方</div>
         </div>
 
-        <!-- Puzzle 3: Cat -->
+        <!-- Puzzle 3: Cat (STRI-1 + STRI-2 + SCIRC + LCIRC) -->
         <div class="puzzle-card">
           <div class="pz-head"><span>3. 几何小猫</span><span>进阶 ★★</span></div>
           <div class="pz-body">
-            <svg width="240" height="240" viewBox="0 0 240 240">
-              <!-- Ears -->
-              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="6 4" points="86,32 76,72 108,58" />
-              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="6 4" points="154,32 164,72 132,58" />
-              <!-- Head small circle -->
-              <circle fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" cx="120" cy="84" r="36" />
-              <!-- Body big circle -->
-              <circle fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" cx="120" cy="166" r="52" />
-              <text x="120" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆形</text>
-              <text x="120" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大圆形</text>
-              <path stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" d="M168 188 Q206 184 202 150" />
+            <svg width="84mm" height="90mm" viewBox="0 0 84 90" data-puzzle="cat">
+              <!-- STRI-1 left ear: 14x14 (placed under head) -->
+              <polygon data-piece="STRI" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.65" stroke-dasharray="1.8 1.3" points="27.5,14.5 41.5,14.5 27.5,28.5" />
+              <!-- STRI-2 right ear: 14x14 (placed under head) -->
+              <polygon data-piece="STRI" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.65" stroke-dasharray="1.8 1.3" points="56.5,14.5 42.5,14.5 56.5,28.5" />
+              <!-- SCIRC head: r=14 -->
+              <circle data-piece="SCIRC" fill="var(--pz-inner)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" cx="42" cy="29" r="14" />
+              <!-- LCIRC body: r=21 (tangent to head at y=43) -->
+              <circle data-piece="LCIRC" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" cx="42" cy="64" r="21" />
+              <text x="42" y="30.2" text-anchor="middle" font-size="3.6" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆形</text>
+              <text x="42" y="65.2" text-anchor="middle" font-size="3.9" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大圆形</text>
+              <text x="31.5" y="12.2" text-anchor="middle" font-size="2.9" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小三角</text>
+              <text x="52.5" y="12.2" text-anchor="middle" font-size="2.9" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小三角</text>
+              <!-- Decorative tail -->
+              <path stroke="var(--ink)" stroke-width="1" fill="none" stroke-linecap="round" d="M63 72 Q77 70 76 54" />
             </svg>
           </div>
-          <div class="pz-foot">用到：大圆形 + 小圆形 + 2 小三角（再画上眼睛！）</div>
+          <div class="pz-foot">用到：2 小三角（放底下）+ 小圆形 + 大圆形</div>
         </div>
 
-        <!-- Puzzle 4: Sailboat -->
+        <!-- Puzzle 4: Sailboat (SCIRC + LTRI-1 + LTRI-2 + LRECT) -->
         <div class="puzzle-card">
           <div class="pz-head"><span>4. 扬帆小船</span><span>挑战 ★★★</span></div>
           <div class="pz-body">
-            <svg width="240" height="240" viewBox="0 0 240 240">
-              <!-- Sun -->
-              <circle fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="5 4" cx="188" cy="48" r="24" />
-              <text x="188" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆</text>
-              <!-- Mast -->
-              <line stroke="var(--ink)" stroke-width="4" stroke-linecap="round" x1="116" y1="42" x2="116" y2="152" />
-              <!-- Two big sails -->
-              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" points="116,46 116,144 46,144" />
-              <polygon fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" points="122,68 122,144 176,144" />
-              <!-- Hull big rect -->
-              <rect fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="7 5" x="48" y="152" width="144" height="50" rx="6" />
-              <text x="120" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方形</text>
-              <!-- Waves -->
-              <path stroke="var(--ink)" stroke-width="2.2" fill="none" d="M24 214 Q44 206 64 214 T104 214 T144 214 T184 214 T218 214" />
+            <svg width="84mm" height="90mm" viewBox="0 0 84 90" data-puzzle="sailboat">
+              <!-- SCIRC sun: r=14 -->
+              <circle data-piece="SCIRC" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" cx="67" cy="17" r="14" />
+              <text x="67" y="18.2" text-anchor="middle" font-size="3.4" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆形</text>
+              <!-- Mast (decorative) -->
+              <line stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" x1="42" y1="28" x2="42" y2="61" />
+              <!-- LTRI-1 left sail: 27x27 -->
+              <polygon data-piece="LTRI" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" points="41,32 41,59 14,59" />
+              <!-- LTRI-2 right sail: 27x27 -->
+              <polygon data-piece="LTRI" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" points="43,32 43,59 70,59" />
+              <!-- LRECT hull: 58x20 -->
+              <rect data-piece="LRECT" fill="var(--pz-fill)" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="2 1.4" x="13" y="61" width="58" height="20" rx="1" />
+              <text x="32.5" y="54.2" text-anchor="middle" font-size="3.2" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
+              <text x="51.5" y="54.2" text-anchor="middle" font-size="3.2" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
+              <text x="42" y="72.2" text-anchor="middle" font-size="3.8" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方形</text>
+              <!-- Waves (decorative) -->
+              <path stroke="var(--ink)" stroke-width="0.7" fill="none" stroke-linecap="round" d="M6 85 Q13 82.5 20 85 T34 85 T48 85 T62 85 T78 85" />
             </svg>
           </div>
           <div class="pz-foot">用到：2 个大三角 + 大长方形 + 小圆形太阳</div>
@@ -279,64 +393,299 @@
 
       <div class="sheet-footer">
         <span class="ft-left">PaperSpark 纸间火花 · Kit #07 几何变变变</span>
-        <span>影子轮廓拼图底板 · 第 1 / 2 页 · 蒙氏错误控制</span>
+        <span>1:1 影子轮廓拼图底板 · 第 1 / 3 页 · 蒙氏错误控制</span>
       </div>
     </section>
 
     <!-- ============================================================
-         PAGE 2 — 9 个超大号基础几何魔法块（剪下反复玩！）
+         PAGE 2 — 9 个 1:1 原大基础几何魔法块（1 SVG 单位 = 1.000 mm）
          ============================================================ -->
     <section class="sheet" id="page-2">
       <div class="geo-header" style="background:var(--fill-sky);">
         <div>
-          <h1 style="font-size:16pt;">先涂色，再沿粗虚线剪下 9 个几何魔法块！</h1>
-          <p>建议用稍厚一点的 A4 纸，玩完装进小信封就能反复摆拼！</p>
+          <h1 style="font-size:15.5pt;">先涂色，再沿粗虚线剪下 9 个 1:1 几何魔法块！</h1>
+          <p>建议用稍厚一点的 A4 纸，打印选「实际大小 100%」，玩完装小信封反复摆拼！</p>
         </div>
         <span class="effort-pill"><span class="effort-dot"></span>第 2 页 · 剪纸配件</span>
       </div>
 
       <div class="shapes-board">
-        <svg width="100%" height="100%" viewBox="0 0 700 806" aria-label="9 个超大号基础几何块">
-          <!-- Row 1: Big Square + Big Rect -->
-          <rect stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-sq)" x="38" y="34" width="176" height="176" rx="4" />
-          <text x="126" y="128" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大正方形</text>
+        <svg width="186mm" height="214mm" viewBox="0 0 186 214" data-canonical="true" aria-label="9 个 1:1 原大基础几何块">
+          <!-- Row 1: SQ (38x38), LRECT (58x20), SRECT (22x14) -->
+          <rect data-piece="SQ" stroke="var(--ink)" stroke-width="1.05" stroke-dasharray="2.8 1.8" fill="var(--sh-sq)" x="14" y="10" width="38" height="38" rx="0.8" />
+          <text x="33" y="30.6" text-anchor="middle" font-size="5.2" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大正方形</text>
+          <text x="33" y="36.2" text-anchor="middle" font-size="3.2" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">38 × 38 mm</text>
 
-          <rect stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-rect)" x="262" y="54" width="398" height="136" rx="4" />
-          <text x="461" y="128" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方形</text>
+          <rect data-piece="LRECT" stroke="var(--ink)" stroke-width="1.05" stroke-dasharray="2.8 1.8" fill="var(--sh-rect)" x="70" y="19" width="58" height="20" rx="1" />
+          <text x="99" y="29.4" text-anchor="middle" font-size="5.2" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方形</text>
+          <text x="99" y="34.8" text-anchor="middle" font-size="3.1" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">58 × 20 mm</text>
 
-          <!-- Row 2: 2 Big Triangles -->
-          <polygon stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round" fill="var(--sh-tri)" points="190,256 322,442 58,442" />
-          <text x="190" y="396" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角形 1</text>
+          <rect data-piece="SRECT" stroke="var(--ink)" stroke-width="1.05" stroke-dasharray="2.8 1.8" fill="var(--sh-srect)" x="146" y="22" width="22" height="14" rx="0.8" />
+          <text x="157" y="30.3" text-anchor="middle" font-size="4" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小长方</text>
+          <text x="157" y="42" text-anchor="middle" font-size="3" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">22 × 14 mm</text>
 
-          <polygon stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round" fill="var(--sh-tri)" points="512,256 644,442 380,442" />
-          <text x="512" y="396" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角形 2</text>
+          <!-- Row 2: 2 Big Right-Isosceles Triangles (legs 27, 27, hyp 38.18, h 19.09) -->
+          <polygon data-piece="LTRI" stroke="var(--ink)" stroke-width="1.05" stroke-dasharray="2.8 1.8" stroke-linejoin="round" fill="var(--sh-tri)" points="48,66 67.09,85.09 28.91,85.09" />
+          <path d="M46.2,67.8 L48,69.6 L49.8,67.8" fill="none" stroke="var(--ink-soft)" stroke-width="0.45" />
+          <text x="48" y="81.6" text-anchor="middle" font-size="3.8" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角形 1</text>
+          <text x="48" y="91.5" text-anchor="middle" font-size="3.1" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">等腰直角 27 × 27 mm</text>
 
-          <!-- Row 3: Big Circle + Small Circle + Small Rect -->
-          <circle stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-circ)" cx="146" cy="566" r="90" />
-          <text x="146" y="572" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大圆形</text>
+          <polygon data-piece="LTRI" stroke="var(--ink)" stroke-width="1.05" stroke-dasharray="2.8 1.8" stroke-linejoin="round" fill="var(--sh-tri)" points="134,66 153.09,85.09 114.91,85.09" />
+          <path d="M132.2,67.8 L134,69.6 L135.8,67.8" fill="none" stroke="var(--ink-soft)" stroke-width="0.45" />
+          <text x="134" y="81.6" text-anchor="middle" font-size="3.8" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角形 2</text>
+          <text x="134" y="91.5" text-anchor="middle" font-size="3.1" font-weight="700" fill="var(--muted)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">等腰直角 27 × 27 mm</text>
 
-          <circle stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-scirc)" cx="366" cy="566" r="64" />
-          <text x="366" y="572" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆形</text>
+          <!-- Row 3: LCIRC (r=21, d=42) & SCIRC (r=14, d=28) -->
+          <circle data-piece="LCIRC" stroke="var(--ink)" stroke-width="1.05" stroke-dasharray="2.8 1.8" fill="var(--sh-circ)" cx="52" cy="126" r="21" />
+          <text x="52" y="126.5" text-anchor="middle" font-size="5.6" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大圆形</text>
+          <text x="52" y="132.4" text-anchor="middle" font-size="3.2" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">直径 42 mm</text>
 
-          <rect stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" fill="var(--sh-srect)" x="486" y="514" width="166" height="106" rx="4" />
-          <text x="569" y="573" text-anchor="middle" font-size="19" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小长方形</text>
+          <circle data-piece="SCIRC" stroke="var(--ink)" stroke-width="1.05" stroke-dasharray="2.8 1.8" fill="var(--sh-scirc)" cx="134" cy="126" r="14" />
+          <text x="134" y="126.4" text-anchor="middle" font-size="4.8" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆形</text>
+          <text x="134" y="131.6" text-anchor="middle" font-size="3" font-weight="700" fill="var(--ink-soft)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">直径 28 mm</text>
 
-          <!-- Row 4: 2 Small Triangles -->
-          <polygon stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round" fill="var(--sh-stri)" points="200,664 294,780 106,780" />
-          <text x="200" y="754" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小三角 1</text>
+          <!-- Row 4: 2 Small Right-Isosceles Triangles (legs 14, 14, hyp 19.80) -->
+          <polygon data-piece="STRI" stroke="var(--ink)" stroke-width="1.05" stroke-dasharray="2.8 1.8" stroke-linejoin="round" fill="var(--sh-stri)" points="45,161 45,175 59,175" />
+          <path d="M45,172.2 L47.8,172.2 L47.8,175" fill="none" stroke="var(--ink-soft)" stroke-width="0.45" />
+          <text x="52" y="182" text-anchor="middle" font-size="3.8" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小三角 1 (14×14 mm)</text>
 
-          <polygon stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round" fill="var(--sh-stri)" points="496,664 590,780 402,780" />
-          <text x="496" y="754" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小三角 2</text>
+          <polygon data-piece="STRI" stroke="var(--ink)" stroke-width="1.05" stroke-dasharray="2.8 1.8" stroke-linejoin="round" fill="var(--sh-stri)" points="127,161 127,175 141,175" />
+          <path d="M127,172.2 L129.8,172.2 L129.8,175" fill="none" stroke="var(--ink-soft)" stroke-width="0.45" />
+          <text x="134" y="182" text-anchor="middle" font-size="3.8" font-weight="900" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小三角 2 (14×14 mm)</text>
+
+          <!-- Row 5: 50 mm 1:1 Scale Check Ruler -->
+          <rect x="12" y="194" width="162" height="14" rx="2" fill="#f8fafc" stroke="var(--border-light)" stroke-width="0.5" />
+          <g stroke="var(--ink)" stroke-width="0.6">
+            <line x1="18" y1="201" x2="68" y2="201" />
+            <line x1="18" y1="197.5" x2="18" y2="204.5" />
+            <line x1="28" y1="199" x2="28" y2="203" />
+            <line x1="38" y1="199" x2="38" y2="203" />
+            <line x1="48" y1="199" x2="48" y2="203" />
+            <line x1="58" y1="199" x2="58" y2="203" />
+            <line x1="68" y1="197.5" x2="68" y2="204.5" />
+          </g>
+          <text x="18" y="206.8" text-anchor="middle" font-size="2.6" font-weight="700" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">0</text>
+          <text x="68" y="206.8" text-anchor="middle" font-size="2.6" font-weight="700" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">5 cm</text>
+          <text x="76" y="202.2" text-anchor="start" font-size="3.3" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">比例核对尺：量出正好 5 cm，与第 1 页底板严格 1:1！</text>
         </svg>
       </div>
 
       <div class="creative-box">
-        自由发明时间：不用看第 1 页！用这 9 块图形拼出一只恐龙、一辆卡车或一朵大花，让爸爸妈妈猜一猜吧！
+        剪好后先挑战第 1 页 1:1 影子底板，再翻到第 3 页照着 6 款创意示例摆一摆，最后自由发明第 7 个作品！
       </div>
 
       <div class="sheet-footer">
         <span class="ft-left">PaperSpark 纸间火花 · Kit #07 几何变变变</span>
-        <span>9 个几何魔法块 · 第 2 / 2 页 · CC BY-SA 4.0 开源免费</span>
+        <span>9 个 1:1 几何魔法块 · 第 2 / 3 页 · CC BY-SA 4.0 开源免费</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 3 — 6 款创意图形拼图参考示例（统一等比 viewBox 0 0 160 104）
+         ============================================================ -->
+    <section class="sheet" id="page-3">
+      <div class="geo-header" style="background:var(--fill-mint);">
+        <div>
+          <h1 style="font-size:15.5pt;">创意参考图鉴：用这 9 块还能拼出什么？</h1>
+          <p>下面 6 款造型全部只用第 2 页剪下的 9 个图形按等比缩略摆成，照着在桌上摆，也可以自创新动物！</p>
+        </div>
+        <span class="effort-pill"><span class="effort-dot"></span>第 3 页 · 创意参考</span>
+      </div>
+
+      <div class="examples-grid">
+        <!-- Example 1: Tractor (SQ + LRECT + SRECT + LCIRC + SCIRC + STRI-1) -->
+        <div class="example-card">
+          <div class="ex-head"><span>① 农夫小拖拉机</span><span class="ex-tag">6 块图形</span></div>
+          <div class="ex-body">
+            <svg width="84mm" height="54.6mm" viewBox="0 0 160 104" data-example="tractor">
+              <!-- Ground -->
+              <line x1="16" y1="89" x2="144" y2="89" stroke="var(--ink)" stroke-width="0.9" stroke-linecap="round" />
+              <!-- SRECT chimney (14x22 vertical) -->
+              <rect data-piece="SRECT" fill="var(--sh-srect)" stroke="var(--ink)" stroke-width="1.2" x="92" y="28" width="14" height="22" rx="0.8" />
+              <!-- Smoke puffs -->
+              <g fill="#f8fafc" stroke="var(--muted)" stroke-width="0.7" stroke-dasharray="1.8 1.4">
+                <circle cx="99" cy="19" r="4.5" />
+                <circle cx="107" cy="11" r="5.5" />
+              </g>
+              <!-- SQ cab (38x38) -->
+              <rect data-piece="SQ" fill="var(--sh-sq)" stroke="var(--ink)" stroke-width="1.2" x="44" y="26" width="38" height="38" rx="0.8" />
+              <!-- Decorative cab window -->
+              <rect x="51" y="32" width="24" height="16" rx="1.5" fill="#ffffff" stroke="var(--ink-soft)" stroke-width="0.7" stroke-dasharray="1.5 1.2" />
+              <!-- LRECT chassis (58x20) -->
+              <rect data-piece="LRECT" fill="var(--sh-rect)" stroke="var(--ink)" stroke-width="1.2" x="56" y="48" width="58" height="20" rx="1" />
+              <!-- STRI-1 front nose/lamp (14x14) -->
+              <polygon data-piece="STRI" fill="var(--sh-stri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="114,52 114,66 128,66" />
+              <!-- LCIRC rear wheel (r=21) -->
+              <circle data-piece="LCIRC" fill="var(--sh-circ)" stroke="var(--ink)" stroke-width="1.2" cx="60" cy="68" r="21" />
+              <circle cx="60" cy="68" r="5" fill="#ffffff" stroke="var(--ink)" stroke-width="0.8" />
+              <!-- SCIRC front wheel (r=14) -->
+              <circle data-piece="SCIRC" fill="var(--sh-scirc)" stroke="var(--ink)" stroke-width="1.2" cx="106" cy="75" r="14" />
+              <circle cx="106" cy="75" r="3.5" fill="#ffffff" stroke="var(--ink)" stroke-width="0.8" />
+              <text x="88" y="61" text-anchor="middle" font-size="4.4" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方</text>
+            </svg>
+          </div>
+          <div class="ex-foot">大方 + 大长方 + 小长方 + 大圆 + 小圆 + 小三角</div>
+        </div>
+
+        <!-- Example 2: Swimming Fish (LCIRC + LTRI-1 + STRI-1 + STRI-2 + SCIRC) -->
+        <div class="example-card">
+          <div class="ex-head"><span>② 游来游去的小鱼</span><span class="ex-tag">5 块图形</span></div>
+          <div class="ex-body">
+            <svg width="84mm" height="54.6mm" viewBox="0 0 160 104" data-example="fish">
+              <!-- STRI-1 top fin (14x14) -->
+              <polygon data-piece="STRI" fill="var(--sh-stri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="69,33 83,33 69,19" />
+              <!-- STRI-2 bottom fin (14x14) -->
+              <polygon data-piece="STRI" fill="var(--sh-stri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="69,71 83,71 69,85" />
+              <!-- LTRI-1 tail (27x27x38.18) -->
+              <polygon data-piece="LTRI" fill="var(--sh-tri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="93,52 112.09,32.91 112.09,71.09" />
+              <!-- LCIRC body (r=21) -->
+              <circle data-piece="LCIRC" fill="var(--sh-circ)" stroke="var(--ink)" stroke-width="1.2" cx="76" cy="52" r="21" />
+              <!-- Cute eye & smile -->
+              <circle cx="66" cy="46" r="2.4" fill="var(--ink)" />
+              <circle cx="66.8" cy="45.2" r="0.8" fill="#ffffff" />
+              <path d="M58 55 Q63 60 68 56" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" />
+              <!-- SCIRC big bubble (r=14) -->
+              <circle data-piece="SCIRC" fill="var(--sh-scirc)" stroke="var(--ink)" stroke-width="1.2" cx="34" cy="36" r="14" />
+              <text x="34" y="37.5" text-anchor="middle" font-size="4.4" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大泡泡</text>
+              <!-- Decorative little bubbles -->
+              <circle cx="48" cy="60" r="3" fill="none" stroke="var(--muted)" stroke-width="0.8" />
+              <circle cx="24" cy="60" r="2.2" fill="none" stroke="var(--muted)" stroke-width="0.8" />
+            </svg>
+          </div>
+          <div class="ex-foot">大圆 + 大三角（尾）+ 2 小三角（鳍）+ 小圆泡泡</div>
+        </div>
+
+        <!-- Example 3: Smiling Dino (LRECT + SQ + LTRI-1 + SRECT + SCIRC + STRI-1 + STRI-2) -->
+        <div class="example-card">
+          <div class="ex-head"><span>③ 微笑小恐龙</span><span class="ex-tag">7 块图形</span></div>
+          <div class="ex-body">
+            <svg width="84mm" height="54.6mm" viewBox="0 0 160 104" data-example="dino">
+              <!-- LRECT grass base (58x20) -->
+              <rect data-piece="LRECT" fill="var(--sh-rect)" stroke="var(--ink)" stroke-width="1.2" x="51" y="76" width="58" height="20" rx="1" />
+              <text x="80" y="88" text-anchor="middle" font-size="4.4" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方（草地）</text>
+              <!-- STRI-1 & STRI-2 back spikes (14x14) -->
+              <polygon data-piece="STRI" fill="var(--sh-stri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="62,38 76,38 62,24" />
+              <polygon data-piece="STRI" fill="var(--sh-stri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="76,38 90,38 76,24" />
+              <!-- LTRI-1 tail (27x27) -->
+              <polygon data-piece="LTRI" fill="var(--sh-tri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="62,49 62,76 35,76" />
+              <!-- SQ body (38x38) -->
+              <rect data-piece="SQ" fill="var(--sh-sq)" stroke="var(--ink)" stroke-width="1.2" x="62" y="38" width="38" height="38" rx="0.8" />
+              <text x="81" y="59" text-anchor="middle" font-size="4.6" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大正方形</text>
+              <!-- SRECT vertical neck (14x22) -->
+              <rect data-piece="SRECT" fill="var(--sh-srect)" stroke="var(--ink)" stroke-width="1.2" x="90" y="20" width="14" height="22" rx="0.8" />
+              <!-- SCIRC head (r=14) -->
+              <circle data-piece="SCIRC" fill="var(--sh-scirc)" stroke="var(--ink)" stroke-width="1.2" cx="112" cy="24" r="14" />
+              <circle cx="115" cy="20" r="2.1" fill="var(--ink)" />
+              <path d="M111 29 Q116 33 121 28" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="ex-foot">大方 + 大三角（尾）+ 小长方（颈）+ 小圆 + 2 小三角</div>
+        </div>
+
+        <!-- Example 4: Pine Tree & Sun (LRECT + SRECT + LTRI-1 + LTRI-2 + SCIRC) -->
+        <div class="example-card">
+          <div class="ex-head"><span>④ 森林松树与太阳</span><span class="ex-tag">5 块图形</span></div>
+          <div class="ex-body">
+            <svg width="84mm" height="54.6mm" viewBox="0 0 160 104" data-example="tree">
+              <!-- LRECT grass base (58x20) -->
+              <rect data-piece="LRECT" fill="var(--sh-rect)" stroke="var(--ink)" stroke-width="1.2" x="51" y="76" width="58" height="20" rx="1" />
+              <text x="80" y="88" text-anchor="middle" font-size="4.4" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方（草地）</text>
+              <!-- SRECT vertical trunk (14x22) -->
+              <rect data-piece="SRECT" fill="var(--sh-srect)" stroke="var(--ink)" stroke-width="1.2" x="73" y="54" width="14" height="22" rx="0.8" />
+              <!-- LTRI-2 lower crown (27x27x38.18) -->
+              <polygon data-piece="LTRI" fill="var(--sh-tri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="80,34.91 99.09,54 60.91,54" />
+              <!-- LTRI-1 upper crown (27x27x38.18) -->
+              <polygon data-piece="LTRI" fill="var(--sh-tri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="80,17.91 99.09,37 60.91,37" />
+              <text x="80" y="49.5" text-anchor="middle" font-size="4" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角 2</text>
+              <text x="80" y="32.5" text-anchor="middle" font-size="4" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角 1</text>
+              <!-- SCIRC smiling sun (r=14) -->
+              <circle data-piece="SCIRC" fill="var(--sh-scirc)" stroke="var(--ink)" stroke-width="1.2" cx="124" cy="28" r="14" />
+              <circle cx="120" cy="25" r="1.5" fill="var(--ink)" />
+              <circle cx="128" cy="25" r="1.5" fill="var(--ink)" />
+              <path d="M120 31 Q124 35 128 31" fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" />
+              <!-- Sun rays -->
+              <g stroke="var(--ink)" stroke-width="0.9" stroke-linecap="round">
+                <line x1="124" y1="9" x2="124" y2="12" />
+                <line x1="140" y1="28" x2="143" y2="28" />
+                <line x1="136" y1="16" x2="139" y2="13" />
+                <line x1="136" y1="40" x2="139" y2="43" />
+              </g>
+            </svg>
+          </div>
+          <div class="ex-foot">2 个大三角 + 小长方（树干）+ 大长方 + 小圆太阳</div>
+        </div>
+
+        <!-- Example 5: Robot Buddy (LRECT + SQ + SRECT + SCIRC + LTRI-1 + STRI-1 + STRI-2) -->
+        <div class="example-card">
+          <div class="ex-head"><span>⑤ 机器人小伙伴</span><span class="ex-tag">7 块图形</span></div>
+          <div class="ex-body">
+            <svg width="84mm" height="54.6mm" viewBox="0 0 160 104" data-example="robot">
+              <!-- LRECT feet/base (58x20) -->
+              <rect data-piece="LRECT" fill="var(--sh-rect)" stroke="var(--ink)" stroke-width="1.2" x="51" y="81" width="58" height="20" rx="1" />
+              <text x="80" y="93" text-anchor="middle" font-size="4.4" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大长方（底座）</text>
+              <!-- STRI-1 & STRI-2 arms (14x14) -->
+              <polygon data-piece="STRI" fill="var(--sh-stri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="61,48 61,62 47,62" />
+              <polygon data-piece="STRI" fill="var(--sh-stri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="99,48 99,62 113,62" />
+              <!-- SQ body (38x38) -->
+              <rect data-piece="SQ" fill="var(--sh-sq)" stroke="var(--ink)" stroke-width="1.2" x="61" y="43" width="38" height="38" rx="0.8" />
+              <!-- SRECT chest screen (22x14) -->
+              <rect data-piece="SRECT" fill="var(--sh-srect)" stroke="var(--ink)" stroke-width="1.1" x="69" y="55" width="22" height="14" rx="0.8" />
+              <text x="80" y="63.5" text-anchor="middle" font-size="3.6" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小长方</text>
+              <!-- SCIRC round head (r=14) -->
+              <circle data-piece="SCIRC" fill="var(--sh-scirc)" stroke="var(--ink)" stroke-width="1.2" cx="80" cy="29" r="14" />
+              <circle cx="75" cy="29" r="1.9" fill="var(--ink)" />
+              <circle cx="85" cy="29" r="1.9" fill="var(--ink)" />
+              <path d="M75 35 Q80 39 85 35" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" />
+              <!-- LTRI-1 party hat (27x27x38.18) -->
+              <polygon data-piece="LTRI" fill="var(--sh-tri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="80,1.91 99.09,21 60.91,21" />
+              <text x="80" y="16.8" text-anchor="middle" font-size="3.8" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
+            </svg>
+          </div>
+          <div class="ex-foot">大三角（帽）+ 小圆 + 大方 + 小长方 + 2 小三角 + 大长方</div>
+        </div>
+
+        <!-- Example 6: Butterfly (SRECT + LTRI-1 + LTRI-2 + STRI-1 + STRI-2 + SCIRC) -->
+        <div class="example-card">
+          <div class="ex-head"><span>⑥ 翩翩起舞的蝴蝶</span><span class="ex-tag">6 块图形</span></div>
+          <div class="ex-body">
+            <svg width="84mm" height="54.6mm" viewBox="0 0 160 104" data-example="butterfly">
+              <!-- SCIRC sun (r=14) -->
+              <circle data-piece="SCIRC" fill="var(--sh-scirc)" stroke="var(--ink)" stroke-width="1.2" cx="134" cy="22" r="14" />
+              <text x="134" y="23.5" text-anchor="middle" font-size="4.2" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">小圆</text>
+              <!-- Upper wings: LTRI-1 & LTRI-2 (27x27) -->
+              <polygon data-piece="LTRI" fill="var(--sh-tri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="65,56 38,56 65,29" />
+              <polygon data-piece="LTRI" fill="var(--sh-tri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="79,56 106,56 79,29" />
+              <text x="56.5" y="51.5" text-anchor="middle" font-size="3.6" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
+              <text x="87.5" y="51.5" text-anchor="middle" font-size="3.6" font-weight="800" fill="var(--ink)" font-family="Noto Sans SC, Microsoft YaHei, sans-serif">大三角</text>
+              <!-- Lower wings: STRI-1 & STRI-2 (14x14) -->
+              <polygon data-piece="STRI" fill="var(--sh-stri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="65,58 51,58 65,72" />
+              <polygon data-piece="STRI" fill="var(--sh-stri)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" points="79,58 93,58 79,72" />
+              <!-- SRECT body (14x22 vertical) -->
+              <rect data-piece="SRECT" fill="var(--sh-srect)" stroke="var(--ink)" stroke-width="1.2" x="65" y="45" width="14" height="22" rx="0.8" />
+              <!-- Antennae & smile -->
+              <path d="M69 45 Q64 33 59 35" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" />
+              <circle cx="58.5" cy="35" r="1.6" fill="var(--ink)" />
+              <path d="M75 45 Q80 33 85 35" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" />
+              <circle cx="85.5" cy="35" r="1.6" fill="var(--ink)" />
+              <circle cx="69.5" cy="52" r="1.4" fill="var(--ink)" />
+              <circle cx="74.5" cy="52" r="1.4" fill="var(--ink)" />
+              <path d="M69 58 Q72 61 75 58" fill="none" stroke="var(--ink)" stroke-width="0.9" stroke-linecap="round" />
+              <!-- Ground grass line -->
+              <path d="M18 90 Q48 84 80 90 T142 90" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2.5 2" />
+            </svg>
+          </div>
+          <div class="ex-foot">小长方（身）+ 2 大三角 + 2 小三角 + 小圆太阳</div>
+        </div>
+      </div>
+
+      <div class="geo-foot" style="background:var(--fill-sun);">
+        <span>启发提问：“哪两块大三角形合在一起，能拼出一个正方形或更大的三角形？”</span>
+        <span>我的新作品叫：<span class="sign-blank"></span></span>
+      </div>
+
+      <div class="sheet-footer">
+        <span class="ft-left">PaperSpark 纸间火花 · Kit #07 几何变变变</span>
+        <span>6 款创意拼图参考示例 · 第 3 / 3 页 · CC BY-SA 4.0 开源免费</span>
       </div>
     </section>
   </main>

@@ -42,7 +42,7 @@
 | **Kit #02** | **手电筒魔法洞穴** | 2 页 A4 · 🟢 零剪刀 | 瑞吉欧光影 · 光学透射 & 恐龙探险 | [黑白涂色版](kits/02-flashlight-cave/dist/PaperSpark-Kit02-手电筒魔法洞穴-黑白涂色版-A4.pdf) · [彩色打印版](kits/02-flashlight-cave/dist/PaperSpark-Kit02-手电筒魔法洞穴-彩色打印版-A4.pdf) |
 | **Kit #03** | **魔法冰淇淋小店** | 2 页 A4 · 🟡 只剪直线 | 维果茨基假装游戏 · 1–5 点数 & 分类 | [黑白涂色版](kits/03-icecream-shop/dist/PaperSpark-Kit03-魔法冰淇淋小店-黑白涂色版-A4.pdf) · [彩色打印版](kits/03-icecream-shop/dist/PaperSpark-Kit03-魔法冰淇淋小店-彩色打印版-A4.pdf) |
 | **Kit #06** | **冰雪实验室：六角雪花** | 2 页 A4 · 🟠 简单折剪 | 六角对称折剪 & 食盐钓冰块厨房实验 | [黑白涂色版](kits/06-snow-symmetry/dist/PaperSpark-Kit06-冰雪实验室六角雪花-黑白涂色版-A4.pdf) · [彩色打印版](kits/06-snow-symmetry/dist/PaperSpark-Kit06-冰雪实验室六角雪花-彩色打印版-A4.pdf) |
-| **Kit #07** | **几何变变变** | 2 页 A4 · 🟡 基础剪纸 | 福禄贝尔恩物 · 9 块基础图形拼轮廓 | [黑白涂色版](kits/07-shape-magic/dist/PaperSpark-Kit07-几何变变变-黑白涂色版-A4.pdf) · [彩色打印版](kits/07-shape-magic/dist/PaperSpark-Kit07-几何变变变-彩色打印版-A4.pdf) |
+| **Kit #07** | **几何变变变** | 3 页 A4 · 🟡 基础剪纸 | 福禄贝尔恩物 · 1:1 等比 9 块拼图 + 6 款创意示例 | [黑白涂色版](kits/07-shape-magic/dist/PaperSpark-Kit07-几何变变变-黑白涂色版-A4.pdf) · [彩色打印版](kits/07-shape-magic/dist/PaperSpark-Kit07-几何变变变-彩色打印版-A4.pdf) |
 | **Kit #09** | **情绪小精灵：色彩魔法图鉴** | 2 页 A4 · 🟡 只剪直线 | 36 种换脸组合 & 三原色混色魔法 | [黑白涂色版](kits/09-emotion-sprites/dist/PaperSpark-Kit09-情绪小精灵色彩魔法图鉴-黑白涂色版-A4.pdf) · [彩色打印版](kits/09-emotion-sprites/dist/PaperSpark-Kit09-情绪小精灵色彩魔法图鉴-彩色打印版-A4.pdf) |
 | **Kit #10** | **恐龙足迹大侦探** | 2 页 A4 · 🟢 零剪刀 | 脚印配对规律推理 & 故事骰子 | [黑白涂色版](kits/10-dino-footprints/dist/PaperSpark-Kit10-恐龙足迹大侦探-黑白涂色版-A4.pdf) · [彩色打印版](kits/10-dino-footprints/dist/PaperSpark-Kit10-恐龙足迹大侦探-彩色打印版-A4.pdf) |
 | **Kit #11** | **声音从哪里来？传声筒与节奏卡** | 2 页 A4 · 🟢 零剪刀 | 纸杯声学实验 & 4 拍子身体打击乐 | [黑白涂色版](kits/11-sound-rhythm/dist/PaperSpark-Kit11-声音从哪里来传声筒与节奏卡-黑白涂色版-A4.pdf) · [彩色打印版](kits/11-sound-rhythm/dist/PaperSpark-Kit11-声音从哪里来传声筒与节奏卡-彩色打印版-A4.pdf) |
@@ -76,7 +76,7 @@ paper-spark/
     ├── 04-animal-barber/      # Kit #04 小动物理发店（1 页·渐进剪纸）
     ├── 05-color-camera/       # Kit #05 小小摄影师：挖洞找色彩（1 页·剪 1 个洞）
     ├── 06-snow-symmetry/      # Kit #06 冰雪实验室：六角雪花（2 页·折剪+实验）
-    ├── 07-shape-magic/        # Kit #07 几何变变变（2 页·基础剪纸）
+    ├── 07-shape-magic/        # Kit #07 几何变变变（3 页·1:1等比+参考示例）
     ├── 08-nature-frame/       # Kit #08 下楼寻宝自然画框（1 页·零剪刀）
     ├── 09-emotion-sprites/    # Kit #09 情绪小精灵（2 页·只剪直线）
     ├── 10-dino-footprints/    # Kit #10 恐龙足迹大侦探（2 页·零剪刀）
